@@ -1,26 +1,45 @@
 @import "tailwindcss";
+@reference "tailwindcss" source(none)
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+ --font-sans: var(--font-sans);
+ --font-serif: var(--font-donegal);
+ --color-background: var(--background);
+ --color-primary: var(--primary);
+ --color-secondary: var(--secondary);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+ --radial-background: 53.75% 53.75% at 52.19% 50%, #f5f5f5 0%, #eaeaea 100%;
+ --primary: #1e1e1e;
+ --secondary: #6d9886;
+ --navLineW: calc(100% - 1.4rem);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.dark {
+ --radial-background: 53.75% 53.75% at 52.19% 50%, #0e0e0e 0%, #0b0b0b 100%;
+ --primary: #ffffff;
+}
+
+@layer base {
+ * {
+  @apply font-serif text-primary tracking-widest;
+ }
+ body {
+  @apply bg-radial-(--radial-background);
+ }
+}
+
+@layer utility {
+ .container {
+  @apply mx-auto;
+ }
+ .btn {
+  @apply underline underline-offset-8 decoration-secondary decoration-2 hover:underline-offset-[12px] duration-300 ease-in-out;
+ }
+}
+
+@layer components {
 }
