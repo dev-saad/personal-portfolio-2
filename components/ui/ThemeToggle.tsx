@@ -20,18 +20,22 @@ const ThemeToggle = () => {
  return (
   <div>
    <Button
-    size="sm"
+    size="switch"
     variant="ghost"
     onClick={() => {
      setTheme(resolvedTheme === "dark" ? "light" : "dark");
     }}
-    className="cursor-pointer w-10 h-10 rounded-full bg-primary/5">
-    {resolvedTheme === "dark" ? (
-     <SunIcon className="h-4 w-4" />
-    ) : (
-     <MoonIcon className="h-4 w-4" />
-    )}
-
+    className="cursor-pointer relative bg-primary/5 transition-transform duration-300 ease-in-out overflow-hidden">
+    <SunIcon
+     className={`h-4 w-4 absolute bottom-1/2 left-1/2 -translate-x-1/2 ${
+      resolvedTheme === "dark" ? "translate-y-1/2" : "-translate-y-[30px]"
+     } transition-transform duration-300 ease-in-out`}
+    />
+    <MoonIcon
+     className={`h-4 w-4 absolute  top-1/2 left-1/2 -translate-x-1/2 ${
+      resolvedTheme === "dark" ? "translate-y-[30px]" : "-translate-y-1/2"
+     } transition-transform duration-300 ease-in-out`}
+    />
     <span className="sr-only">Toggle theme</span>
    </Button>
   </div>

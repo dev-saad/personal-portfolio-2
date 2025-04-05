@@ -1,7 +1,7 @@
-import Providers from "@/components/Providers";
 import Footer from "@/components/ui/Footer";
 import Header from "@/components/ui/Header";
 import type { Metadata } from "next";
+import { ThemeProvider } from "next-themes";
 import { Donegal_One, Geist } from "next/font/google";
 import "./globals.css";
 
@@ -30,11 +30,15 @@ export default function RootLayout({
   <html lang="en" suppressHydrationWarning>
    <body
     className={`flex min-h-screen flex-col ${geistSans.variable} ${donegalOne.variable} antialiased`}>
-    <Providers>
+    <ThemeProvider
+     enableSystem
+     attribute="class"
+     defaultTheme="system"
+     disableTransitionOnChange>
      <Header />
      <main className="grow flex flex-col">{children}</main>
      <Footer />
-    </Providers>
+    </ThemeProvider>
    </body>
   </html>
  );
