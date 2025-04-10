@@ -1,5 +1,5 @@
-import Footer from "@/components/ui/Footer";
-import Header from "@/components/ui/Header";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
 import type { Metadata } from "next";
 import { ThemeProvider } from "next-themes";
 import { Donegal_One, Geist } from "next/font/google";
@@ -29,12 +29,19 @@ export default function RootLayout({
  return (
   <html lang="en" suppressHydrationWarning>
    <body
-    className={`flex min-h-screen flex-col ${geistSans.variable} ${donegalOne.variable} antialiased`}>
-    <ThemeProvider
-     enableSystem
-     attribute="class"
-     defaultTheme="system"
-     disableTransitionOnChange>
+    className={`flex min-h-screen flex-col overflow-x-hidden ${geistSans.variable} ${donegalOne.variable} antialiased relative px-8`}>
+    {/* <div className="absolute inset-0 grid grid-cols-12 gap-5 px-[178px] pointer-events-none z-10 bg-transparent">
+     {Array.from({ length: 12 }).map((_, index) => (
+      <div key={index} className="bg-black/10 h-full"></div>
+     ))}
+    </div> */}
+    {/* <div className="absolute inset-0 grid grid-rows-8 gap-5 pointer-events-none z-10 bg-transparent h-screen">
+     {Array.from({ length: 8 }).map((_, index) => (
+      <div key={index} className="bg-black/10 w-full"></div>
+     ))}
+    </div> */}
+
+    <ThemeProvider enableSystem attribute="class" defaultTheme="system">
      <Header />
      <main className="grow flex flex-col">{children}</main>
      <Footer />

@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@reference "tailwindcss" source(none)
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -9,6 +8,8 @@
  --color-background: var(--background);
  --color-primary: var(--primary);
  --color-secondary: var(--secondary);
+ --color-noChangePrimary: #1e1e1e;
+ --color-noChangeSecondary: #ffffff;
 }
 
 :root {
@@ -36,8 +37,17 @@
  .container {
   @apply mx-auto;
  }
- .btn {
-  @apply underline underline-offset-8 decoration-secondary decoration-2 hover:underline-offset-[12px] duration-300 ease-in-out;
+
+ .modeChangeTransition {
+  @apply duration-700 transition ease-in-out;
+ }
+
+ .container-padding {
+  @apply py-23;
+ }
+
+ .section-title {
+  @apply text-3xl sticky top-40 h-fit mr-6;
  }
 }
 

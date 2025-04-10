@@ -1,7 +1,8 @@
+import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
 export default function Home() {
- const about = [
+ const about: string[] = [
   "5 years of experience in web development.",
   "Proficient in HTML, CSS, and JavaScript.",
   "Experience with React, Next.js, and Tailwind CSS.",
@@ -15,27 +16,29 @@ export default function Home() {
    <section className="flex my-auto">
     <div className="container flex flex-col items-center justify-center gap-12">
      <div className="w-full max-w-5xl">
-      <h2>
-       <span className="text-7xl leading-23">
+      <h2 className="">
+       <span className="text-6xl md:text-7xl leading-20 md:leading-23 modeChangeTransition">
         Hi I&apos;m <br /> Saad
        </span>
-       <span className="text-lg inline-block">
+       <span className="text-sm md:text-lg inline-block modeChangeTransition">
         {" "}
         A Front-End <br /> Developer
        </span>
       </h2>
-      <div className="flex flex-col items-end gap-4 -mt-4">
+      <div className="flex flex-col items-end gap-4 mt-2">
        {about.map((item, index) => (
         <p
-         className="text-lg text-right w-fit underline underline-offset-8 decoration-primary/40 decoration-2"
+         className="text-sm md:text-lg text-right w-fit underline underline-offset-4 md:underline-offset-8 decoration-primary/40 decoration-2 modeChangeTransition"
          key={index}>
          {item}
         </p>
        ))}
       </div>
      </div>
-     <Link className="text-base px-1 py-1 btn" href="/about">
-      More
+     <Link className="" href="/about">
+      <Button variant="link" size="sm">
+       Who am I?
+      </Button>
      </Link>
     </div>
    </section>

@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { Button } from "./ui/button";
 
 const Footer = () => {
  const socialLinks = [
   {
-   link: "https://github.com/dev-saad",
+   link: "https://www.behance.net/alsaadkarim ",
    icon: (
     <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
      <title>Behance</title>
@@ -24,8 +25,10 @@ const Footer = () => {
  return (
   <footer>
    <div className="container flex items-center justify-between h-[142px]">
-    <Link href="mail:contact@alsaadkarim.com" className="text-lg btn">
-     hello@alsaadkarim.com
+    <Link href="mail:contact@alsaadkarim.com">
+     <Button variant="link" size="sm" className="px-0">
+      hello@alsaadkarim.com
+     </Button>
     </Link>
     <div className="flex items-center gap-6">
      {socialLinks.map((link, index) => (
@@ -33,7 +36,7 @@ const Footer = () => {
        key={index}
        href={link.link}
        target="blank"
-       className="w-8 h-8 fill-primary block hover:fill-secondary transition-all duration-300 ease-in-out">
+       className="w-6 md:w-8 aspect-square fill-primary block hover:fill-secondary transition-all duration-300 ease-in-out">
        {link.icon}
       </Link>
      ))}
