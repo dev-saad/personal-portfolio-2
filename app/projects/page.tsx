@@ -81,7 +81,7 @@ const Projects = () => {
      ]}
      className="2sm:w-[150%] md:w-[130%] xl:w-full"
      setApi={setApi}>
-     <CarouselContent className="ml-2 mr-2 py-2">
+     <CarouselContent className="mx-1.5 sm:mx-2 py-2">
       {projects.map(({ image, title, techs, siteLink }, index) => (
        <CarouselItem key={index} className="2sm:basis-1/2 pl-0">
         <motion.div
