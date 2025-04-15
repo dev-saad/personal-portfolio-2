@@ -1,3 +1,6 @@
+"use client";
+
+import Section from "@/components/Section";
 import { Button } from "@/components/ui/button";
 import SaadImage from "@/public/saad-profile.png";
 import {
@@ -17,6 +20,7 @@ import {
  SiTypescript,
  SiVuedotjs,
 } from "@icons-pack/react-simple-icons";
+import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -55,18 +59,24 @@ const About = () => {
   <>
    <section>
     <div className="container container-padding grid place-items-center relative">
-     <div className="w-full max-w-5xl flex gap-8">
-      <div className="flex-1 max-w-[35.3%] border-r-2 pr-12 border-primary/30 h-fit sticky top-40">
-       <Image
-        src={SaadImage}
-        alt="Saad Karim Profile"
-        className="dark:grayscale-100 grayscale-0 modeChangeTransition"
-       />
+     <div className="w-full sm:max-w-5xl flex flex-col sm:flex-row gap-6 md:gap-8">
+      <div
+       className={`flex-1 sm:max-w-[35.3%] border-b-2 sm:border-b-0 pb-5 sm:pb-0 sm:border-r-2 sm:pr-5 md:pr-12 border-primary/20 h-fit static sm:sticky top-40`}>
+       <div className="relative w-full aspect-[0.71/1] max-w-80 sm:max-w-full">
+        <Image
+         src={SaadImage}
+         alt="Saad Karim Profile"
+         fill
+         objectFit="cover"
+         objectPosition="center"
+         className={`dark:grayscale-100 grayscale-0 modeChangeTransition`}
+        />
+       </div>
       </div>
       <div className="flex-1">
-       <p className="text-3xl modeChangeTransition">Hi,</p>
+       <p className="text-2xl md:text-3xl modeChangeTransition">Hi,</p>
        <br />
-       <p className="text-lg modeChangeTransition">
+       <p className="text-base md:text-lg modeChangeTransition">
         I am Saad Karim.
         <br />
         <br />
@@ -94,51 +104,64 @@ const About = () => {
      </div>
     </div>
    </section>
-   <section className="relative">
-    <div className="container container-padding relative">
-     <div className="w-full max-w-7xl flex gap-3 justify-between">
-      <h2 className="section-title modeChangeTransition">Skills</h2>
-      <div className="w-full max-w-5xl grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 ">
-       {skills.map(({ name, Icon }, index) => (
-        <div
-         key={index}
-         className="flex flex-col gap-2 items-center justify-center bg-noChangeSecondary w-40 aspect-square shadow-lg shadow-noChangePrimary/5 group hover:bg-noChangePrimary duration-300 ease-in-out">
-         <Icon
-          size={82}
-          className="fill-noChangePrimary group-hover:fill-noChangeSecondary duration-300 ease-in-out"
-         />
-         <p className="uppercase text-lg text-noChangePrimary group-hover:text-noChangeSecondary duration-300 ease-in-out">
-          {name}
-         </p>
-        </div>
-       ))}
-      </div>
-     </div>
-    </div>
-   </section>
-   <section className="">
-    <div className="container container-padding">
-     <div className="w-full max-w-7xl flex gap-3 justify-between">
-      <h2 className="section-title modeChangeTransition">Tells</h2>
-      <div className="w-full max-w-5xl grid grid-cols-2 gap-5 ">
-       {testimonials.map(({ name, tell }, index) => (
-        <div
-         key={index}
-         className="min-h-52 flex flex-col gap-2 bg-noChangeSecondary shadow-lg shadow-noChangePrimary/5 group hover:bg-noChangePrimary duration-300 ease-in-out px-9 py-7">
-         <p className="text-2xl text-noChangePrimary group-hover:text-noChangeSecondary duration-300 ease-in-out">
-          {name}
-         </p>
-         <p className="text-lg text-noChangePrimary/70 group-hover:text-noChangeSecondary/70 duration-300 ease-in-out">
-          {tell}
-         </p>
-        </div>
-       ))}
-      </div>
-     </div>
-    </div>
-   </section>
-   <section>
-    <div className="container flex justify-center items-center gap-5 pb-24">
+   <Section
+    title="Skills"
+    rightColClass="grid grid-cols-2 2sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-5 ">
+    {skills.map(({ name, Icon }, index) => (
+     <motion.div
+      key={index}
+      className="flex flex-col gap-2 items-center justify-center bg-noChangeSecondary w-full 2sm:w-32 md:w-40 aspect-square shadow-lg shadow-noChangePrimary/5 group"
+      whileHover={{
+       scale: 1.05,
+       rotate: Math.random() < 0.5 ? -1 : 1,
+       backgroundColor: "var(--noChangePrimary)",
+       transition: {
+        backgroundColor: {
+         type: "tween",
+         ease: "easeIn",
+         duration: 0.3,
+        },
+        scale: { type: "spring", stiffness: 200 },
+       },
+      }}>
+      <Icon className="fill-noChangePrimary group-hover:fill-noChangeSecondary  size-16 md:size-20" />
+      <p className="text-base md:text-lg text-noChangePrimary group-hover:text-noChangeSecondary">
+       {name}
+      </p>
+     </motion.div>
+    ))}
+   </Section>
+   <Section
+    title="Tells"
+    rightColClass="grid grid-cols-1 2sm:grid-cols-2 gap-5">
+    {testimonials.map(({ name, tell }, index) => (
+     <motion.div
+      key={index}
+      className="min-h-40 2sm:min-h-52 flex flex-col gap-2 bg-noChangeSecondary shadow-lg shadow-noChangePrimary/5 group px-7 md:px-9 py-5 md:py-7"
+      whileHover={{
+       scale: 1.05,
+       rotate: Math.random() < 0.5 ? -1 : 1,
+       backgroundColor: "var(--noChangePrimary)",
+       transition: {
+        backgroundColor: {
+         type: "tween",
+         ease: "easeIn",
+         duration: 0.3,
+        },
+        scale: { type: "spring", stiffness: 200 },
+       },
+      }}>
+      <p className="text-xl md:text-2xl text-noChangePrimary group-hover:text-noChangeSecondary duration-300 ease-in-out">
+       {name}
+      </p>
+      <p className="text-base md:text-lg text-noChangePrimary/70 group-hover:text-noChangeSecondary/70 duration-300 ease-in-out">
+       {tell}
+      </p>
+     </motion.div>
+    ))}
+   </Section>
+   <Section title="" containerClass="!pt-0 !pb-16">
+    <div className="flex justify-center items-center flex-col 2sm:flex-row gap-5">
      <Link href="/contact">
       <Button variant="link" size="sm">
        Contact Me
@@ -151,7 +174,7 @@ const About = () => {
       </Button>
      </Link>
     </div>
-   </section>
+   </Section>
   </>
  );
 };

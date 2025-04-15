@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
 import Link from "next/link";
 
 export default function Home() {
@@ -15,7 +16,7 @@ export default function Home() {
   <>
    <section className="flex my-auto">
     <div className="container flex flex-col items-center justify-center gap-12">
-     <div className="w-full max-w-5xl">
+     <div className="w-full max-w-5xl flex flex-col">
       <h2 className="">
        <span className="text-6xl md:text-7xl leading-20 md:leading-23 modeChangeTransition">
         Hi I&apos;m <br /> Saad
@@ -25,10 +26,11 @@ export default function Home() {
         A Front-End <br /> Developer
        </span>
       </h2>
+      <Separator className="my-2 md:hidden" decorative />
       <div className="flex flex-col items-end gap-4 mt-2">
        {about.map((item, index) => (
         <p
-         className="text-sm md:text-lg text-right w-fit underline underline-offset-4 md:underline-offset-8 decoration-primary/40 decoration-2 modeChangeTransition"
+         className="text-base md:text-lg text-right w-fit underline underline-offset-4 md:underline-offset-8 decoration-primary/40 decoration-2 modeChangeTransition"
          key={index}>
          {item}
         </p>

@@ -24,13 +24,13 @@ const Footer = () => {
  ];
  return (
   <footer>
-   <div className="container flex items-center justify-between h-[142px]">
+   <div className="container flex items-center justify-between h-[80px] md:h-[142px] flex-wrap">
     <Link href="mail:contact@alsaadkarim.com">
      <Button variant="link" size="sm" className="px-0">
       hello@alsaadkarim.com
      </Button>
     </Link>
-    <div className="flex items-center gap-6">
+    <div className="flex items-center gap-3 md:gap-6">
      {socialLinks.map((link, index) => (
       <Link
        key={index}

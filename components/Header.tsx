@@ -1,10 +1,18 @@
 "use client";
 
+import { useMediaQuery } from "@react-hook/media-query";
+import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
+import MobileMenu from "./MobileMenu";
 import ThemeToggle from "./ThemeToggle";
 
 const Header = () => {
+ const { scrollY } = useScroll();
+ const [isHeaderSticky, setIsHeaderSticky] = useState(false);
+ const isMd = useMediaQuery("(width >= 768px)");
+
  const navLinks: {
   name: string;
   href: string;
@@ -14,12 +22,28 @@ const Header = () => {
   { name: "Projects", href: "/projects" },
   { name: "Contact", href: "/contact" },
  ];
+
  const pathname = usePathname();
+
+ useMotionValueEvent(scrollY, "change", (current) => {
+  setIsHeaderSticky(current > 60);
+ });
+
  return (
-  <header className="">
-   <nav className="container flex justify-center sm:justify-between items-center h-[142px] mx-auto relative">
+  <header
+   className={`fixed top-0 left-0 w-full z-50 duration-300 ease-in-out px-8 ${
+    isHeaderSticky &&
+    "bg-noChangeSecondary/50 dark:bg-noChangePrimary/50 backdrop-blur-lg"
+   } `}>
+   <motion.nav
+    className={`container flex justify-between items-center mx-auto md:h-[142px]`}
+    transition={{ type: "spring", stiffness: 300, damping: 15 }}
+    initial={false}
+    animate={{
+     height: isHeaderSticky ? "80px" : isMd ? "142px" : "100px",
+    }}>
     <div></div>
-    <ul className="flex gap-2 md:gap-7">
+    <ul className="hidden md:flex flex-wrap justify-center gap-2 md:gap-7">
      {navLinks.map((link, index) => {
       const isActive =
        pathname === link.href ||
@@ -37,10 +61,13 @@ const Header = () => {
       );
      })}
     </ul>
-    <div className="w-11 h-11 flex justify-center items-center absolute -right-4 top-3 sm:static">
-     <ThemeToggle />
+    <div className="flex gap-2 items-center">
+     <MobileMenu />
+     <div className="w-11 h-11 flex justify-center items-center">
+      <ThemeToggle />
+     </div>
     </div>
-   </nav>
+   </motion.nav>
   </header>
  );
 };

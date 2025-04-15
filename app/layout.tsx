@@ -29,7 +29,7 @@ export default function RootLayout({
  return (
   <html lang="en" suppressHydrationWarning>
    <body
-    className={`flex min-h-screen flex-col overflow-x-hidden ${geistSans.variable} ${donegalOne.variable} antialiased relative px-8`}>
+    className={`flex min-h-screen flex-col ${geistSans.variable} ${donegalOne.variable} antialiased relative pt-[100px] md:pt-[142px] scroll-smooth`}>
     {/* <div className="absolute inset-0 grid grid-cols-12 gap-5 px-[178px] pointer-events-none z-10 bg-transparent">
      {Array.from({ length: 12 }).map((_, index) => (
       <div key={index} className="bg-black/10 h-full"></div>

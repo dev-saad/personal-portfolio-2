@@ -23,7 +23,7 @@ const buttonVariants = cva(
    },
    size: {
     default: "h-10 px-10 py-2 has-[>svg]:px-3",
-    sm: "h-8 gap-1.5 px-3 has-[>svg]:px-2.5 md:text-lg text-sm",
+    sm: "h-8 gap-1.5 px-3 has-[>svg]:px-2.5 md:text-lg text-base",
     switch: "w-10 h-10 rounded-full",
     icon: "size-9",
    },

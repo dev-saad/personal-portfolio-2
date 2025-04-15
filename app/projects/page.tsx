@@ -1,6 +1,6 @@
 "use client";
 
-import { AspectRatio } from "@/components/ui/aspect-ratio";
+import Section from "@/components/Section";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -10,6 +10,7 @@ import {
  type CarouselApi,
 } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
+import { motion } from "framer-motion";
 import { LinkIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -57,71 +58,152 @@ const Projects = () => {
  ];
 
  return (
-  <section className="my-auto">
-   <div className="container flex items-center">
-    <div className="w-full max-w-7xl flex gap-3 justify-between">
-     <h2 className="section-title modeChangeTransition">Projects</h2>
-     <div className="flex-1 max-w-5xl">
-      <Carousel
-       opts={{
-        align: "start",
-        loop: true,
-        active: true,
-       }}
-       plugins={[
-        Autoplay({
-         delay: 3000,
-         stopOnMouseEnter: true,
-         stopOnInteraction: false,
-        }),
-       ]}
-       className="w-[154%]"
-       setApi={setApi}>
-       <CarouselContent className="ml-1.5 py-4">
-        {projects.map(({ image, title, techs, siteLink }, index) => (
-         <CarouselItem key={index} className="basis-1/2 pl-0">
-          <AspectRatio
-           ratio={16 / 9}
-           className={`w-full h-full relative duration-300 ${
-            current === index
-             ? "scale-100 ring-5 ring-primary/90"
-             : "scale-x-95 scale-y-90"
-           }`}>
-           <Image
-            src={image}
-            alt={title}
-            fill
-            objectFit="cover"
-            objectPosition="top"
-            className="select-none"
-           />
-           <div className="absolute inset-0 flex flex-col gap-5 items-center justify-center bg-noChangePrimary/50 text-white p-4 opacity-0 hover:opacity-100 transition-opacity duration-300 ease-in-out">
-            <Link href={siteLink ? siteLink : ""} target="_blank">
-             <Button
-              variant="secondary"
-              size="icon"
-              className="cursor-pointer hover:bg-noChangePrimary hover:scale-110">
-              <LinkIcon />
-             </Button>
-            </Link>
-            <div className="max-w-2xs flex justify-center flex-wrap">
-             {techs?.map((tech, index) => (
-              <Badge variant="secondary" key={index} className="mr-2 mt-2">
-               {tech}
-              </Badge>
-             ))}
-            </div>
-           </div>
-          </AspectRatio>
-         </CarouselItem>
-        ))}
-       </CarouselContent>
-      </Carousel>
-     </div>
-    </div>
+  <Section
+   title="Projects"
+   sectionClass="my-auto"
+   containerClass="!py-0"
+   rightColClass="max-w-full"
+   contentWrapperClass="max-w-full">
+   <div className="w-full overflow-x-hidden">
+    <Carousel
+     opts={{
+      align: "start",
+      loop: true,
+      active: true,
+     }}
+     plugins={[
+      Autoplay({
+       delay: 10000,
+       stopOnMouseEnter: true,
+       stopOnInteraction: false,
+      }),
+     ]}
+     className="w-[150%] md:w-[130%] xl:w-full"
+     setApi={setApi}>
+     <CarouselContent className="ml-1.5 py-4">
+      {projects.map(({ image, title, techs, siteLink }, index) => (
+       <CarouselItem key={index} className="basis-1/2 pl-0">
+        <motion.div
+         className={`w-full h-full relative duration-300 aspect-video`}
+         transition={{
+          type: "tween",
+          duration: 0.3,
+          ease: ["backIn", "backOut", "backInOut"],
+         }}
+         initial={{ scale: 0.95, rotate: Math.random() < 0.5 ? -3 : 3 }}
+         animate={{
+          scale: current === index ? 1 : 0.9,
+          rotate: current === index ? 0 : Math.random() < 0.5 ? -3 : 3,
+         }}
+         whileTap={{
+          scale: 0.95,
+          transition: {
+           type: "spring",
+           stiffness: 500, // Increased stiffness for a faster spring
+           damping: 50, // Reduced damping for less resistance
+           // Optional: Add a short duration for extra control
+          },
+         }}>
+         <Image
+          src={image}
+          alt={title}
+          fill
+          objectFit="cover"
+          objectPosition="top"
+          className="select-none"
+         />
+         <div className="absolute inset-0 flex flex-col gap-5 items-center justify-center bg-noChangePrimary/50 text-white p-4 opacity-0 hover:opacity-100 transition-opacity duration-300 ease-in-out">
+          <Link href={siteLink ? siteLink : ""} target="_blank">
+           <Button
+            variant="secondary"
+            size="icon"
+            className="cursor-pointer hover:bg-noChangePrimary hover:scale-110">
+            <LinkIcon />
+           </Button>
+          </Link>
+          <div className="max-w-2xs flex justify-center flex-wrap">
+           {techs?.map((tech, index) => (
+            <Badge variant="secondary" key={index} className="mr-2 mt-2">
+             {tech}
+            </Badge>
+           ))}
+          </div>
+         </div>
+        </motion.div>
+       </CarouselItem>
+      ))}
+     </CarouselContent>
+    </Carousel>
    </div>
-  </section>
+  </Section>
  );
 };
 
 export default Projects;
+
+// <section className="my-auto">
+//  <div className="container flex items-center">
+//   <div className="w-full max-w-7xl flex gap-3 justify-between">
+//    <h2 className="section-title modeChangeTransition">Projects</h2>
+//    <div className="flex-1 max-w-5xl">
+//     <div className="w-[141%] overflow-x-hidden">
+//      <Carousel
+//       opts={{
+//        align: "start",
+//        loop: true,
+//        active: true,
+//       }}
+//       plugins={[
+//        Autoplay({
+//         delay: 3000,
+//         stopOnMouseEnter: true,
+//         stopOnInteraction: false,
+//        }),
+//       ]}
+//       className="w-[110%]"
+//       setApi={setApi}>
+//       <CarouselContent className="ml-1.5 py-4">
+//        {projects.map(({ image, title, techs, siteLink }, index) => (
+//         <CarouselItem key={index} className="basis-1/2 pl-0">
+//          <AspectRatio
+//           ratio={16 / 9}
+//           className={`w-full h-full relative duration-300 ${
+//            current === index
+//             ? "scale-100 ring-5 ring-primary/90"
+//             : "scale-x-95 scale-y-90"
+//           }`}>
+//           <Image
+//            src={image}
+//            alt={title}
+//            fill
+//            objectFit="cover"
+//            objectPosition="top"
+//            className="select-none"
+//           />
+//           <div className="absolute inset-0 flex flex-col gap-5 items-center justify-center bg-noChangePrimary/50 text-white p-4 opacity-0 hover:opacity-100 transition-opacity duration-300 ease-in-out">
+//            <Link href={siteLink ? siteLink : ""} target="_blank">
+//             <Button
+//              variant="secondary"
+//              size="icon"
+//              className="cursor-pointer hover:bg-noChangePrimary hover:scale-110">
+//              <LinkIcon />
+//             </Button>
+//            </Link>
+//            <div className="max-w-2xs flex justify-center flex-wrap">
+//             {techs?.map((tech, index) => (
+//              <Badge variant="secondary" key={index} className="mr-2 mt-2">
+//               {tech}
+//              </Badge>
+//             ))}
+//            </div>
+//           </div>
+//          </AspectRatio>
+//         </CarouselItem>
+//        ))}
+//       </CarouselContent>
+//      </Carousel>
+//     </div>
+//    </div>
+//   </div>
+//  </div>
+// </section>
