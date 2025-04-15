@@ -74,13 +74,12 @@ const Projects = () => {
      plugins={[
       Autoplay({
        delay: 5000,
-       stopOnMouseEnter: true,
-       stopOnInteraction: false,
+       stopOnInteraction: true,
       }),
      ]}
      className="w-full 2sm:w-[150%] md:w-[130%] xl:w-full"
      setApi={setApi}>
-     <CarouselContent className="ml-1.5">
+     <CarouselContent className="ml-2 py-2">
       {projects.map(({ image, title, techs, siteLink }, index) => (
        <CarouselItem key={index} className="2sm:basis-1/2 pl-0">
         <motion.div
@@ -94,6 +93,15 @@ const Projects = () => {
          animate={{
           scale: current === index ? 1 : 0.9,
           rotate: current === index ? 0 : Math.random() < 0.5 ? -3 : 3,
+          boxShadow: current === index ? "0 0 0 0.5rem var(--primary)" : "none",
+          transition: {
+           boxShadow: {
+            type: "tween",
+            duration: 0.3,
+            delay: 0.1,
+            ease: ["circIn", "circOut", "circInOut"],
+           },
+          },
          }}
          whileTap={{
           scale: 0.95,
