@@ -1,19 +1,13 @@
 import { ContactForm } from "@/components/ContactForm";
+import Section from "@/components/Section";
 
 const Contact = () => {
  return (
-  <section>
-   <div className="container container-padding !pb-0">
-    <div className="w-full max-w-7xl flex gap-3 justify-between">
-     <h2 className="section-title modeChangeTransition">Contact</h2>
-     <div className="flex-1 max-w-5xl">
-      <div className="max-w-3xl mx-auto">
-       <ContactForm />
-      </div>
-     </div>
-    </div>
+  <Section title="Contact" sectionClass="!py-0">
+   <div className="max-w-3xl mx-auto">
+    <ContactForm />
    </div>
-  </section>
+  </Section>
  );
 };
 

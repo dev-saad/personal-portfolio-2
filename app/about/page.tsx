@@ -76,8 +76,8 @@ const About = () => {
    },
    color: {
     type: "tween",
-    ease: "easeIn",
-    duration: 0.3,
+    ease: ["easeIn", "easeOut", "easeInOut"],
+    duration: 0.2,
    },
    scale: { type: "spring", stiffness: 200 },
   },

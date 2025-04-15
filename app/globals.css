@@ -37,7 +37,7 @@
  header,
  section,
  footer {
-  @apply px-8;
+  @apply px-4 2sm:px-8;
  }
 }
 

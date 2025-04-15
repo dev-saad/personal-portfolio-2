@@ -31,7 +31,7 @@ const Header = () => {
 
  return (
   <header
-   className={`fixed top-0 left-0 w-full z-50 duration-300 ease-in-out px-8 ${
+   className={`fixed top-0 left-0 w-full z-50 duration-300 ease-in-out${
     isHeaderSticky &&
     "bg-noChangeSecondary/50 dark:bg-noChangePrimary/50 backdrop-blur-lg"
    } `}>

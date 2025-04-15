@@ -9,6 +9,7 @@ import {
  CarouselItem,
  type CarouselApi,
 } from "@/components/ui/carousel";
+import { useMediaQuery } from "@react-hook/media-query";
 import Autoplay from "embla-carousel-autoplay";
 import { motion } from "framer-motion";
 import { LinkIcon } from "lucide-react";
@@ -26,7 +27,6 @@ const Projects = () => {
 
   api.on("select", () => {
    setCurrent(api.selectedScrollSnap());
-   console.log("Selected index:", api.selectedScrollSnap());
   });
  }, [api]);
 
@@ -57,6 +57,8 @@ const Projects = () => {
   },
  ];
 
+ const isScreenSm = useMediaQuery("(width >= 40rem)");
+
  return (
   <Section
    title="Projects"
@@ -64,7 +66,7 @@ const Projects = () => {
    containerClass="!py-0"
    rightColClass="max-w-full"
    contentWrapperClass="max-w-full">
-   <div className="w-full overflow-x-hidden">
+   <div className="w-full overflow-x-hidden flex flex-col">
     <Carousel
      opts={{
       align: "start",
@@ -77,9 +79,9 @@ const Projects = () => {
        stopOnInteraction: true,
       }),
      ]}
-     className="w-full 2sm:w-[150%] md:w-[130%] xl:w-full"
+     className="2sm:w-[150%] md:w-[130%] xl:w-full"
      setApi={setApi}>
-     <CarouselContent className="ml-2 py-2">
+     <CarouselContent className="ml-2 mr-2 py-2">
       {projects.map(({ image, title, techs, siteLink }, index) => (
        <CarouselItem key={index} className="2sm:basis-1/2 pl-0">
         <motion.div
@@ -93,7 +95,12 @@ const Projects = () => {
          animate={{
           scale: current === index ? 1 : 0.9,
           rotate: current === index ? 0 : Math.random() < 0.5 ? -3 : 3,
-          boxShadow: current === index ? "0 0 0 0.5rem var(--primary)" : "none",
+          boxShadow:
+           current === index
+            ? isScreenSm
+              ? "0 0 0 0.5rem var(--primary)"
+              : "0 0 0 0.3rem var(--primary)"
+            : "none",
           transition: {
            boxShadow: {
             type: "tween",
@@ -107,9 +114,9 @@ const Projects = () => {
           scale: 0.95,
           transition: {
            type: "spring",
-           stiffness: 500, // Increased stiffness for a faster spring
-           damping: 50, // Reduced damping for less resistance
-           // Optional: Add a short duration for extra control
+           stiffness: 500,
+           damping: 50,
+           duration: 0.1,
           },
          }}>
          <Image
@@ -142,6 +149,11 @@ const Projects = () => {
       ))}
      </CarouselContent>
     </Carousel>
+    <Link href="/contact" className="mx-auto mt-10 pb-1">
+     <Button variant="link" size="sm">
+      Contact Me
+     </Button>
+    </Link>
    </div>
   </Section>
  );
