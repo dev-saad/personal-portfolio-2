@@ -73,16 +73,16 @@ const Projects = () => {
      }}
      plugins={[
       Autoplay({
-       delay: 10000,
+       delay: 5000,
        stopOnMouseEnter: true,
        stopOnInteraction: false,
       }),
      ]}
-     className="w-[150%] md:w-[130%] xl:w-full"
+     className="w-full 2sm:w-[150%] md:w-[130%] xl:w-full"
      setApi={setApi}>
-     <CarouselContent className="ml-1.5 py-4">
+     <CarouselContent className="ml-1.5">
       {projects.map(({ image, title, techs, siteLink }, index) => (
-       <CarouselItem key={index} className="basis-1/2 pl-0">
+       <CarouselItem key={index} className="2sm:basis-1/2 pl-0">
         <motion.div
          className={`w-full h-full relative duration-300 aspect-video`}
          transition={{

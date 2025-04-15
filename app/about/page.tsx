@@ -111,18 +111,18 @@ const About = () => {
      <motion.div
       key={index}
       className="flex flex-col gap-2 items-center justify-center bg-noChangeSecondary w-full 2sm:w-32 md:w-40 aspect-square shadow-lg shadow-noChangePrimary/5 group"
+      transition={{
+       backgroundColor: {
+        type: "tween",
+        ease: "easeIn",
+        duration: 0.3,
+       },
+       scale: { type: "spring", stiffness: 200 },
+      }}
       whileHover={{
        scale: 1.05,
        rotate: Math.random() < 0.5 ? -1 : 1,
        backgroundColor: "var(--noChangePrimary)",
-       transition: {
-        backgroundColor: {
-         type: "tween",
-         ease: "easeIn",
-         duration: 0.3,
-        },
-        scale: { type: "spring", stiffness: 200 },
-       },
       }}>
       <Icon className="fill-noChangePrimary group-hover:fill-noChangeSecondary  size-16 md:size-20" />
       <p className="text-base md:text-lg text-noChangePrimary group-hover:text-noChangeSecondary">
@@ -138,18 +138,23 @@ const About = () => {
      <motion.div
       key={index}
       className="min-h-40 2sm:min-h-52 flex flex-col gap-2 bg-noChangeSecondary shadow-lg shadow-noChangePrimary/5 group px-7 md:px-9 py-5 md:py-7"
+      transition={{
+       backgroundColor: {
+        type: "tween",
+        ease: "easeIn",
+        duration: 0.3,
+       },
+       scale: { type: "spring", stiffness: 200 },
+      }}
       whileHover={{
        scale: 1.05,
        rotate: Math.random() < 0.5 ? -1 : 1,
        backgroundColor: "var(--noChangePrimary)",
-       transition: {
-        backgroundColor: {
-         type: "tween",
-         ease: "easeIn",
-         duration: 0.3,
-        },
-        scale: { type: "spring", stiffness: 200 },
-       },
+      }}
+      whileTap={{
+       scale: 1.05,
+       rotate: Math.random() < 0.5 ? -1 : 1,
+       backgroundColor: "var(--noChangePrimary)",
       }}>
       <p className="text-xl md:text-2xl text-noChangePrimary group-hover:text-noChangeSecondary duration-300 ease-in-out">
        {name}
