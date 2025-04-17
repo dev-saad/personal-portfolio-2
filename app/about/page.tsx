@@ -57,13 +57,13 @@ const About = () => {
  ];
 
  const cardMotion = {
-  rest: {
+  initial: {
    scale: 1,
    rotate: 0,
    backgroundColor: "var(--noChangeSecondary)",
    "--motionContentColor": "var(--noChangePrimary)",
   },
-  hover: {
+  animate: {
    scale: 1.05,
    backgroundColor: "var(--noChangePrimary)",
    "--motionContentColor": "var(--noChangeSecondary)",
@@ -138,14 +138,15 @@ const About = () => {
      <motion.div
       key={index}
       className="flex flex-col gap-2 items-center justify-center bg-noChangeSecondary w-full 2sm:w-32 md:w-40 aspect-square shadow-lg shadow-noChangePrimary/5 group"
-      initial="rest"
-      whileHover="hover"
-      animate="rest"
+      initial
+      whileHover="animate"
+      animate="initial"
+      whileTap="animate"
       transition={cardMotion.transition}
       variants={{
-       rest: cardMotion.rest,
-       hover: {
-        ...cardMotion.hover,
+       initial: cardMotion.initial,
+       animate: {
+        ...cardMotion.animate,
         rotate: index % 2 === 0 ? 5 : -5, // Alternate rotation based on index
        },
       }}>
@@ -163,14 +164,15 @@ const About = () => {
      <motion.div
       key={index}
       className="min-h-40 2sm:min-h-52 flex flex-col gap-2 shadow-lg shadow-noChangePrimary/5 group px-7 md:px-9 py-5 md:py-7"
-      initial="rest"
-      whileHover="hover"
-      animate="rest"
+      initial="initial"
+      whileHover="animate"
+      animate="initial"
+      whileTap="animate"
       transition={cardMotion.transition}
       variants={{
-       rest: cardMotion.rest,
-       hover: {
-        ...cardMotion.hover,
+       initial: cardMotion.initial,
+       animate: {
+        ...cardMotion.animate,
         rotate: index % 2 === 0 ? 2 : -2, // Alternate rotation based on index
        },
       }}>

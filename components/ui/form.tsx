@@ -15,6 +15,7 @@ import {
 
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
+import { AnimatePresence, motion } from "framer-motion";
 
 const Form = FormProvider;
 
@@ -133,7 +134,10 @@ function FormDescription({ className, ...props }: React.ComponentProps<"p">) {
  );
 }
 
-function FormMessage({ className, ...props }: React.ComponentProps<"p">) {
+function FormMessage({
+ className,
+ ...props
+}: import("framer-motion").HTMLMotionProps<"p">) {
  const { error, formMessageId } = useFormField();
  const body = error ? String(error?.message ?? "") : props.children;
 
@@ -142,13 +146,21 @@ function FormMessage({ className, ...props }: React.ComponentProps<"p">) {
  }
 
  return (
-  <p
-   data-slot="form-message"
-   id={formMessageId}
-   className={cn("text-red-400 text-xs", className)}
-   {...props}>
-   {body}
-  </p>
+  <AnimatePresence>
+   {body && (
+    <motion.p
+     initial={{ height: 0, opacity: 0 }}
+     animate={{ height: "auto", opacity: 1 }}
+     exit={{ height: 0, opacity: 0 }}
+     transition={{ type: "tween", duration: 0.3 }}
+     data-slot="form-message"
+     id={formMessageId}
+     className={cn("text-red-400 text-xs overflow-hidden", className)}
+     {...props}>
+     {body}
+    </motion.p>
+   )}
+  </AnimatePresence>
  );
 }
 

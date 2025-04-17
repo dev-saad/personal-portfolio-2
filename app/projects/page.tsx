@@ -127,18 +127,21 @@ const Projects = () => {
           objectPosition="top"
           className="select-none"
          />
-         <div className="absolute inset-0 flex flex-col gap-5 items-center justify-center bg-noChangePrimary/50 text-white p-4 opacity-0 hover:opacity-100 transition-opacity duration-300 ease-in-out">
+         <div className="absolute inset-0 flex flex-col gap-5 items-center justify-center bg-noChangePrimary/70 text-white p-4 opacity-0 scale-105 hover:scale-100 hover:opacity-100 transition duration-300 ease-in-out origin-center">
           <Link href={siteLink ? siteLink : ""} target="_blank">
            <Button
             variant="secondary"
             size="icon"
-            className="cursor-pointer hover:bg-noChangePrimary hover:scale-110">
-            <LinkIcon />
+            className="cursor-pointer group hover:bg-noChangeSecondary hover:scale-120 ring-secondary hover:ring-2">
+            <LinkIcon className="group-hover:stroke-noChangePrimary" />
            </Button>
           </Link>
           <div className="max-w-2xs flex justify-center flex-wrap">
            {techs?.map((tech, index) => (
-            <Badge variant="secondary" key={index} className="mr-2 mt-2">
+            <Badge
+             variant="secondary"
+             key={index}
+             className="mr-2 mt-2 ring ring-noChangeSecondary/50">
              {tech}
             </Badge>
            ))}
