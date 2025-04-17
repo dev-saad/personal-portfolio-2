@@ -42,6 +42,7 @@ const formSchema = z.object({
 export function ContactForm() {
  const [messageCount, setMessageCount] = useState(0); // Initialize word count with 0
  const [isSending, setIsSending] = useState(false); // State to track sending status
+ // eslint-disable-next-line @typescript-eslint/no-unused-vars
  const [isSuccess, setIsSuccess] = useState(); // State to track success status
  // 1. Define your form.
  const form = useForm<z.infer<typeof formSchema>>({
@@ -56,6 +57,7 @@ export function ContactForm() {
  });
 
  // 2. Define a submit handler.
+ // eslint-disable-next-line @typescript-eslint/no-unused-vars
  const onSubmit = async (values: z.infer<typeof formSchema>) => {
   setIsSending(true); // Set sending status to true
 
