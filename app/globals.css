@@ -41,7 +41,7 @@
  }
 }
 
-@layer utility {
+@layer utilities {
  .container {
   @apply mx-auto;
  }
@@ -52,6 +52,14 @@
 
  .container-padding {
   @apply py-[64px_0px] sm:py-16 md:py-23;
+ }
+
+ .no-scrollbar::-webkit-scrollbar {
+  display: none;
+ }
+ .no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
  }
 }
 

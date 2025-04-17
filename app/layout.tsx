@@ -29,9 +29,12 @@ export default function RootLayout({
  children: React.ReactNode;
 }>) {
  return (
-  <html lang="en" suppressHydrationWarning>
+  <html
+   lang="en"
+   suppressHydrationWarning
+   className="no-scrollbar scroll-smooth">
    <body
-    className={`flex min-h-screen flex-col ${geistSans.variable} ${donegalOne.variable} antialiased relative pt-[100px] md:pt-[142px] scroll-smooth`}>
+    className={`flex min-h-screen flex-col ${geistSans.variable} ${donegalOne.variable} antialiased relative pt-[100px] md:pt-[142px] `}>
     {/* <div className="absolute inset-0 grid grid-cols-12 gap-5 px-[178px] pointer-events-none z-10 bg-transparent">
      {Array.from({ length: 12 }).map((_, index) => (
       <div key={index} className="bg-black/10 h-full"></div>

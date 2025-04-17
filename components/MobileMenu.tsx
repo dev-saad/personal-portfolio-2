@@ -57,7 +57,14 @@ const MobileMenu = () => {
       pathname === link.href ||
       (pathname.startsWith(link.href) && link.href !== "/");
      return (
-      <li key={index} className="text-center w-full h-14">
+      <li
+       key={index}
+       className="text-center w-full h-14"
+       onClick={() => {
+        setTimeout(() => {
+         setIsMenuOpen(false);
+        }, 300);
+       }}>
        <Link
         className={`relative flex items-center justify-start hover:text-primary duration-300 h-full w-full px-6 group before:content-[''] before:absolute before:w-full before:h-full before:bg-primary/10 before:left-0 before:scale-x-0 before:origin-left before:duration-300 before:ease-in-out hover:before:scale-x-100 border-secondary ${
          isActive ? "border-l-4 text-primary" : "text-primary/50 border-l-0"

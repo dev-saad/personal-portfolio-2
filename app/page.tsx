@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
+import WavyText from "@/components/ui/Wavy";
 import Link from "next/link";
 
 export default function Home() {
@@ -21,9 +22,19 @@ export default function Home() {
        <span className="text-6xl md:text-7xl leading-20 md:leading-23 modeChangeTransition">
         Hi I&apos;m <br /> Saad
        </span>
-       <span className="text-sm md:text-lg inline-block modeChangeTransition">
+       {/* <span className="text-sm md:text-lg inline-block modeChangeTransition">
         {" "}
         A Front-End <br /> Developer
+       </span> */}
+       <span className="inline-block">
+        <WavyText>
+         <span className="wavy text-sm md:text-lg [&>span]:first:mr-1">
+          A Front-End
+         </span>
+        </WavyText>
+        <WavyText>
+         <span className="wavy text-sm md:text-lg">Developer</span>
+        </WavyText>
        </span>
       </h2>
       <Separator className="my-2 md:hidden" decorative />

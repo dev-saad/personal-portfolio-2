@@ -1,5 +1,8 @@
+"use client";
+
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
+import { motion } from "framer-motion";
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
@@ -18,8 +21,7 @@ const buttonVariants = cva(
      "bg-secondary shadow-xs hover:bg-secondary/80 text-noChangeSecondary [&>svg]:stroke-noChangeSecondary",
     ghost:
      "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
-    link:
-     "underline underline-offset-4 md:underline-offset-8 decoration-secondary decoration-2 hover:underline-offset-[12px] duration-300 ease-in-out cursor-pointer",
+    link: "cursor-pointer hover:text-noChangeSecondary hover:delay-300",
    },
    size: {
     default: "h-10 px-10 py-2 has-[>svg]:px-3",
@@ -46,13 +48,43 @@ function Button({
   asChild?: boolean;
  }) {
  const Comp = asChild ? Slot : "button";
+ const buttonMotion = {
+  initial: {
+   height: 2,
+   width: "calc(100% - 20px)",
+   transition: {
+    type: "tween",
+   },
+  },
+  animate: {
+   height: "100%",
+   width: "100%",
+   transition: {
+    type: "tween",
+    height: {
+     delay: 0.3,
+    },
+   },
+  },
+ };
 
  return (
-  <Comp
-   data-slot="button"
-   className={cn(buttonVariants({ variant, size, className }))}
-   {...props}
-  />
+  <motion.div
+   className="relative isolate"
+   initial="initial"
+   whileHover="animate">
+   <Comp
+    data-slot="button"
+    className={cn(buttonVariants({ variant, size, className }))}
+    {...props}
+   />
+   {variant === "link" && (
+    <motion.div
+     className="absolute w-full bg-secondary bottom-0 left-1/2 -translate-x-1/2 -z-10"
+     variants={buttonMotion}
+    />
+   )}
+  </motion.div>
  );
 }
 

@@ -127,12 +127,13 @@ const Projects = () => {
           objectPosition="top"
           className="select-none"
          />
-         <div className="absolute inset-0 flex flex-col gap-5 items-center justify-center bg-noChangePrimary/70 text-white p-4 opacity-0 scale-105 hover:scale-100 hover:opacity-100 transition duration-300 ease-in-out origin-center">
+         <div className="absolute inset-0 flex flex-col gap-2 items-center justify-center bg-noChangePrimary/70 text-white p-4 opacity-0 scale-105 hover:scale-100 hover:opacity-100 transition duration-300 ease-in-out origin-center">
+          <h4 className="text-lg">{title}</h4>
           <Link href={siteLink ? siteLink : ""} target="_blank">
            <Button
             variant="secondary"
             size="icon"
-            className="cursor-pointer group hover:bg-noChangeSecondary hover:scale-120 ring-secondary hover:ring-2">
+            className="cursor-pointer group hover:bg-noChangeSecondary hover:scale-110 ring-secondary hover:ring-2">
             <LinkIcon className="group-hover:stroke-noChangePrimary" />
            </Button>
           </Link>
