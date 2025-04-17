@@ -189,6 +189,7 @@ export function ContactForm() {
       Send
       <motion.span
        className="overflow-hidden inline-block text-noChangeSecondary"
+       initial={{ width: 0 }}
        animate={{
         width: isSending ? "auto" : 0,
         transition: {
