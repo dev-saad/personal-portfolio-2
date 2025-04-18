@@ -1,5 +1,6 @@
 "use client";
 
+import Loading from "@/components/loading";
 import Section from "@/components/Section";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -9,14 +10,13 @@ import {
  CarouselItem,
  type CarouselApi,
 } from "@/components/ui/carousel";
-import { Skeleton } from "@/components/ui/skeleton";
 import { useMediaQuery } from "@react-hook/media-query";
 import Autoplay from "embla-carousel-autoplay";
 import { motion } from "framer-motion";
 import { LinkIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 const Projects = () => {
  const [api, setApi] = useState<CarouselApi>();
@@ -85,74 +85,72 @@ const Projects = () => {
      <CarouselContent className="mx-1.5 sm:mx-2 py-2">
       {projects.map(({ image, title, techs, siteLink }, index) => (
        <CarouselItem key={index} className="2sm:basis-1/2 pl-0">
-        <Suspense
-         fallback={<Skeleton className="w-full h-full rounded-none" />}>
-         <motion.div
-          className={`w-full h-full relative duration-300 aspect-video`}
-          transition={{
-           type: "tween",
-           duration: 0.3,
-           ease: ["backIn", "backOut", "backInOut"],
-          }}
-          initial={{ scale: 0.95, rotate: Math.random() < 0.5 ? -3 : 3 }}
-          animate={{
-           scale: current === index ? 1 : 0.9,
-           rotate: current === index ? 0 : Math.random() < 0.5 ? -3 : 3,
-           boxShadow:
-            current === index
-             ? isScreenSm
-               ? "0 0 0 0.5rem var(--primary)"
-               : "0 0 0 0.3rem var(--primary)"
-             : "none",
-           transition: {
-            boxShadow: {
-             type: "tween",
-             duration: 0.3,
-             delay: 0.1,
-             ease: ["circIn", "circOut", "circInOut"],
-            },
+        <motion.div
+         className={`w-full h-full relative duration-300 aspect-video`}
+         transition={{
+          type: "tween",
+          duration: 0.3,
+          ease: ["backIn", "backOut", "backInOut"],
+         }}
+         initial={{ scale: 0.95, rotate: Math.random() < 0.5 ? -3 : 3 }}
+         animate={{
+          scale: current === index ? 1 : 0.9,
+          rotate: current === index ? 0 : Math.random() < 0.5 ? -3 : 3,
+          boxShadow:
+           current === index
+            ? isScreenSm
+              ? "0 0 0 0.5rem var(--primary)"
+              : "0 0 0 0.3rem var(--primary)"
+            : "none",
+          transition: {
+           boxShadow: {
+            type: "tween",
+            duration: 0.3,
+            delay: 0.1,
+            ease: ["circIn", "circOut", "circInOut"],
            },
-          }}
-          whileTap={{
-           scale: 0.95,
-           transition: {
-            type: "spring",
-            stiffness: 500,
-            damping: 50,
-            duration: 0.1,
-           },
-          }}>
-          <Image
-           src={image}
-           alt={title}
-           fill
-           objectFit="cover"
-           objectPosition="top"
-           className="select-none"
-          />
-          <div className="absolute inset-0 flex flex-col gap-2 items-center justify-center bg-noChangePrimary/70 text-white p-4 opacity-0 scale-105 hover:scale-100 hover:opacity-100 transition duration-300 ease-in-out origin-center">
-           <h4 className="text-lg">{title}</h4>
-           <Link href={siteLink ? siteLink : ""} target="_blank">
-            <Button
+          },
+         }}
+         whileTap={{
+          scale: 0.95,
+          transition: {
+           type: "spring",
+           stiffness: 500,
+           damping: 50,
+           duration: 0.1,
+          },
+         }}>
+         <Image
+          src={image}
+          alt={title}
+          fill
+          objectFit="cover"
+          objectPosition="top"
+          className="select-none"
+          loader={Loading}
+         />
+         <div className="absolute inset-0 flex flex-col gap-2 items-center justify-center bg-noChangePrimary/70 text-white p-4 opacity-0 scale-105 hover:scale-100 hover:opacity-100 transition duration-300 ease-in-out origin-center">
+          <h4 className="text-lg">{title}</h4>
+          <Link href={siteLink ? siteLink : ""} target="_blank">
+           <Button
+            variant="secondary"
+            size="icon"
+            className="cursor-pointer group hover:bg-noChangeSecondary hover:scale-110 ring-secondary hover:ring-2">
+            <LinkIcon className="group-hover:stroke-noChangePrimary" />
+           </Button>
+          </Link>
+          <div className="max-w-2xs flex justify-center flex-wrap">
+           {techs?.map((tech, index) => (
+            <Badge
              variant="secondary"
-             size="icon"
-             className="cursor-pointer group hover:bg-noChangeSecondary hover:scale-110 ring-secondary hover:ring-2">
-             <LinkIcon className="group-hover:stroke-noChangePrimary" />
-            </Button>
-           </Link>
-           <div className="max-w-2xs flex justify-center flex-wrap">
-            {techs?.map((tech, index) => (
-             <Badge
-              variant="secondary"
-              key={index}
-              className="mr-2 mt-2 ring ring-noChangeSecondary/50">
-              {tech}
-             </Badge>
-            ))}
-           </div>
+             key={index}
+             className="mr-2 mt-2 ring ring-noChangeSecondary/50">
+             {tech}
+            </Badge>
+           ))}
           </div>
-         </motion.div>
-        </Suspense>
+         </div>
+        </motion.div>
        </CarouselItem>
       ))}
      </CarouselContent>

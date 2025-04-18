@@ -87,7 +87,7 @@ const Header: FC = () => {
         opacity: 1,
         transition: {
          opacity: {
-          delay: 0.2,
+          delay: 0.3,
          },
         },
        }}
