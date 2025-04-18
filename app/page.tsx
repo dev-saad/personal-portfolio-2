@@ -28,9 +28,7 @@ export default function Home() {
        </span> */}
        <span className="inline-block">
         <WavyText>
-         <span className="wavy text-sm md:text-lg [&>span]:first:mr-1">
-          A Front-End
-         </span>
+         <span className="wavy text-sm md:text-lg">A Front-End</span>
         </WavyText>
         <WavyText>
          <span className="wavy text-sm md:text-lg">Developer</span>
@@ -41,7 +39,7 @@ export default function Home() {
       <div className="flex flex-col items-end gap-4 mt-2">
        {about.map((item, index) => (
         <p
-         className="text-base md:text-lg text-right w-fit underline underline-offset-4 md:underline-offset-8 decoration-primary/40 decoration-2 modeChangeTransition"
+         className="text-base md:text-lg text-right w-fit underline underline-offset-4 md:underline-offset-8 decoration-primary/20 decoration-2 modeChangeTransition"
          key={index}>
          {item}
         </p>

@@ -1,5 +1,6 @@
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import ScrollListener from "@/components/ScrollListener";
 import type { Metadata } from "next";
 import { ThemeProvider } from "next-themes";
 import { Donegal_One, Geist } from "next/font/google";
@@ -34,7 +35,7 @@ export default function RootLayout({
    suppressHydrationWarning
    className="no-scrollbar scroll-smooth">
    <body
-    className={`flex min-h-screen flex-col ${geistSans.variable} ${donegalOne.variable} antialiased relative pt-[100px] md:pt-[142px] `}>
+    className={`flex min-h-screen flex-col ${geistSans.variable} ${donegalOne.variable} antialiased relative py-[100px] md:py-[142px] `}>
     {/* <div className="absolute inset-0 grid grid-cols-12 gap-5 px-[178px] pointer-events-none z-10 bg-transparent">
      {Array.from({ length: 12 }).map((_, index) => (
       <div key={index} className="bg-black/10 h-full"></div>
@@ -47,6 +48,8 @@ export default function RootLayout({
     </div> */}
 
     <ThemeProvider enableSystem attribute="class" defaultTheme="system">
+     <ScrollListener />
+
      <Header />
      <main className="grow flex flex-col">{children}</main>
      <Footer />

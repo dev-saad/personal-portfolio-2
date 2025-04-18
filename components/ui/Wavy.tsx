@@ -28,8 +28,8 @@ export default function WavyText({
 
    for (const char of text) {
     const span = document.createElement("span");
-    span.textContent = char;
-    span.style.display = "inline-block";
+    span.textContent = char === " " ? "\u00A0" : char; // non-breaking space
+    span.classList.add("inline-block");
     wavyElement.appendChild(span);
     chars.push(span);
    }

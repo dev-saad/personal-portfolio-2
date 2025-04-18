@@ -155,11 +155,16 @@ const Projects = () => {
       ))}
      </CarouselContent>
     </Carousel>
-    <Link href="/contact" className="mx-auto mt-10 pb-1">
-     <Button variant="link" size="sm">
-      Contact Me
-     </Button>
-    </Link>
+    <div className="flex items-center mt-10">
+     <p className="text-base md:text-lg">
+      Want an awesome website for your business too?:
+      <Link href="/contact" className="inline-block">
+       <Button variant="link" size="sm">
+        Yes
+       </Button>
+      </Link>
+     </p>
+    </div>
    </div>
   </Section>
  );

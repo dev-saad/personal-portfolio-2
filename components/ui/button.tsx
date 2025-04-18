@@ -21,7 +21,8 @@ const buttonVariants = cva(
      "bg-secondary shadow-xs hover:bg-secondary/80 text-noChangeSecondary [&>svg]:stroke-noChangeSecondary",
     ghost:
      "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
-    link: "cursor-pointer hover:text-noChangeSecondary hover:delay-300",
+    link:
+     "cursor-pointer hover:text-noChangeSecondary hover:delay-300 delay-100 py-2",
    },
    size: {
     default: "h-10 px-10 py-2 has-[>svg]:px-3",
@@ -50,15 +51,29 @@ function Button({
  const Comp = asChild ? Slot : "button";
  const buttonMotion = {
   initial: {
-   height: 2,
+   height: 4,
    width: "calc(100% - 20px)",
+   scaleX: [1, 1.1, 1],
    transition: {
     type: "tween",
+    width: {
+     delay: 0.3,
+    },
+    scaleX: {
+     delay: 0.6,
+     duration: 2,
+     ease: "easeInOut",
+     times: [0, 0.5, 1],
+     repeat: Infinity,
+     repeatDelay: 0,
+    },
    },
   },
   animate: {
    height: "100%",
    width: "100%",
+   y: 0,
+   scaleX: 1,
    transition: {
     type: "tween",
     height: {
@@ -71,8 +86,9 @@ function Button({
  return (
   <motion.div
    className="relative isolate"
-   initial="initial"
-   whileHover="animate">
+   initial
+   whileHover="animate"
+   animate="initial">
    <Comp
     data-slot="button"
     className={cn(buttonVariants({ variant, size, className }))}
@@ -80,7 +96,7 @@ function Button({
    />
    {variant === "link" && (
     <motion.div
-     className="absolute w-full bg-secondary bottom-0 left-1/2 -translate-x-1/2 -z-10"
+     className="absolute w-full bg-secondary bottom-0 left-1/2 -translate-x-1/2 -z-10 will-change-transform"
      variants={buttonMotion}
     />
    )}

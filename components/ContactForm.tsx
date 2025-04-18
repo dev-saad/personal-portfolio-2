@@ -57,25 +57,23 @@ export function ContactForm() {
  });
 
  // 2. Define a submit handler.
- // eslint-disable-next-line @typescript-eslint/no-unused-vars
+
  const onSubmit = async (values: z.infer<typeof formSchema>) => {
   setIsSending(true); // Set sending status to true
 
-  // const json = JSON.stringify(values);
+  const json = JSON.stringify(values);
 
-  // const response = await fetch("https://api.web3forms.com/submit", {
-  //  method: "POST",
-  //  headers: {
-  //   "Content-Type": "application/json",
-  //   Accept: "application/json",
-  //  },
-  //  body: json,
-  // });
-  // const result = await response.json();
-  setTimeout(() => {
-   setIsSending(false); // Set sending status to false after 2 seconds
-  }, 2000); // Using browser's setTimeout
-  // setIsSuccess(result.success); // Set success status based on response
+  const response = await fetch("https://api.web3forms.com/submit", {
+   method: "POST",
+   headers: {
+    "Content-Type": "application/json",
+    Accept: "application/json",
+   },
+   body: json,
+  });
+  const result = await response.json();
+  setIsSending(false); // Set sending status to false after 2 seconds
+  setIsSuccess(result.success); // Set success status based on response
  };
 
  return (
@@ -139,7 +137,7 @@ export function ContactForm() {
       <FormItem>
        <FormControl>
         <Textarea
-         placeholder="About your project*"
+         placeholder="Tell me something about your project/business*"
          className="resize-none h-32 first-letter:capitalize"
          hasError={!!fieldState.error}
          {...field}

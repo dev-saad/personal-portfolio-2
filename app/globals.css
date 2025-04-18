@@ -8,8 +8,9 @@
  --color-background: var(--background);
  --color-primary: var(--primary);
  --color-secondary: var(--secondary);
- --color-noChangePrimary: #1e1e1e;
- --color-noChangeSecondary: #ffffff;
+ --color-noChangePrimary: var(--noChangePrimary);
+ --color-noChangeSecondary: var(--noChangeSecondary);
+ --color-switchColor: var(--switchColor);
  --breakpoint-2sm: 481px;
 }
 
@@ -19,12 +20,14 @@
  --secondary: #6d9886;
  --noChangePrimary: #1e1e1e;
  --noChangeSecondary: #ffffff;
+ --switchColor: #ffffff;
  --navLineW: calc(100% - 1.4rem);
 }
 
 .dark {
  --radial-background: 53.75% 53.75% at 52.19% 50%, #0e0e0e 0%, #0b0b0b 100%;
  --primary: #ffffff;
+ --switchColor: #1e1e1e;
 }
 
 @layer base {

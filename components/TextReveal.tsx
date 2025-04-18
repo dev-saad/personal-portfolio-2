@@ -1,0 +1,62 @@
+"use client";
+
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
+
+const containerVariants = {
+ hidden: {},
+ show: {
+  transition: {
+   delayChildren: 1,
+   staggerChildren: 0.5,
+  },
+ },
+};
+
+const lineVariants = {
+ hidden: {
+  x: -10,
+  opacity: 0,
+ },
+ show: {
+  x: 0,
+  opacity: 1,
+  transition: {
+   duration: 0.6,
+   type: "tween",
+  },
+ },
+};
+
+export default function TextReveal({
+ text,
+ className = "",
+ lineClassName = "",
+}: {
+ text: string;
+ className?: string;
+ lineClassName?: string;
+}) {
+ const ref = useRef(null);
+ const isInView = useInView(ref, { once: true, margin: "0px 0px -50px 0px" });
+
+ const lines = text.split("\n");
+
+ return (
+  <motion.span
+   ref={ref}
+   variants={containerVariants}
+   initial="hidden"
+   animate={isInView ? "show" : "hidden"}
+   className={`inline-block ${className}`}>
+   {lines.map((line, i) => (
+    <motion.span
+     key={i}
+     variants={lineVariants}
+     className={`block opacity-0 ${lineClassName} will-change-transform`}>
+     {line}
+    </motion.span>
+   ))}
+  </motion.span>
+ );
+}

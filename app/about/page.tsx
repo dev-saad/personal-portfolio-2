@@ -1,6 +1,7 @@
 "use client";
 
 import Section from "@/components/Section";
+import TextReveal from "@/components/TextReveal";
 import { Button } from "@/components/ui/button";
 import SaadImage from "@/public/saad-profile.png";
 import {
@@ -40,8 +41,6 @@ const About = () => {
   { name: "BEM", Icon: SiBem },
   { name: "Framer", Icon: SiFramer },
   { name: "Git", Icon: SiGit },
-
-  // Add more skills here as needed
  ];
  const testimonials: { name: string; tell: string }[] = [
   {
@@ -87,9 +86,23 @@ const About = () => {
    <section>
     <div className="container container-padding grid place-items-center relative">
      <div className="w-full sm:max-w-5xl flex flex-col sm:flex-row gap-6 md:gap-8">
-      <div
-       className={`flex-1 sm:max-w-[35.3%] border-b-2 sm:border-b-0 pb-5 sm:pb-0 sm:border-r-2 sm:pr-5 md:pr-12 border-primary/20 h-fit static sm:sticky top-40`}>
-       <div className="relative w-full aspect-[0.71/1] max-w-80 sm:max-w-full">
+      <motion.div
+       className={`flex-1 sm:max-w-[35.3%] pb-5 sm:pb-0 border-primary/20 h-fit static sm:sticky top-40 flex flex-col sm:flex-row aspect-[0.83/1] gap-6 md:gap-10 `}>
+       <motion.div
+        className="relative w-full h-full max-w-3/4 sm:max-w-full will-change-transform"
+        initial={{
+         opacity: 0,
+         y: 20,
+        }}
+        whileInView={{
+         opacity: 1,
+         y: 0,
+        }}
+        viewport={{ once: true }}
+        transition={{
+         type: "tween",
+         duration: 0.5,
+        }}>
         <Image
          src={SaadImage}
          alt="Saad Karim Profile"
@@ -98,34 +111,64 @@ const About = () => {
          objectPosition="center"
          className={`dark:grayscale-100 grayscale-0 modeChangeTransition`}
         />
-       </div>
-      </div>
+       </motion.div>
+       <motion.div
+        className="origin-top will-change-transform w-full h-0.5 sm:h-full sm:w-0.5 bg-primary/10"
+        initial={{ scaleY: 0 }}
+        whileInView={{
+         scaleY: 1,
+        }}
+        viewport={{ once: true }}
+        transition={{
+         type: "tween",
+         duration: 0.5,
+         delay: 0.5,
+        }}
+       />
+      </motion.div>
       <div className="flex-1">
-       <p className="text-2xl md:text-3xl modeChangeTransition">Hi,</p>
+       <motion.p
+        className="text-2xl md:text-3xl origin-left"
+        initial={{
+         scale: 0,
+        }}
+        animate={{
+         scale: 1,
+        }}
+        transition={{
+         type: "spring",
+         stiffness: 300,
+         damping: 15,
+         delay: 0.9,
+        }}>
+        Hi,
+        <motion.span
+         className=" inline-block origin-bottom-left will-change-transform"
+         animate={{
+          rotate: [0, -10, 6, -10, 6, 0],
+          transition: {
+           type: "tween",
+           delay: 0.6,
+           duration: 2,
+           ease: "linear",
+           repeat: Infinity,
+           repeatDelay: 0,
+          },
+         }}>
+         <span className="rotate-y-180 block">👋</span>
+        </motion.span>
+       </motion.p>
        <br />
-       <p className="text-base md:text-lg modeChangeTransition">
-        I am Saad Karim.
-        <br />
-        <br />
-        A freelance front-end developer with 5+ years of experience.
-        <br />
-        <br />
-        I’ve helped companies like Mahindra Group and 360.one build fast, clean,
-        and responsive websites.
-        <br />
-        <br />
+       <p className="">
+        <TextReveal
+         className="[&>span]:mb-5 [&>span]:last:mb-0 text-base md:text-lg max-w-xl"
+         text={`I am Saad Karim.
+          A freelance front-end developer with 5+ years of experience.
+        I’ve helped companies like Mahindra Group and 360.one build fast, clean, and responsive websites.
         I work with HTML, CSS, JavaScript, React, Next.js, and Vue.js.
-        <br />
-        <br />
-        Over the years, I’ve worked on landing pages, dashboards, web apps, and
-        high-performance marketing sites.
-        <br />
-        <br />I focus on writing clean code, optimizing performance, and making
-        sure everything looks and feels smooth across devices.
-        <br />
-        <br />
-        Whether it&apos;s building from scratch or improving an existing Website
-        — I am always up for it.
+        Over the years, I’ve worked on landing pages, dashboards, web apps, and high-performance marketing sites.
+        I focus on writing clean code, optimizing performance, and making sure everything looks and feels smooth across devices.
+        Whether it's building from scratch or improving an existing Website — I am always up for it.`}></TextReveal>
        </p>
       </div>
      </div>
