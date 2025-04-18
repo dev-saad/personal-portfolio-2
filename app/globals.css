@@ -58,12 +58,11 @@
  }
 
  .no-scrollbar::-webkit-scrollbar {
-  width: 0;
-  display: none;
+  width: 0px;
  }
  .no-scrollbar {
   -ms-overflow-style: none;
-  scrollbar-width: none;
+  scrollbar-width: 0px;
  }
 }
 
