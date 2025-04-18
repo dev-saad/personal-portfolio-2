@@ -1,7 +1,12 @@
 "use client";
 
 import { useMediaQuery } from "@react-hook/media-query";
-import { motion, useMotionValueEvent, useScroll } from "framer-motion";
+import {
+ AnimatePresence,
+ motion,
+ useMotionValueEvent,
+ useScroll,
+} from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FC, useEffect, useRef, useState } from "react";
@@ -71,49 +76,70 @@ const Header: FC = () => {
     animate={{
      height: isHeaderSticky ? "80px" : isMd ? "142px" : "100px",
     }}>
-    <h1 className="text-3xl">Saad</h1>
+    <h1 className="text-3xl">SAAD</h1>
     <nav className="p-[6px] rounded-full absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 hidden md:flex">
-     <ul className="flex relative isolate group gap-1">
-      <motion.div
-       className={
-        "absolute left-0 top-0 h-full -z-10 bg-secondary will-change-transform"
-       }
-       initial={{
-        opacity: 0,
-       }}
-       animate={{
-        x: activeLinkPosition,
-        width: activeLinkWidth,
-        opacity: 1,
-        transition: {
-         opacity: {
-          delay: 0.3,
-         },
-        },
-       }}
-       transition={{
-        type: "spring",
-        stiffness: 500,
-        damping: 20,
-       }}
-      />
-      <motion.div
-       className={
-        "absolute left-0 top-0 h-full -z-10 bg-primary/10 group-hover:opacity-100 opacity-0 duration-300 transition-opacity will-change-transform"
-       }
-       animate={{
-        x: hoverLinkPosition,
-        width: hoverLinkWidth,
-       }}
-       transition={{
-        type: "tween",
-       }}
-      />
+     <ul className="flex relative isolate group">
+      <AnimatePresence>
+       {activeLinkPosition != undefined ? (
+        <motion.div
+         className={
+          "absolute left-0 top-1/2 -translate-y-1/2 h-10 -z-10 bg-secondary will-change-transform"
+         }
+         initial={{
+          opacity: 0,
+          x: activeLinkPosition,
+          width: activeLinkWidth,
+         }}
+         animate={{
+          x: activeLinkPosition,
+          width: activeLinkWidth,
+          opacity: 1,
+          transition: {
+           type: "spring",
+           stiffness: 200,
+           damping: 20,
+          },
+         }}
+         exit={{
+          opacity: 0,
+         }}
+        />
+       ) : (
+        ""
+       )}
+      </AnimatePresence>
+      <AnimatePresence>
+       {hoverLinkPosition != undefined ? (
+        <motion.div
+         className={
+          "absolute left-0 top-1/2 -translate-y-1/2 h-10 -z-10 bg-primary/10 will-change-transform"
+         }
+         initial={{
+          x: hoverLinkPosition,
+          width: hoverLinkWidth,
+          opacity: 0,
+         }}
+         animate={{
+          x: hoverLinkPosition,
+          width: hoverLinkWidth,
+          opacity: 1,
+          transition: {
+           type: "tween",
+          },
+         }}
+         exit={{
+          opacity: 0,
+         }}
+        />
+       ) : (
+        ""
+       )}
+      </AnimatePresence>
       {navLinks.map(({ name, link }, index) => (
        <li key={index} className="rounded-full overflow-hidden">
         <Link
          href={link}
-         className={`text-lg flex items-center px-4 py-1 justify-center font-medium duration-100 ${
+         className={`text-lg flex items-center px-4 py-4 justify-center font-medium duration-100 ${
           pathname === link && "text-noChangeSecondary active"
          }`}
          ref={(el) => {
@@ -122,7 +148,8 @@ const Header: FC = () => {
          onMouseOver={(e: React.MouseEvent<HTMLAnchorElement>) => {
           setHoverLinkPosition((e.target as HTMLAnchorElement).offsetLeft);
           setHoverLinkWidth((e.target as HTMLAnchorElement).offsetWidth);
-         }}>
+         }}
+         onMouseLeave={() => setHoverLinkPosition(undefined)}>
          {name}
         </Link>
        </li>

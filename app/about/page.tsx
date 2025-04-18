@@ -124,8 +124,8 @@ const About = () => {
         sure everything looks and feels smooth across devices.
         <br />
         <br />
-        Whether it&apos;s building from scratch or improving an existing
-        product—I like solving real problems with solid front-end work.
+        Whether it&apos;s building from scratch or improving an existing Website
+        — I am always up for it.
        </p>
       </div>
      </div>

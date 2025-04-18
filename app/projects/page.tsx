@@ -130,7 +130,7 @@ const Projects = () => {
           loader={Loading}
          />
          <div className="absolute inset-0 flex flex-col gap-2 items-center justify-center bg-noChangePrimary/70 text-white p-4 opacity-0 scale-105 hover:scale-100 hover:opacity-100 transition duration-300 ease-in-out origin-center">
-          <h4 className="text-lg">{title}</h4>
+          <h4 className="text-lg text-noChangeSecondary">{title}</h4>
           <Link href={siteLink ? siteLink : ""} target="_blank">
            <Button
             variant="secondary"
