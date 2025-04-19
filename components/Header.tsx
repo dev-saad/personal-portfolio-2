@@ -90,7 +90,9 @@ const Header: FC = () => {
     }}
     variants={headerMotion}
     animate="animate">
-    <h1 className="text-3xl">SAAD</h1>
+    <Link href="/">
+     <h1 className="text-3xl">SAAD</h1>
+    </Link>
     <nav className="p-[6px] rounded-full absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 hidden md:flex">
      <ul className="flex relative isolate group">
       <AnimatePresence>
