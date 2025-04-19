@@ -53,6 +53,8 @@ const Footer = () => {
   <motion.footer
    className={`fixed bottom-0 left-0 w-full max-w-dvw`}
    animate={{
+    opacity: 1,
+    rotate: 0,
     backgroundColor: !isPageScrollable
      ? "transparent"
      : isSticky
@@ -65,6 +67,8 @@ const Footer = () => {
      : "blur(0px)",
    }}
    initial={{
+    opacity: 0,
+    rotate: 0.02,
     backgroundColor: "transparent",
    }}>
    <motion.div

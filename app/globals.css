@@ -57,19 +57,13 @@
   @apply py-[64px_0px] sm:py-16 md:py-23;
  }
 
- /* @-moz-document url-prefix() {
-  .no-scrollbar {
-   scrollbar-width: none;
-  }
- }
-
  .no-scrollbar::-webkit-scrollbar {
   width: 0px;
  }
  .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: 0px;
- } */
+ }
 }
 
 @layer components {
