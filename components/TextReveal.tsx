@@ -1,32 +1,8 @@
 "use client";
 
+import { useMediaQuery } from "@react-hook/media-query";
 import { motion, useInView } from "motion/react";
 import { useRef } from "react";
-
-const containerVariants = {
- hidden: {},
- show: {
-  transition: {
-   delayChildren: 1,
-   staggerChildren: 0.5,
-  },
- },
-};
-
-const lineVariants = {
- hidden: {
-  x: -10,
-  opacity: 0,
- },
- show: {
-  x: 0,
-  opacity: 1,
-  transition: {
-   duration: 0.6,
-   type: "tween",
-  },
- },
-};
 
 export default function TextReveal({
  text,
@@ -43,8 +19,32 @@ export default function TextReveal({
   margin: "0px 0px -50px 0px",
   amount: 0.3,
  });
-
  const lines = text.split("\n");
+ const isMd = useMediaQuery("(width >= 48rem)");
+ const containerVariants = {
+  hidden: {},
+  show: {
+   transition: {
+    delayChildren: isMd ? 1 : 0,
+    staggerChildren: 0.5,
+   },
+  },
+ };
+
+ const lineVariants = {
+  hidden: {
+   x: -10,
+   opacity: 0,
+  },
+  show: {
+   x: 0,
+   opacity: 1,
+   transition: {
+    duration: 0.6,
+    type: "tween",
+   },
+  },
+ };
 
  return (
   <motion.span
