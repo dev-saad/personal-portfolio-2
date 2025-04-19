@@ -1,9 +1,7 @@
 "use client";
 
 import { animate, stagger } from "motion";
-import { useEffect, useRef } from "react";
-
-import { ReactNode } from "react";
+import { ReactNode, useEffect, useRef } from "react";
 
 export default function WavyText({
  children,
@@ -13,8 +11,17 @@ export default function WavyText({
  className?: string;
 }) {
  const containerRef = useRef<HTMLDivElement>(null);
+ const isFirefoxDesktop =
+  typeof navigator !== "undefined" &&
+  /firefox/i.test(navigator.userAgent) &&
+  !/android|mobile|tablet/i.test(navigator.userAgent);
 
  useEffect(() => {
+  const isFirefoxDesktop =
+   typeof navigator !== "undefined" &&
+   /firefox/i.test(navigator.userAgent) &&
+   !/android|mobile|tablet/i.test(navigator.userAgent);
+
   document.fonts.ready.then(() => {
    if (!containerRef.current) return;
 
@@ -25,22 +32,28 @@ export default function WavyText({
    wavyElement.textContent = "";
 
    const chars: HTMLElement[] = [];
+   const frag = document.createDocumentFragment();
 
    for (const char of text) {
     const span = document.createElement("span");
-    span.textContent = char === " " ? "\u00A0" : char; // non-breaking space
-    span.classList.add("inline-block");
-    wavyElement.appendChild(span);
+    span.textContent = char === " " ? "\u00A0" : char;
+    span.classList.add("inline-flex", "will-change-transform");
+    span.style.textRendering = "optimizeSpeed";
+    span.style.transform = `translateY(0px) translateZ(0)`;
+    frag.appendChild(span);
     chars.push(span);
    }
 
+   wavyElement.appendChild(frag);
    containerRef.current.classList.add("opacity-100");
+
+   if (isFirefoxDesktop) return;
 
    const staggerDelay = 0.15;
 
    animate(
     chars,
-    { y: [-5, 5] },
+    { y: [-3, 3], rotate: 0.02 },
     {
      repeat: Infinity,
      repeatType: "mirror",
@@ -53,15 +66,7 @@ export default function WavyText({
  }, []);
 
  return (
-  <div
-   className={`opacity-0 [&>h1>span]:will-change-transform [&>p>span]:will-change-transform [&>span>span]:will-change-transform ${
-    className || ""
-   }`}
-   ref={containerRef}>
-   {/* <h1 className="h1">
-    That&rsquo;s{" "}
-    <span className="wavy [&>span]:will-change-transform">waaaavy</span>.
-   </h1> */}
+  <div className={`opacity-0 ${className || ""}`} ref={containerRef}>
    {children}
   </div>
  );

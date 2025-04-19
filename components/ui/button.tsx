@@ -54,6 +54,7 @@ function Button({
    height: 4,
    width: "calc(100% - 20px)",
    scaleX: [1, 1.1, 1],
+   rotate: 0.02,
    transition: {
     type: "tween",
     width: {

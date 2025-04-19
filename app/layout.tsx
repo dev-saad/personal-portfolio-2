@@ -30,9 +30,9 @@ export default function RootLayout({
  children: React.ReactNode;
 }>) {
  return (
-  <html lang="en" suppressHydrationWarning>
+  <html lang="en" suppressHydrationWarning className="translate-z-0">
    <body
-    className={`flex min-h-screen flex-col ${geistSans.variable} ${donegalOne.variable} antialiased relative py-[100px] md:py-[142px] no-scrollbar scroll-smooth overflow-x-hidden`}>
+    className={`flex min-h-screen flex-col ${geistSans.variable} ${donegalOne.variable} antialiased md:subpixel-antialiased relative py-[100px] md:py-[142px] no-scrollbar`}>
     {/* <div className="absolute inset-0 grid grid-cols-12 gap-5 px-[178px] pointer-events-none z-10 bg-transparent">
      {Array.from({ length: 12 }).map((_, index) => (
       <div key={index} className="bg-black/10 h-full"></div>
