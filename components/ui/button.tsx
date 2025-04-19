@@ -89,6 +89,7 @@ function Button({
    className="relative isolate"
    initial
    whileHover="animate"
+   whileTap="animate"
    animate="initial">
    <Comp
     data-slot="button"
