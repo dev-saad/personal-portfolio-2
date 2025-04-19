@@ -11,10 +11,6 @@ export default function WavyText({
  className?: string;
 }) {
  const containerRef = useRef<HTMLDivElement>(null);
- const isFirefoxDesktop =
-  typeof navigator !== "undefined" &&
-  /firefox/i.test(navigator.userAgent) &&
-  !/android|mobile|tablet/i.test(navigator.userAgent);
 
  useEffect(() => {
   const isFirefoxDesktop =
