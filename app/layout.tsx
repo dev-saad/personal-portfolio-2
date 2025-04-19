@@ -1,6 +1,7 @@
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ScrollListener from "@/components/ScrollListener";
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { ThemeProvider } from "next-themes";
 import { Donegal_One, Geist } from "next/font/google";
@@ -85,11 +86,11 @@ export default function RootLayout({
 
     <ThemeProvider enableSystem attribute="class" defaultTheme="system">
      <ScrollListener />
-
      <Header />
      <main className="grow flex flex-col">{children}</main>
      <Footer />
     </ThemeProvider>
+    <Analytics />
    </body>
   </html>
  );
