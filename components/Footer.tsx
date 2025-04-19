@@ -32,11 +32,26 @@ const Footer = () => {
  const isSticky = useScrollStore((s) => s.isFooterSticky);
  const direction = useScrollStore((s) => s.scrollDirection);
  const isPageScrollable = useScrollStore((s) => s.isPageScrollable);
+ const footerMotion = {
+  initial: {
+   height: !isPageScrollable
+    ? isMd
+      ? "142px"
+      : "100px"
+    : isSticky
+    ? isMd
+      ? "80px"
+      : "65px"
+    : isMd
+    ? "142px"
+    : "100px",
+  },
+ };
 
  console.log(direction);
  return (
   <motion.footer
-   className={`fixed bottom-0 left-0 w-full duration-300`}
+   className={`fixed bottom-0 left-0 w-full max-w-dvw`}
    animate={{
     backgroundColor: !isPageScrollable
      ? "transparent"
@@ -53,25 +68,15 @@ const Footer = () => {
     backgroundColor: "transparent",
    }}>
    <motion.div
-    className="container flex items-center justify-between h-[80px] md:h-[142px] flex-wrap"
+    className="container flex items-center justify-between flex-wrap"
     transition={{
      type: "spring",
      stiffness: 300,
      damping: 15,
     }}
-    animate={{
-     height: !isPageScrollable
-      ? isMd
-        ? "142px"
-        : "100px"
-      : isSticky
-      ? isMd
-        ? "80px"
-        : "60px"
-      : isMd
-      ? "142px"
-      : "100px",
-    }}>
+    variants={footerMotion}
+    initial="initial"
+    animate="initial">
     <Link href="mailto:contact@alsaadkarim.com">
      <Button variant="link" size="sm" className="px-0">
       hello@alsaadkarim.com

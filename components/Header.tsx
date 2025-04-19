@@ -56,25 +56,42 @@ const Header: FC = () => {
   });
  }, [pathname]);
 
+ const headerMotion = {
+  initial: {
+   height: 142,
+  },
+  animate: {
+   height: isSticky ? 80 : isMd ? 142 : 100,
+  },
+ };
+
  return (
   <motion.header
-   className={`fixed w-full z-10 top-0 ${
-    isSticky &&
-    "bg-noChangeSecondary/50 dark:bg-noChangePrimary/50 backdrop-blur-lg"
-   }`}
+   className={`fixed w-full z-10 top-0 max-w-dvw`}
+   initial={{
+    opacity: 1,
+    backgroundColor: isSticky
+     ? "hsl(from var(--switchColor) h s l / 0.5)"
+     : "transparent",
+    backdropFilter: isSticky ? "blur(16px)" : "blur(0px)",
+   }}
    animate={{
     opacity: direction === "down" ? 0 : 1,
+    backgroundColor: isSticky
+     ? "hsl(from var(--switchColor) h s l / 0.5)"
+     : "transparent",
+    backdropFilter: isSticky ? "blur(16px)" : "blur(0px)",
    }}>
    <motion.div
-    className="flex justify-between items-center h-[145px] container"
+    className="flex justify-between items-center container h-[145px]"
     transition={{
      type: "spring",
      stiffness: 300,
      damping: 15,
     }}
-    animate={{
-     height: isSticky ? "80px" : isMd ? "142px" : "100px",
-    }}>
+    variants={headerMotion}
+    initial="initial"
+    animate="animate">
     <h1 className="text-3xl">SAAD</h1>
     <nav className="p-[6px] rounded-full absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 hidden md:flex">
      <ul className="flex relative isolate group">
