@@ -2,7 +2,7 @@
 
 import useScrollStore from "@/stores/useScrollStore";
 import { useMediaQuery } from "@react-hook/media-query";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import Link from "next/link";
 import { Button } from "./ui/button";
 

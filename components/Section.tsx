@@ -1,3 +1,7 @@
+"use client";
+
+import { motion } from "motion/react";
+
 interface SectionProps {
  children: React.ReactNode;
  title: string;
@@ -15,18 +19,63 @@ const Section: React.FC<SectionProps> = ({
  containerClass,
  contentWrapperClass,
 }) => {
+ const leftColMotion = {
+  initial: {
+   x: -20,
+   opacity: 0,
+  },
+  animate: {
+   opacity: 1,
+   x: 0,
+   transition: {
+    type: "spring",
+    stiffness: 300,
+    damping: 15,
+    duration: 1,
+   },
+  },
+ };
+ const rightColMotion = {
+  initial: {
+   y: -20,
+   opacity: 0,
+  },
+  animate: {
+   opacity: 1,
+   y: 0,
+   transition: {
+    type: "spring",
+    stiffness: 300,
+    damping: 15,
+    duration: 1,
+   },
+  },
+ };
  return (
-  <section className={`${sectionClass}`}>
+  <motion.section
+   className={`${sectionClass}`}
+   initial="initial"
+   whileInView="animate"
+   viewport={{
+    once: true,
+    amount: 0.6,
+   }}>
    <div className={`container container-padding relative ${containerClass}`}>
     <div
      className={`w-full max-w-7xl flex justify-between flex-col sm:flex-row gap-7 modeChangeTransition ${contentWrapperClass}`}>
-     <h2 className="w-full sm:w-auto text-2xl md:text-3xl md:sticky md:top-30 h-fit mr-6 min-w-[6.25rem] modeChangeTransition">
+     <motion.h2
+      className="w-full sm:w-auto text-2xl md:text-3xl md:sticky md:top-30 h-fit mr-6 min-w-[6.25rem] modeChangeTransition"
+      variants={leftColMotion}>
       {title}
-     </h2>
-     <div className={`flex-1 max-w-5xl ${rightColClass}`}>{children}</div>
+     </motion.h2>
+     <motion.div
+      className={`flex-1 max-w-5xl ${rightColClass}`}
+      variants={rightColMotion}>
+      {children}
+     </motion.div>
     </div>
    </div>
-  </section>
+  </motion.section>
  );
 };
 

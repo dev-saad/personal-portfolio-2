@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
-import { HTMLMotionProps } from "framer-motion";
+import { HTMLMotionProps } from "motion/react";
 
 interface InputProps extends HTMLMotionProps<"input"> {
  hasError?: boolean; // Add the hasError prop

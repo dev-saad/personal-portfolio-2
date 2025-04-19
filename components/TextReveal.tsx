@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
+import { motion, useInView } from "motion/react";
 import { useRef } from "react";
 
 const containerVariants = {
@@ -38,7 +38,11 @@ export default function TextReveal({
  lineClassName?: string;
 }) {
  const ref = useRef(null);
- const isInView = useInView(ref, { once: true, margin: "0px 0px -50px 0px" });
+ const isInView = useInView(ref, {
+  once: true,
+  margin: "0px 0px -50px 0px",
+  amount: 0.3,
+ });
 
  const lines = text.split("\n");
 

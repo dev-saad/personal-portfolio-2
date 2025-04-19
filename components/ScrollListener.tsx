@@ -1,7 +1,7 @@
 "use client";
 
 import useScrollStore from "@/stores/useScrollStore";
-import { useMotionValueEvent, useScroll } from "framer-motion";
+import { useMotionValueEvent, useScroll } from "motion/react";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 

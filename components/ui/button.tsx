@@ -2,7 +2,7 @@
 
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
@@ -89,7 +89,7 @@ function Button({
    className="relative isolate"
    initial
    whileHover="animate"
-   whileTap="animate"
+   //  whileTap="animate"
    animate="initial">
    <Comp
     data-slot="button"

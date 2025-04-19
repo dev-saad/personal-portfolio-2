@@ -2,7 +2,7 @@
 
 import useScrollStore from "@/stores/useScrollStore";
 import { useMediaQuery } from "@react-hook/media-query";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FC, useEffect, useRef, useState } from "react";

@@ -2,8 +2,8 @@
 
 import { useMediaQuery } from "@react-hook/media-query";
 import Autoplay from "embla-carousel-autoplay";
-import { motion } from "framer-motion";
 import { LinkIcon } from "lucide-react";
+import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -82,10 +82,13 @@ const ProjectsCarousel = () => {
         duration: 0.3,
         ease: ["backIn", "backOut", "backInOut"],
        }}
-       initial={{ scale: 0.95, rotate: Math.random() < 0.5 ? -3 : 3 }}
+       initial={{
+        scale: current === index ? 1 : 0.9,
+        rotate: current === index ? 0 : index % 2 === 0 ? 5 : -5, // Alternate rotation based on index
+       }}
        animate={{
         scale: current === index ? 1 : 0.9,
-        rotate: current === index ? 0 : Math.random() < 0.5 ? -3 : 3,
+        rotate: current === index ? 0 : index % 2 === 0 ? 5 : -5,
         boxShadow:
          current === index
           ? isScreenSm

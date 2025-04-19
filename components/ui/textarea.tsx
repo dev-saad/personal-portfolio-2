@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { HTMLMotionProps, motion } from "framer-motion";
+import { HTMLMotionProps, motion } from "motion/react";
 
 interface InputProps extends HTMLMotionProps<"textarea"> {
  hasError?: boolean; // Add the hasError prop

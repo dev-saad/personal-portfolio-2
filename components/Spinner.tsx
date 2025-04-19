@@ -1,6 +1,6 @@
 "use client";
 
-import { HTMLMotionProps, motion } from "framer-motion";
+import { HTMLMotionProps, motion } from "motion/react";
 
 interface SpinnerProps extends HTMLMotionProps<"div"> {
  className?: string;
