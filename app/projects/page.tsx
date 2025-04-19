@@ -41,7 +41,9 @@ export const metadata: Metadata = {
   title: "Projects | Saad Karim – Front-End Developer",
   description:
    "Explore my portfolio of modern, responsive websites built with React, Next.js, and Tailwind CSS.",
-  images: ["/public/projects-pictures/good-lawyer-banner.png"],
+  images: [
+   "https://alsaadkarim.com/projects-pictures/good-lawyer-banner.png?w=1920&q=75",
+  ],
   creator: "@alsaadkarim", // Replace with your Twitter handle if available
  },
  alternates: {
