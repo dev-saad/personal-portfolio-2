@@ -9,6 +9,7 @@ interface SectionProps {
  sectionClass?: string;
  containerClass?: string;
  contentWrapperClass?: string;
+ useAmount?: number;
 }
 
 const Section: React.FC<SectionProps> = ({
@@ -18,6 +19,7 @@ const Section: React.FC<SectionProps> = ({
  sectionClass,
  containerClass,
  contentWrapperClass,
+ useAmount,
 }) => {
  const leftColMotion = {
   initial: {
@@ -51,6 +53,7 @@ const Section: React.FC<SectionProps> = ({
    },
   },
  };
+
  return (
   <motion.section
    className={`${sectionClass}`}
@@ -58,7 +61,8 @@ const Section: React.FC<SectionProps> = ({
    whileInView="animate"
    viewport={{
     once: true,
-    amount: 0.5,
+    margin: useAmount ? "0px" : "0px 0px -300px 0px",
+    amount: useAmount || 0,
    }}>
    <div className={`container container-padding relative ${containerClass}`}>
     <div

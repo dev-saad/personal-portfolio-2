@@ -84,7 +84,7 @@ const About = () => {
      </MotionCard>
     ))}
    </Section>
-   <Section title="" containerClass="!pt-0 !pb-16">
+   <Section title="" containerClass="!pt-0 !pb-16" useAmount={0.5}>
     <div className="flex justify-center items-center flex-col 2sm:flex-row gap-5">
      <Link href="/contact">
       <Button variant="link" size="sm">
