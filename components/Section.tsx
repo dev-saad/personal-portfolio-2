@@ -61,7 +61,7 @@ const Section: React.FC<SectionProps> = ({
    whileInView="animate"
    viewport={{
     once: true,
-    margin: useAmount ? "0px" : "0px 0px -300px 0px",
+    margin: useAmount ? "0px" : "0px 0px -400px 0px",
     amount: useAmount || 0,
    }}>
    <div className={`container container-padding relative ${containerClass}`}>
