@@ -79,10 +79,15 @@ const Footer = () => {
  const isSticky = useScrollStore((s) => s.isFooterSticky);
  const direction = useScrollStore((s) => s.scrollDirection);
  const isPageScrollable = useScrollStore((s) => s.isPageScrollable);
+ const isFirefoxMobile =
+  typeof navigator !== "undefined" &&
+  /Firefox\/\d+.*Mobile|Mobile.*Firefox/.test(navigator.userAgent);
  const footerMotion = {
   initial: {
    rotate: 0.02,
-   height: !isPageScrollable
+   height: isFirefoxMobile
+    ? "65px"
+    : !isPageScrollable
     ? isMd
       ? "142px"
       : "100px"
@@ -95,7 +100,6 @@ const Footer = () => {
     : "100px",
   },
  };
-
  console.log(direction);
  return (
   <motion.footer
