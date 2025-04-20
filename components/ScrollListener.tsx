@@ -14,37 +14,30 @@ export default function ScrollListener() {
  const setIsFooterSticky = useScrollStore((s) => s.setIsFooterSticky);
  const setIsPageScrollable = useScrollStore((s) => s.setIsPageScrollable);
 
- const checkScrollable = () => {
-  const isScrollable = document.body.scrollHeight > window.innerHeight;
-  setIsPageScrollable(isScrollable);
- };
-
- useEffect(() => {
-  checkScrollable(); // run on initial mount
-  window.addEventListener("resize", checkScrollable);
-
-  return () => {
-   window.removeEventListener("resize", checkScrollable);
-  };
- }, []);
-
- // 👇 re-check on route change
- useEffect(() => {
-  setTimeout(checkScrollable, 50); // small delay ensures DOM is ready
- }, [pathname]);
-
  useMotionValueEvent(scrollY, "change", (current) => {
   const prev = scrollY.getPrevious() ?? 0;
   const diff = current - prev;
 
   const isScrollingDown = diff > 0 && current > 100;
   const scrollBottom =
-   window.innerHeight + current >= document.body.scrollHeight;
+   window.innerHeight + current >= document.documentElement.scrollHeight - 1;
+  const isScrollable =
+   document.documentElement.scrollHeight > window.innerHeight;
 
   setScrollDirection(isScrollingDown ? "down" : "up");
   setIsHeaderSticky(current > 0);
   setIsFooterSticky(!scrollBottom);
+  setIsPageScrollable(isScrollable);
  });
+
+ // Check scrollable again on route change
+ useEffect(() => {
+  setTimeout(() => {
+   const isScrollable =
+    document.documentElement.scrollHeight > window.innerHeight;
+   setIsPageScrollable(isScrollable);
+  }, 50);
+ }, [pathname]);
 
  return null;
 }
