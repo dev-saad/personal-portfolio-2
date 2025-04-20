@@ -1,35 +1,93 @@
+"use client";
+
+import { animate, motion, useMotionValue, useTransform } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "./ui/button";
 
 const MobileMenu = () => {
  const [isMenuOpen, setIsMenuOpen] = useState(false);
- const navLinks: {
-  name: string;
-  href: string;
- }[] = [
+ const [isDragging, setIsDragging] = useState(false);
+ const pathname = usePathname();
+
+ const navLinks = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about" },
   { name: "Projects", href: "/projects" },
   { name: "Contact", href: "/contact" },
  ];
- const pathname = usePathname();
- useEffect(() => {
-  if (isMenuOpen) {
-   document.body.style.overflow = "hidden";
-  } else {
-   document.body.style.overflow = "auto";
+
+ const x = useMotionValue(0);
+ const opacity = useTransform(x, [-150, 0, 150], [1, 0, 0]);
+ const translateY = useTransform(x, [-150, 0, 150], [0, 80, 80]);
+ const startXRef = useRef<number | null>(null);
+
+ const resetDrag = useCallback(() => {
+  animate(x, 0, { duration: 0.2 });
+  setTimeout(() => setIsDragging(false), 100);
+ }, [x]);
+
+ const handleTouchStart = useCallback((e: TouchEvent) => {
+  const touchX = e.touches[0].clientX;
+
+  // Only trigger if swipe starts near screen edge (left or right 20px)
+  if (!isMenuOpen && touchX < 20) {
+   startXRef.current = touchX;
   }
+
+  if (isMenuOpen && touchX > window.innerWidth - 20) {
+   startXRef.current = touchX;
+  }
+ }, []);
+
+ const handleTouchMove = useCallback(
+  (e: TouchEvent) => {
+   setIsDragging(true);
+   if (startXRef.current !== null) {
+    const deltaX = e.touches[0].clientX - startXRef.current;
+    if (!isMenuOpen && deltaX < 0) x.set(Math.max(deltaX, -150));
+    if (isMenuOpen && deltaX > 0) x.set(Math.min(deltaX, 150));
+   }
+  },
+  [isMenuOpen, x]
+ );
+
+ const handleTouchEnd = useCallback(() => {
+  const deltaX = x.get();
+  if (!isMenuOpen && deltaX < -80) return setIsMenuOpen(true);
+  if (isMenuOpen && deltaX > 80) return setIsMenuOpen(false);
+  resetDrag();
+ }, [isMenuOpen, x, resetDrag]);
+
+ useEffect(() => {
+  window.addEventListener("touchstart", handleTouchStart);
+  window.addEventListener("touchmove", handleTouchMove);
+  window.addEventListener("touchend", handleTouchEnd);
+  return () => {
+   window.removeEventListener("touchstart", handleTouchStart);
+   window.removeEventListener("touchmove", handleTouchMove);
+   window.removeEventListener("touchend", handleTouchEnd);
+  };
+ }, [handleTouchStart, handleTouchMove, handleTouchEnd]);
+
+ useEffect(() => {
+  animate(x, 0, { duration: 0.2 });
  }, [isMenuOpen]);
+
+ const toggleMenu = () => {
+  setIsMenuOpen((prev) => !prev);
+  setIsDragging(false);
+  x.set(0);
+ };
 
  return (
   <div className="md:hidden">
    <Button
     variant="ghost"
     size="sm"
-    className="flex flex-col items-center justify-center w-11 h-8 md:hidden cursor-pointer px-2.5"
-    onClick={() => setIsMenuOpen(!isMenuOpen)}>
+    className="flex flex-col items-center justify-center w-11 h-8 cursor-pointer px-2.5"
+    onClick={toggleMenu}>
     <div
      className={`w-full h-0.5 bg-primary origin-center duration-300 ${
       isMenuOpen && "translate-y-2 rotate-45"
@@ -46,16 +104,34 @@ const MobileMenu = () => {
      }`}
     />
    </Button>
-   <ul
-    className={`absolute top-full left-0 w-full h-screen bg-radial-(--radial-background) shadow-xl duration-300 py-5 border-t ${
+
+   <motion.ul
+    style={{
+     opacity: isDragging
+      ? opacity.get() >= 0.5 && isMenuOpen
+        ? 1
+        : opacity
+      : isMenuOpen
+      ? 1
+      : 0,
+     y: isDragging
+      ? translateY.get() <= 40 && isMenuOpen
+        ? 0
+        : translateY
+      : isMenuOpen
+      ? 0
+      : 80,
+    }}
+    className={`absolute top-full left-0 w-full h-screen bg-radial-(--radial-background) shadow-xl py-5 border-t transition-all duration-300 z-50 ${
      isMenuOpen
-      ? "opacity-100 translate-y-0 pointer-events-auto border-primary/20"
-      : "opacity-0 translate-y-10 pointer-events-none border-primary/0"
+      ? "pointer-events-auto border-primary/20"
+      : "pointer-events-none border-transparent"
     }`}>
     {navLinks.map((link, index) => {
      const isActive =
       pathname === link.href ||
       (pathname.startsWith(link.href) && link.href !== "/");
+
      return (
       <li
        key={index}
@@ -63,6 +139,7 @@ const MobileMenu = () => {
        onClick={() => {
         setTimeout(() => {
          setIsMenuOpen(false);
+         x.set(0);
         }, 300);
        }}>
        <Link
@@ -75,7 +152,7 @@ const MobileMenu = () => {
       </li>
      );
     })}
-   </ul>
+   </motion.ul>
   </div>
  );
 };
