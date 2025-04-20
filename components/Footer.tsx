@@ -81,6 +81,7 @@ const Footer = () => {
  const isPageScrollable = useScrollStore((s) => s.isPageScrollable);
  const footerMotion = {
   initial: {
+   rotate: 0.02,
    height: !isPageScrollable
     ? isMd
       ? "142px"
@@ -119,7 +120,7 @@ const Footer = () => {
     backgroundColor: "transparent",
    }}>
    <motion.div
-    className="container flex items-center justify-between flex-wrap"
+    className="container flex items-center justify-between flex-wrap will-change-transform"
     transition={{
      type: "spring",
      stiffness: 300,
