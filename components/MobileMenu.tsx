@@ -29,16 +29,38 @@ const MobileMenu = () => {
  }, [x]);
 
  const handleTouchStart = useCallback((e: TouchEvent) => {
+  const screenWidth = window.innerWidth;
   const touchX = e.touches[0].clientX;
+  const touchTarget = e.target as HTMLElement;
 
-  // Only trigger if swipe starts near screen edge (left or right 20px)
-  if (!isMenuOpen && touchX < 20) {
-   startXRef.current = touchX;
-  }
+  // Cancel if started inside a carousel
+  if (touchTarget.closest('[data-slot="carousel"]')) return;
+  startXRef.current = touchX;
 
-  if (isMenuOpen && touchX > window.innerWidth - 20) {
-   startXRef.current = touchX;
-  }
+  // if (!isMenuOpen) {
+  //  startXRef.current = null;
+  // } else {
+  //  startXRef.current = touchX;
+  // }
+
+  // if (!isMenuOpen && touchX < 50) {
+  //  console.log("Swipe started from LEFT edge");
+  //  startXRef.current = touchX;
+  // }
+  // if (!isMenuOpen && touchX > screenWidth - 50) {
+  //  console.log("Swipe started from RIGHT edge");
+  //  startXRef.current = touchX;
+  // }
+  // const touchX = e.touches[0].clientX;
+
+  // // Only trigger if swipe starts near screen edge (left or right 20px)
+  // if (!isMenuOpen && touchX < 20) {
+  //  startXRef.current = touchX;
+  // }
+
+  // if (isMenuOpen && touchX > window.innerWidth - 20) {
+  //  startXRef.current = touchX;
+  // }
  }, []);
 
  const handleTouchMove = useCallback(
