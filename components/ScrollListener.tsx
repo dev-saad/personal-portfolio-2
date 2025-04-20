@@ -20,7 +20,11 @@ export default function ScrollListener() {
 
   const isScrollingDown = diff > 0 && current > 100;
   const scrollBottom =
-   window.innerHeight + current >= document.documentElement.scrollHeight - 1;
+   window.innerHeight + current >= document.documentElement.scrollHeight - 50;
+  console.log(
+   window.innerHeight + current,
+   document.documentElement.scrollHeight
+  );
   const isScrollable =
    document.documentElement.scrollHeight > window.innerHeight;
 
