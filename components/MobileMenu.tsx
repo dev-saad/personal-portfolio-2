@@ -29,7 +29,6 @@ const MobileMenu = () => {
  }, [x]);
 
  const handleTouchStart = useCallback((e: TouchEvent) => {
-  const screenWidth = window.innerWidth;
   const touchX = e.touches[0].clientX;
   const touchTarget = e.target as HTMLElement;
 
