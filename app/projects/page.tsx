@@ -16,39 +16,6 @@ export const metadata: Metadata = {
   "Freelance web developer",
   "Saad Karim projects",
  ],
- authors: [{ name: "Saad Karim", url: "https://alsaadkarim.com" }],
- creator: "Saad Karim",
- metadataBase: new URL("https://alsaadkarim.com"),
- openGraph: {
-  title: "Projects | Saad Karim – Front-End Developer",
-  description:
-   "Showcasing custom-coded websites built with modern web technologies. Discover how I help businesses go live with fast, responsive, and SEO-optimized solutions.",
-  url: "https://alsaadkarim.com/projects",
-  siteName: "Saad Karim",
-  images: [
-   {
-    url: "/og-projects.jpg",
-    width: 1200,
-    height: 630,
-    alt: "Saad Karim Project Showcase",
-   },
-  ],
-  locale: "en_US",
-  type: "website",
- },
- twitter: {
-  card: "summary_large_image",
-  title: "Projects | Saad Karim – Front-End Developer",
-  description:
-   "Explore my portfolio of modern, responsive websites built with React, Next.js, and Tailwind CSS.",
-  images: [
-   "https://alsaadkarim.com/projects-pictures/good-lawyer-banner.png?w=1920&q=75",
-  ],
-  creator: "@alsaadkarim", // Replace with your Twitter handle if available
- },
- alternates: {
-  canonical: "https://alsaadkarim.com/projects",
- },
 };
 
 const Projects = () => {
