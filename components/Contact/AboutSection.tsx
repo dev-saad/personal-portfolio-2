@@ -34,6 +34,7 @@ const AboutSection = () => {
         objectFit="cover"
         objectPosition="center"
         className={`dark:grayscale-100 grayscale-0 modeChangeTransition`}
+        priority
        />
       </motion.div>
       <motion.div
