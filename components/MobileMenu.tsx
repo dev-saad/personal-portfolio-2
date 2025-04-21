@@ -37,7 +37,7 @@ const MobileMenu = ({
 
  const resetMenu = () => {
   setIsMenuOpen(false);
-  x.set(0);
+  x.set(maxDrag);
  };
 
  useEffect(() => {
@@ -49,14 +49,21 @@ const MobileMenu = ({
   const touchTarget = e.target as HTMLElement;
 
   // Cancel if started inside a carousel
-  if (touchTarget.closest('[data-slot="carousel"]')) return;
+  console.log(touchTarget);
+  if (touchTarget.closest('[data-slot="carousel"]')) {
+   resetMenu();
+   return;
+  }
   startXRef.current = touchX;
  }, []);
 
  const handleTouchMove = useCallback(
   (e: TouchEvent) => {
    const touchTarget = e.target as HTMLElement;
-   if (touchTarget.closest('[data-slot="carousel"]')) return;
+   if (touchTarget.closest('[data-slot="carousel"]')) {
+    resetMenu();
+    return;
+   }
    if (startXRef.current !== null) {
     const deltaX = e.touches[0].clientX - startXRef.current;
     if (!isMenuOpen && deltaX < -40) {
