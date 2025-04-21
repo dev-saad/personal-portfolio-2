@@ -28,7 +28,7 @@ const MobileMenu = ({
   { name: "Projects", href: "/projects" },
   { name: "Contact", href: "/contact" },
  ];
- const maxDrag = 200;
+ const maxDrag = 400;
  const x = useMotionValue(0);
  const opacity = useTransform(x, [-maxDrag, 0, maxDrag], [1, 0, 0]);
  const translateY = useTransform(x, [-maxDrag, 0, maxDrag], [0, 200, 200]);
@@ -59,23 +59,16 @@ const MobileMenu = ({
    if (touchTarget.closest('[data-slot="carousel"]')) return;
    if (startXRef.current !== null) {
     const deltaX = e.touches[0].clientX - startXRef.current;
-    if (!isMenuOpen && deltaX < 0) {
+    if (!isMenuOpen && deltaX < -40) {
      x.set(Math.max(deltaX, -maxDrag));
      setIsMenuOpen(true);
      setShowHeader(true);
     }
-    if (deltaX > 0) {
+    if (deltaX > 40) {
      x.set(Math.max(deltaX, maxDrag));
      setIsMenuOpen(false);
      setShowHeader(false);
     }
-    //  if (!isMenuOpen && deltaX < 0) x.set(Math.max(deltaX, -150));
-    //  if (isMenuOpen && deltaX > 0) x.set(Math.min(deltaX, 150));
-    // if (x.get() < -(maxDrag / 2)) {
-    //  setIsMenuOpen(true);
-    // } else {
-    //  setIsMenuOpen(false);
-    // }
    }
   },
   [x]
@@ -91,17 +84,13 @@ const MobileMenu = ({
   window.addEventListener("touchstart", handleTouchStart);
   window.addEventListener("touchmove", handleTouchMove);
   window.addEventListener("touchend", handleTouchEnd);
-  if (isMenuOpen) {
-   document.body.style.overflowY = "hidden";
-  } else {
-   document.body.style.overflowY = "auto";
-  }
+
   return () => {
    window.removeEventListener("touchstart", handleTouchStart);
    window.removeEventListener("touchmove", handleTouchMove);
    window.removeEventListener("touchend", handleTouchEnd);
   };
- }, [handleTouchStart, handleTouchMove, handleTouchEnd, isMenuOpen]);
+ }, [handleTouchStart, handleTouchMove, handleTouchEnd]);
 
  const toggleMenu = () => {
   setIsMenuOpen(!isMenuOpen);
@@ -111,6 +100,14 @@ const MobileMenu = ({
    x.set(-maxDrag);
   }
  };
+
+ useEffect(() => {
+  if (isMenuOpen) {
+   document.body.style.overflowY = "hidden";
+  } else {
+   document.body.style.overflowY = "auto";
+  }
+ }, [isMenuOpen]);
 
  return (
   <div className="md:hidden isolate">
@@ -150,7 +147,7 @@ const MobileMenu = ({
      opacity: opacity,
      x: translateY,
     }}
-    className={`absolute top-0 right-0 w-full max-w-52 h-screen bg-radial-(--radial-background) pb-5 pt-[100px] transition-all duration-300 -z-10 border-l ${
+    className={`absolute top-0 right-0 w-full max-w-[200px] h-screen bg-radial-(--radial-background) pb-5 pt-[100px] transition-all duration-300 -z-10 border-l ${
      isMenuOpen
       ? "pointer-events-auto border-l-primary/20"
       : "pointer-events-none border-l-primary/0"
