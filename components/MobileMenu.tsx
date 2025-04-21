@@ -143,7 +143,7 @@ const MobileMenu = ({
     style={{
      opacity: opacity,
     }}
-    onClick={() => setIsMenuOpen(false)}
+    onClick={() => resetMenu()}
    />
    <motion.div
     style={{
