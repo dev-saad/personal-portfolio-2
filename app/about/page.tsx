@@ -71,7 +71,8 @@ const About = () => {
    </Section>
    <Section
     title="Tells"
-    rightColClass="grid grid-cols-1 2sm:grid-cols-2 gap-5">
+    rightColClass="grid grid-cols-1 2sm:grid-cols-2 gap-5"
+    useAmount={0.5}>
     {testimonials.map(({ name, tell }, index) => (
      <MotionCard
       key={index}

@@ -26,7 +26,7 @@ export default function TextReveal({
   show: {
    transition: {
     delayChildren: isMd ? 1 : 0,
-    staggerChildren: 0.4,
+    staggerChildren: isMd ? 0.4 : 0.2,
    },
   },
  };
