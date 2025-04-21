@@ -38,7 +38,7 @@ export const metadata: Metadata = {
  openGraph: {
   title: "Saad Karim | Front-End Developer",
   description:
-   "Custom-coded, high-performance websites built with React, Next.js, and modern tech.",
+   "Freelance front-end developer building clean, fast websites with React, Next.js, and Tailwind CSS",
   url: "https://alsaadkarim.com",
   siteName: "Saad Karim",
   images: [
