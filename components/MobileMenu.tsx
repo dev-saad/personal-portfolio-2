@@ -101,7 +101,7 @@ const MobileMenu = ({
    window.removeEventListener("touchmove", handleTouchMove);
    window.removeEventListener("touchend", handleTouchEnd);
   };
- }, [handleTouchStart, handleTouchMove, handleTouchEnd]);
+ }, [handleTouchStart, handleTouchMove, handleTouchEnd, isMenuOpen]);
 
  const toggleMenu = () => {
   setIsMenuOpen(!isMenuOpen);
