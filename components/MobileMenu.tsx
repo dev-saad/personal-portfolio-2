@@ -171,8 +171,7 @@ const MobileMenu = ({
         className="text-center w-full h-14"
         onClick={() => {
          setTimeout(() => {
-          setIsMenuOpen(false);
-          x.set(0);
+          resetMenu();
          }, 300);
         }}>
         <Link
