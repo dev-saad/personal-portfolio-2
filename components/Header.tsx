@@ -37,6 +37,7 @@ const Header: FC = () => {
  >();
  const [hoverLinkWidth, setHoverLinkWidth] = useState<number | undefined>();
  const [activeLinkWidth, setActiveLinkWidth] = useState<number | undefined>();
+ const [showHeader, setShowHeader] = useState(false);
  const linkRef = useRef<(HTMLAnchorElement | null)[]>([]);
  const pathname = usePathname();
 
@@ -73,7 +74,7 @@ const Header: FC = () => {
     backdropFilter: isSticky ? "blur(16px)" : "blur(0px)",
    }}
    animate={{
-    opacity: direction === "down" ? 0 : 1,
+    opacity: showHeader ? 1 : direction === "down" ? 0 : 1,
     backgroundColor: isSticky
      ? "hsl(from var(--switchColor) h s l / 0.5)"
      : "transparent",
@@ -169,7 +170,7 @@ const Header: FC = () => {
      </ul>
     </nav>
     <div className="flex gap-2 items-center">
-     <MobileMenu />
+     <MobileMenu setShowHeader={setShowHeader} />
      <div className="w-11 h-11 flex justify-center items-center">
       <ThemeToggle />
      </div>

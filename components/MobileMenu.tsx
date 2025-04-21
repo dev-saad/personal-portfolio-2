@@ -4,11 +4,22 @@ import { useMediaQuery } from "@react-hook/media-query";
 import { motion, useMotionValue, useTransform } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+ Dispatch,
+ SetStateAction,
+ useCallback,
+ useEffect,
+ useRef,
+ useState,
+} from "react";
 import { Button } from "./ui/button";
 
-const MobileMenu = () => {
- const [isMenuOpen, setIsMenuOpen] = useState(false);
+const MobileMenu = ({
+ setShowHeader,
+}: {
+ setShowHeader: Dispatch<SetStateAction<boolean>>;
+}) => {
+ const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
  const pathname = usePathname();
 
  const navLinks = [
@@ -51,10 +62,12 @@ const MobileMenu = () => {
     if (!isMenuOpen && deltaX < 0) {
      x.set(Math.max(deltaX, -maxDrag));
      setIsMenuOpen(true);
+     setShowHeader(true);
     }
     if (deltaX > 0) {
      x.set(Math.max(deltaX, maxDrag));
      setIsMenuOpen(false);
+     setShowHeader(false);
     }
     //  if (!isMenuOpen && deltaX < 0) x.set(Math.max(deltaX, -150));
     //  if (isMenuOpen && deltaX > 0) x.set(Math.min(deltaX, 150));
