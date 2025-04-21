@@ -132,11 +132,9 @@ const Footer = () => {
     variants={footerMotion}
     initial="initial"
     animate="initial">
-    <Link href="mailto:hello@alsaadkarim.com">
+    <Link href="mailto:hi@alsaadkarim.com">
      <Button variant="link" size="sm" className="px-0">
-      <span className="hidden 2sm:block text-current">
-       hello@alsaadkarim.com
-      </span>
+      <span className="hidden 2sm:block text-current">hi@alsaadkarim.com</span>
       <span className="block 2sm:hidden text-current">mail.me</span>
      </Button>
     </Link>
