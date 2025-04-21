@@ -2,6 +2,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ScrollListener from "@/components/ScrollListener";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import { ThemeProvider } from "next-themes";
 import { Donegal_One, Geist } from "next/font/google";
@@ -91,6 +92,7 @@ export default function RootLayout({
      <Footer />
     </ThemeProvider>
     <Analytics />
+    <SpeedInsights />
    </body>
   </html>
  );
