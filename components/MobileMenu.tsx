@@ -49,7 +49,6 @@ const MobileMenu = ({
   const touchTarget = e.target as HTMLElement;
 
   // Cancel if started inside a carousel
-  console.log(touchTarget);
   if (touchTarget.closest('[data-slot="carousel"]')) {
    resetMenu();
    return;

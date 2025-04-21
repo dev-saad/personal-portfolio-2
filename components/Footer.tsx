@@ -77,7 +77,7 @@ const Footer = () => {
  const isMd = useMediaQuery("(width >= 48rem)");
 
  const isSticky = useScrollStore((s) => s.isFooterSticky);
- const direction = useScrollStore((s) => s.scrollDirection);
+ //  const direction = useScrollStore((s) => s.scrollDirection);
  const isPageScrollable = useScrollStore((s) => s.isPageScrollable);
  const isFirefoxMobile =
   typeof navigator !== "undefined" &&
@@ -100,7 +100,6 @@ const Footer = () => {
     : "100px",
   },
  };
- console.log(direction);
  return (
   <motion.footer
    className={`fixed bottom-0 left-0 w-full max-w-dvw`}

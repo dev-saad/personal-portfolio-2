@@ -67,7 +67,6 @@ export function ContactForm() {
   }
 
   setIsSending(true); // Set sending status to true
-  console.log("sent");
   const json = JSON.stringify(values);
   const response = await fetch("https://api.web3forms.com/submit", {
    method: "POST",
