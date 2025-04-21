@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   siteName: "Saad Karim",
   images: [
    {
-    url: "/saad-social-profile",
+    url: "https://alsaadkarim.com/saad-social-profile.png",
     width: 1200,
     height: 630,
     alt: "Saad Karim Portfolio",
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
   title: "Saad Karim | Front-End Developer",
   description:
    "Building fast and responsive websites using React, Next.js, and Tailwind CSS.",
-  images: ["/saad-social-profile"],
+  images: ["https://alsaadkarim.com/saad-social-profile.png"],
   creator: "@alsaadkarim", // optional
  },
  alternates: {

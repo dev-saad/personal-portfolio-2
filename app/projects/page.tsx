@@ -7,7 +7,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
  title: "Projects | Saad Karim – Front-End Developer",
  description:
-  "Explore web projects built with React, Next.js, Tailwind CSS, and more. See how I deliver fast, responsive, and modern websites for businesses.",
+  "Saad Karim web projects built with React, Next.js, Tailwind CSS, and more. See how I deliver fast, responsive, and modern websites for businesses.",
  keywords: [
   "Front-end projects",
   "Next.js portfolio",
