@@ -35,7 +35,7 @@
   @apply font-serif text-primary tracking-widest;
  }
  body {
-  @apply bg-radial-(--radial-background);
+  @apply bg-[radial-gradient(--radial-background)];
  }
  header,
  section,
