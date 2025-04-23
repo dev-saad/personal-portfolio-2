@@ -1,7 +1,7 @@
 "use client";
 
 import { useMediaQuery } from "@react-hook/media-query";
-import { motion, useMotionValue, useTransform } from "framer-motion";
+import { motion, useMotionValue, useTransform } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
