@@ -28,7 +28,7 @@ const MobileMenu = ({
   { name: "Projects", href: "/projects" },
   { name: "Contact", href: "/contact" },
  ];
- const maxDrag = 400;
+ const maxDrag = 300;
  const x = useMotionValue(0);
  const opacity = useTransform(x, [-maxDrag, 0, maxDrag], [1, 0, 0]);
  const translateY = useTransform(x, [-maxDrag, 0, maxDrag], [0, 200, 200]);
@@ -48,7 +48,7 @@ const MobileMenu = ({
   const touchX = e.touches[0].clientX;
   const touchTarget = e.target as HTMLElement;
 
-  // Cancel if started inside a carousel
+  // Cancel if started inside a something that is swipable
   if (touchTarget.closest('[data-slot="carousel"]')) {
    resetMenu();
    return;
