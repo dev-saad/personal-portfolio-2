@@ -26,6 +26,20 @@ export const metadata: Metadata = {
  title: "Saad Karim | Front-End Developer",
  description:
   "Freelance front-end developer building clean, fast websites with React, Next.js, and Tailwind CSS.",
+ icons: {
+  icon: [
+   {
+    media: "(prefer-color-scheme: light)",
+    url: "/favicon/light.png",
+    href: "/favicon/light.png",
+   },
+   {
+    media: "(prefer-color-scheme: dark)",
+    url: "/favicon/dark.png",
+    href: "/favicon/dark.png",
+   },
+  ],
+ },
  keywords: [
   "Front-end developer",
   "React developer",
@@ -44,7 +58,7 @@ export const metadata: Metadata = {
   siteName: "Saad Karim",
   images: [
    {
-    url: "https://alsaadkarim.com/saad-social-profile.png",
+    url: "/images/saad-social-profile.png",
     width: 1200,
     height: 630,
     alt: "Saad Karim Portfolio",
@@ -58,7 +72,7 @@ export const metadata: Metadata = {
   title: "Saad Karim | Front-End Developer",
   description:
    "Building fast and responsive websites using React, Next.js, and Tailwind CSS.",
-  images: ["https://alsaadkarim.com/saad-social-profile.png"],
+  images: ["/images/saad-social-profile.png"],
   creator: "@alsaadkarim", // optional
  },
  alternates: {

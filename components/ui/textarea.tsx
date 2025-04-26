@@ -26,7 +26,7 @@ function Textarea({ className, hasError, ...props }: InputProps) {
    }}
    data-slot="textarea"
    className={cn(
-    "ring-2 ring-primary placeholder:text-muted-foreground focus-visible:ring-secondary aria-invalid:ring-red-400 dark:bg-input/30 flex field-sizing-content min-h-16 w-full bg-transparent px-4 md:px-6 py-3 md:py-4 text-sm shadow-xs transition-[color,box-shadow] outline-none disabled:cursor-not-allowed disabled:opacity-50 md:text-base will-change-transform",
+    "ring-2 ring-primary placeholder:text-muted-foreground focus-visible:ring-secondary aria-invalid:ring-red-400 dark:bg-input/30 flex field-sizing-content min-h-16 w-full bg-transparent px-4 md:px-6 py-3 md:py-4 text-sm shadow-xs transition-[color,box-shadow] outline-none disabled:cursor-not-allowed disabled:opacity-50 md:text-base will-change-transform rounded-sm",
     className
    )}
    {...props}

@@ -203,20 +203,12 @@ export function ContactForm() {
          animate={{ width: "auto", opacity: 1, x: 0 }}
          exit={{ width: 0, opacity: 0, x: -30 }}
          transition={{ type: "tween", duration: 0.3 }}
-         className="overflow-hidden absolute left-7">
+         className="overflow-hidden">
          <Spinner className="w-4 border-2" />
         </motion.div>
        )}
       </AnimatePresence>
-      <motion.span
-       animate={{
-        x: isSending ? 10 : 0,
-        transition: {
-         type: "tween",
-         duration: 0.3,
-        },
-       }}
-       className="text-noChangeSecondary flex items-center">
+      <motion.span className="text-noChangeSecondary flex items-center">
        Send
        <AnimatePresence mode="wait">
         <motion.span

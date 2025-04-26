@@ -5,14 +5,12 @@ interface MotionCardProps {
  children: React.ReactNode;
  className?: string;
  index?: number | undefined | null;
- animateRotate?: boolean;
 }
 
 const MotionCard: React.FC<MotionCardProps> = ({
  children,
  index,
  className,
- animateRotate,
  ...props
 }) => {
  const cardMotion = {
@@ -43,7 +41,7 @@ const MotionCard: React.FC<MotionCardProps> = ({
  };
  return (
   <motion.div
-   className={`flex flex-col gap-2 shadow-lg shadow-noChangePrimary/5 ${
+   className={`flex flex-col gap-2 shadow-lg shadow-noChangePrimary/5 rounded-sm ${
     className ?? ""
    }`}
    initial="initial"
@@ -55,7 +53,7 @@ const MotionCard: React.FC<MotionCardProps> = ({
     initial: cardMotion.initial,
     animate: {
      ...cardMotion.animate,
-     rotate: !animateRotate ? 0 : index ? (index % 2 === 0 ? 2 : -2) : 2, // Alternate rotation based on index
+     rotate: index ? (index % 2 === 0 ? 2 : -2) : 2, // Alternate rotation based on index
     },
    }}
    {...props}>

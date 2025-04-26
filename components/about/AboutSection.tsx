@@ -1,6 +1,6 @@
 "use client";
 
-import SaadImage from "@/public/saad-profile.png";
+import SaadImage from "@/public/images/saad-profile.png";
 import { motion } from "motion/react";
 import Image from "next/image";
 import TextReveal from "../TextReveal";
@@ -13,7 +13,7 @@ const AboutSection = () => {
      <motion.div
       className={`flex-1 sm:max-w-[35.3%] pb-5 sm:pb-0 border-primary/20 h-fit static sm:sticky top-40 flex flex-col sm:flex-row aspect-[0.83/1] gap-6 md:gap-10 `}>
       <motion.div
-       className="relative w-full h-full max-w-3/4 sm:max-w-full will-change-transform"
+       className="relative w-full h-full max-w-3/4 sm:max-w-full will-change-transform rounded-sm overflow-hidden"
        initial={{
         opacity: 0,
         y: 20,

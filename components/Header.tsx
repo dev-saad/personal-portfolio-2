@@ -104,7 +104,7 @@ const Header: FC = () => {
        {activeLinkPosition != undefined ? (
         <motion.div
          className={
-          "absolute left-0 top-1/2 -translate-y-1/2 h-10 -z-10 bg-secondary will-change-transform"
+          "absolute left-0 top-1/2 -translate-y-1/2 h-10 -z-10 bg-secondary will-change-transform rounded-sm"
          }
          initial={{
           x: activeLinkPosition,
@@ -129,7 +129,7 @@ const Header: FC = () => {
        {hoverLinkPosition != undefined ? (
         <motion.div
          className={
-          "absolute left-0 top-1/2 -translate-y-1/2 h-10 -z-10 bg-primary/10 will-change-transform"
+          "absolute left-0 top-1/2 -translate-y-1/2 h-10 -z-10 bg-primary/10 will-change-transform rounded-sm"
          }
          initial={{
           x: hoverLinkPosition,
