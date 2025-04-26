@@ -20,7 +20,7 @@ interface ProjectPageProps {
  };
 }
 
-export default async function Project({ params }: ProjectPageProps) {
+export default async function Project({ params }: Awaited<ProjectPageProps>) {
  const { slug } = params;
  const project = await getProjectBySlug(slug);
 
