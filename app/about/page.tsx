@@ -1,7 +1,7 @@
 "use client";
 
-import AboutSection from "@/components/Contact/AboutSection";
-import MotionCard from "@/components/Contact/MotionCard";
+import AboutSection from "@/components/about/AboutSection";
+import MotionCard from "@/components/about/MotionCard";
 import Section from "@/components/Section";
 import { Button } from "@/components/ui/button";
 import {
@@ -88,13 +88,13 @@ const About = () => {
    <Section title="" containerClass="!pt-0 !pb-16" useAmount={0.5}>
     <div className="flex justify-center items-center flex-col 2sm:flex-row gap-5">
      <Link href="/contact">
-      <Button variant="link" size="sm">
+      <Button variant="link" size="lg">
        Contact Me
       </Button>
      </Link>
      <span className="text-base">or</span>
      <Link href="/projects">
-      <Button variant="link" size="sm">
+      <Button variant="link" size="lg">
        Check My Projects
       </Button>
      </Link>

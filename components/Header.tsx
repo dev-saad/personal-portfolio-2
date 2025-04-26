@@ -44,15 +44,19 @@ const Header: FC = () => {
  const isSticky = useScrollStore((s) => s.isHeaderSticky);
  const direction = useScrollStore((s) => s.scrollDirection);
 
- useEffect(() => {
-  linkRef.current = linkRef.current.slice(0, navLinks.length);
- }, [navLinks]);
+ // useEffect(() => {
+ //  linkRef.current = linkRef.current.slice(0, navLinks.length);
+ //  console.log(linkRef.current);
+ // }, [navLinks]);
 
  useEffect(() => {
   linkRef.current?.forEach((link) => {
-   if (link && link.classList.contains("active")) {
+   if (link?.pathname === `/${pathname.split("/")[1]}`) {
     setActiveLinkPosition(link.offsetLeft);
     setActiveLinkWidth(link.offsetWidth);
+    link.classList.add("text-noChangeSecondary", "delay-[0s]");
+   } else {
+    link?.classList.remove("text-noChangeSecondary", "delay-[0s]");
    }
   });
  }, [pathname]);
@@ -92,7 +96,7 @@ const Header: FC = () => {
     variants={headerMotion}
     animate="animate">
     <Link href="/">
-     <h1 className="text-3xl">SAAD</h1>
+     <h1 className="text-3xl">SK</h1>
     </Link>
     <nav className="p-[6px] rounded-full absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 hidden md:flex">
      <ul className="flex relative isolate group">
@@ -152,9 +156,7 @@ const Header: FC = () => {
        <li key={index} className="rounded-full overflow-hidden">
         <Link
          href={link}
-         className={`text-lg flex items-center px-4 py-4 justify-center font-medium duration-100 delay-100 ${
-          pathname === link && "text-noChangeSecondary active delay-[0s]"
-         }`}
+         className={`text-lg flex items-center px-4 py-4 justify-center font-medium duration-100 delay-100`}
          ref={(el) => {
           linkRef.current[index] = el;
          }}

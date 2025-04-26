@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import ScrollListener from "@/components/ScrollListener";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { MotionConfig } from "motion/react";
 import type { Metadata } from "next";
 import { ThemeProvider } from "next-themes";
 import { Donegal_One, Geist } from "next/font/google";
@@ -87,9 +88,11 @@ export default function RootLayout({
 
     <ThemeProvider enableSystem attribute="class" defaultTheme="system">
      <ScrollListener />
-     <Header />
-     <main className="grow flex flex-col">{children}</main>
-     <Footer />
+     <MotionConfig reducedMotion="user">
+      <Header />
+      <main className="grow flex flex-col">{children}</main>
+      <Footer />
+     </MotionConfig>
     </ThemeProvider>
     <Analytics />
     <SpeedInsights />

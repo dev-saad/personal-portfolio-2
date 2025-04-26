@@ -1,8 +1,10 @@
-import ProjectsCarousel from "@/components/ProjectsCarousel";
+import Projects from "@/components/projects";
 import Section from "@/components/Section";
 import { Button } from "@/components/ui/button";
+import { getProjects } from "@/lib/projects";
 import { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 
 export const metadata: Metadata = {
  title: "Projects | Saad Karim – Front-End Developer",
@@ -18,21 +20,20 @@ export const metadata: Metadata = {
  ],
 };
 
-const Projects = () => {
+const ProjectsPage = async () => {
+ const projects = await getProjects();
+
  return (
-  <Section
-   title="Projects"
-   sectionClass="my-auto"
-   containerClass="!py-0"
-   rightColClass="max-w-full"
-   contentWrapperClass="max-w-full">
-   <div className="w-full overflow-x-hidden flex flex-col">
-    <ProjectsCarousel />
+  <Section title="Projects">
+   <div className="w-full flex flex-col">
+    <Suspense fallback={<p>Loading feed...</p>}>
+     <Projects projects={projects} />
+    </Suspense>
     <div className="flex items-center mt-10">
      <p className="text-base md:text-lg">
       Want an awesome website for your business too?:
       <Link href="/contact" className="inline-block">
-       <Button variant="link" size="sm">
+       <Button variant="link" size="lg">
         Yes
        </Button>
       </Link>
@@ -43,7 +44,7 @@ const Projects = () => {
  );
 };
 
-export default Projects;
+export default ProjectsPage;
 
 // <section className="my-auto">
 //  <div className="container flex items-center">

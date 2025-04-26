@@ -3,14 +3,16 @@ import React from "react";
 
 interface MotionCardProps {
  children: React.ReactNode;
- className: string;
+ className?: string;
  index?: number | undefined | null;
+ animateRotate?: boolean;
 }
 
 const MotionCard: React.FC<MotionCardProps> = ({
  children,
  index,
  className,
+ animateRotate,
  ...props
 }) => {
  const cardMotion = {
@@ -53,7 +55,7 @@ const MotionCard: React.FC<MotionCardProps> = ({
     initial: cardMotion.initial,
     animate: {
      ...cardMotion.animate,
-     rotate: index ? (index % 2 === 0 ? 2 : -2) : 2, // Alternate rotation based on index
+     rotate: !animateRotate ? 0 : index ? (index % 2 === 0 ? 2 : -2) : 2, // Alternate rotation based on index
     },
    }}
    {...props}>

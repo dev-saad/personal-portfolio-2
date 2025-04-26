@@ -95,7 +95,7 @@ export default function Home() {
        duration: 1,
       }}>
       <Link className="" href="/about">
-       <Button variant="link" size="sm">
+       <Button variant="link" size="lg">
         Who am I?
        </Button>
       </Link>
