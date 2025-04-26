@@ -108,11 +108,7 @@ const MobileMenu = ({
  };
 
  useEffect(() => {
-  if (isMenuOpen) {
-   document.body.style.overflowY = "hidden";
-  } else {
-   document.body.style.overflowY = "auto";
-  }
+  document.body.style.overflowY = isMenuOpen ? "hidden" : "auto";
  }, [isMenuOpen]);
 
  return (
