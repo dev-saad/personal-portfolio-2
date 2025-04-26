@@ -136,7 +136,7 @@ const MobileMenu = ({
    </Button>
 
    <motion.div
-    className={`absolute w-full h-screen top-full bg-noChangePrimary/80 left-0 -z-20 duration-300 ${
+    className={`absolute w-full h-dvh top-full bg-noChangePrimary/80 left-0 -z-20 duration-300 ${
      isMenuOpen ? "pointer-events-auto" : "pointer-events-none"
     }`}
     style={{

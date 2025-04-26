@@ -87,7 +87,7 @@ const Footer = () => {
  };
  return (
   <motion.footer
-   className={`fixed bottom-0 left-0 w-full max-w-dvw`}
+   className={`fixed -bottom-0.5 left-0 w-full max-w-dvw`}
    animate={{
     opacity: 1,
     rotate: 0,
