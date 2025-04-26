@@ -79,14 +79,24 @@ const ProjectCard = ({ project }: { project: Project }) => {
      />
     </motion.div>
    )}
-   <div className="absolute inset-[0px] bg-noChangePrimary/60 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
    <motion.div
-    className="absolute left-0 top-0 h-full w-4/5 max-w-72 bg-noChangeSecondary/80 backdrop-blur-lg p-3 sm:p-6 flex flex-col gap-2 rounded-sm"
+    className="absolute inset-[0px] bg-noChangePrimary/60"
+    variants={{
+     initial: {
+      opacity: 0,
+     },
+     animate: {
+      opacity: 1,
+     },
+    }}
+   />
+   <motion.div
+    className="absolute left-0 top-0 h-full w-3/5 2sm:w-4/5 max-w-72 bg-noChangeSecondary/80 backdrop-blur-lg p-3 sm:p-6 flex flex-col gap-2 rounded-sm"
     variants={layerMotion}>
     <h3 className="text-base md:text-lg text-noChangePrimary line-clamp-1 2sm:line-clamp-2">
      {project.title}
     </h3>
-    <p className="text-xs md:text-sm text-noChangePrimary/70 line-clamp-1 sm:line-clamp-2 lg:line-clamp-1 xl:line-clamp-2">
+    <p className="text-xs md:text-sm text-noChangePrimary/70 line-clamp-2 lg:line-clamp-1 xl:line-clamp-2">
      {project.summary}
     </p>
     <div className="flex flex-col gap-1">
