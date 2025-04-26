@@ -14,12 +14,10 @@ export async function generateStaticParams() {
  return slugs;
 }
 
-export default async function Project({
- params,
-}: {
- params: { slug: Promise<string> };
-}) {
- const slug = await params.slug;
+type Params = Promise<{ slug: string }>;
+
+export default async function Project({ params }: { params: Params }) {
+ const { slug } = await params;
  const project = await getProjectBySlug(slug);
 
  if (!project) {
