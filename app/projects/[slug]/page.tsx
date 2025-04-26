@@ -17,7 +17,7 @@ export async function generateStaticParams() {
 export default async function Project({
  params,
 }: {
- params: { slug: string };
+ params: { slug: Promise<string> };
 }) {
  const { slug } = await params;
  const project = await getProjectBySlug(slug);
