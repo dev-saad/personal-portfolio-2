@@ -14,11 +14,13 @@ export async function generateStaticParams() {
  return slugs;
 }
 
-export default async function Project({
- params,
-}: {
- params: { slug: string };
-}) {
+interface ProjectPageProps {
+ params: {
+  slug: string;
+ };
+}
+
+export default async function Project({ params }: ProjectPageProps) {
  const { slug } = params;
  const project = await getProjectBySlug(slug);
 
