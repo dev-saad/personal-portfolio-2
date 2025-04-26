@@ -19,7 +19,7 @@ export default async function Project({
 }: {
  params: { slug: Promise<string> };
 }) {
- const { slug } = await params;
+ const slug = await params.slug;
  const project = await getProjectBySlug(slug);
 
  if (!project) {

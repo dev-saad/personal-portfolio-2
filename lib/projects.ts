@@ -19,15 +19,12 @@ export type ProjectMetadata = {
  builtWith?: string[];
 };
 
-export async function getProjectBySlug(
- slug: Promise<string>
-): Promise<Project | null> {
+export async function getProjectBySlug(slug: string): Promise<Project | null> {
  try {
-  const resolvedSlug = await slug;
-  const filePath = path.join(rootDirectory, `${resolvedSlug}.mdx`);
+  const filePath = path.join(rootDirectory, `${slug}.mdx`);
   const fileContent = fs.readFileSync(filePath, { encoding: "utf8" });
   const { data, content } = matter(fileContent);
-  return { metadata: { ...data, slug: resolvedSlug }, content };
+  return { metadata: { ...data, slug }, content };
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
  } catch (error) {
   return null;
