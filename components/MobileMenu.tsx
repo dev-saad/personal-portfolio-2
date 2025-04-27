@@ -149,7 +149,7 @@ const MobileMenu = ({
      opacity: opacity,
      x: translateY,
     }}
-    className={`absolute top-0 right-0 w-full max-w-[200px] h-screen bg-radial-(--radial-background) pb-5 pt-[100px] transition-all duration-300 -z-10 border-l ${
+    className={`absolute top-0 right-0 w-full max-w-[200px] h-screen bg-background pb-5 pt-[100px] transition-all duration-300 -z-10 border-l ${
      isMenuOpen
       ? "pointer-events-auto border-l-primary/20"
       : "pointer-events-none border-l-primary/0"
