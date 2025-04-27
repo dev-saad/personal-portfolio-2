@@ -1,3 +1,5 @@
+"use client";
+
 import { cn } from "@/lib/utils";
 import { motion } from "motion/react";
 import Image from "next/image";
@@ -12,6 +14,7 @@ interface Project {
  title?: string;
  summary?: string;
  builtWith?: string[];
+ link?: string;
 }
 
 const ProjectCard = ({ project }: { project: Project }) => {
@@ -55,18 +58,11 @@ const ProjectCard = ({ project }: { project: Project }) => {
  return (
   <motion.li
    key={project.slug}
-   className=" group aspect-video w-full py-0 border-0 ring-2 ring-primary/60 group-hover:ring-secondary !bg-secondary overflow-x-hidden relative block rounded-sm"
+   className=" group aspect-video w-full py-0 border-0 ring-2 ring-primary/60 hover:ring-secondary !bg-secondary overflow-x-hidden relative block rounded-sm duration-300 transition-colors"
    initial="initial"
    animate={showDetails ? "animate" : "initial"}
    onMouseOver={() => setShowDetails(true)}
-   onMouseOut={() => setShowDetails(false)}
-   whileHover={{
-    y: -10,
-    transition: {
-     type: "tween",
-     duration: 0.5,
-    },
-   }}>
+   onMouseOut={() => setShowDetails(false)}>
    {project.image && (
     <motion.div
      className="h-full w-full overflow-hidden rounded-sm"
@@ -91,7 +87,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
     }}
    />
    <motion.div
-    className="absolute left-0 top-0 h-full w-3/5 2sm:w-4/5 max-w-72 bg-noChangeSecondary/80 backdrop-blur-lg p-3 sm:p-6 flex flex-col gap-2 rounded-sm"
+    className="absolute left-0 top-0 h-full w-3/5 2sm:w-4/5 max-w-72 bg-noChangeSecondary backdrop-blur-lg p-3 sm:p-6 flex flex-col gap-2 rounded-sm"
     variants={layerMotion}>
     <h3 className="text-base md:text-lg text-noChangePrimary line-clamp-1 2sm:line-clamp-2">
      {project.title}
@@ -116,11 +112,12 @@ const ProjectCard = ({ project }: { project: Project }) => {
     </div>
     <div className="mt-auto flex gap-2">
      <Link
-      href="/"
+      href={project.link ?? ""}
       className={cn(
        buttonVariants({ variant: "outline", size: "sm" }),
        "text-[10px] 2sm:text-xs px-2 2sm:px-3"
-      )}>
+      )}
+      target="_blank">
       Visit
      </Link>
      <Link

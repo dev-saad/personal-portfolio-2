@@ -17,6 +17,7 @@ export type ProjectMetadata = {
  publishedAt?: string;
  slug: string;
  builtWith?: string[];
+ link?: string;
 };
 
 export async function getProjectBySlug(slug: string): Promise<Project | null> {

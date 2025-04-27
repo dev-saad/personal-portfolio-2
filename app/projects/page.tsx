@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { getProjects } from "@/lib/projects";
 import { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
 
 export const metadata: Metadata = {
  title: "Projects | Saad Karim – Front-End Developer",
@@ -26,9 +25,7 @@ const ProjectsPage = async () => {
  return (
   <Section title="Projects">
    <div className="w-full flex flex-col">
-    <Suspense fallback={<p>Loading feed...</p>}>
-     <Projects projects={projects} />
-    </Suspense>
+    <Projects projects={projects} />
     <div className="flex items-center mt-10">
      <p className="text-base md:text-lg">
       Want an awesome website for your business too?:

@@ -29,14 +29,14 @@ export const metadata: Metadata = {
  icons: {
   icon: [
    {
-    media: "(prefer-color-scheme: light)",
-    url: "/favicon/light.png",
-    href: "/favicon/light.png",
+    media: "(prefers-color-scheme: light)",
+    url: "/images/favicon-light.png",
+    href: "/images/favicon-light.png",
    },
    {
-    media: "(prefer-color-scheme: dark)",
-    url: "/favicon/dark.png",
-    href: "/favicon/dark.png",
+    media: "(prefers-color-scheme: dark)",
+    url: "/images/favicon-dark.png",
+    href: "/images/favicon-dark.png",
    },
   ],
  },
@@ -89,17 +89,6 @@ export default function RootLayout({
   <html lang="en" suppressHydrationWarning>
    <body
     className={`flex min-h-dvh flex-col ${geistSans.variable} ${donegalOne.variable} antialiased md:subpixel-antialiased relative py-[100px] md:py-[142px] no-scrollbar`}>
-    {/* <div className="absolute inset-0 grid grid-cols-12 gap-5 px-[178px] pointer-events-none z-10 bg-transparent">
-     {Array.from({ length: 12 }).map((_, index) => (
-      <div key={index} className="bg-black/10 h-full"></div>
-     ))}
-    </div> */}
-    {/* <div className="absolute inset-0 grid grid-rows-8 gap-5 pointer-events-none z-10 bg-transparent h-screen">
-     {Array.from({ length: 8 }).map((_, index) => (
-      <div key={index} className="bg-black/10 w-full"></div>
-     ))}
-    </div> */}
-
     <ThemeProvider enableSystem attribute="class" defaultTheme="system">
      <ScrollListener />
      <MotionConfig reducedMotion="user">

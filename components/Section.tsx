@@ -2,15 +2,18 @@
 
 import { motion } from "motion/react";
 
-interface SectionProps {
+interface BaseProps {
  children: React.ReactNode;
- title: string;
  rightColClass?: string;
  sectionClass?: string;
  containerClass?: string;
  contentWrapperClass?: string;
  useAmount?: number;
 }
+
+type SectionProps =
+ | (BaseProps & { title: string; Button?: never }) // If `title` is provided, `Button` must not be
+ | (BaseProps & { Button: React.ReactNode; title?: never }); // If `Button` is provided, `title` must not be
 
 const Section: React.FC<SectionProps> = ({
  children,
@@ -20,6 +23,7 @@ const Section: React.FC<SectionProps> = ({
  containerClass,
  contentWrapperClass,
  useAmount,
+ Button,
 }) => {
  const leftColMotion = {
   initial: {
@@ -67,11 +71,17 @@ const Section: React.FC<SectionProps> = ({
    <div className={`container container-padding relative ${containerClass}`}>
     <div
      className={`w-full max-w-7xl flex justify-between flex-col sm:flex-row gap-7 modeChangeTransition ${contentWrapperClass}`}>
-     <motion.h2
-      className="w-full sm:w-auto text-2xl md:text-3xl md:sticky md:top-30 h-fit mr-6 min-w-[6.25rem] modeChangeTransition"
-      variants={leftColMotion}>
-      {title}
-     </motion.h2>
+     {Button ? (
+      <div className="w-full sm:w-auto text-2xl md:text-3xl md:sticky md:top-30 h-fit mr-6 min-w-[6.25rem] modeChangeTransition">
+       {Button}
+      </div>
+     ) : (
+      <motion.h2
+       className="w-full sm:w-auto text-2xl md:text-3xl md:sticky md:top-30 h-fit mr-6 min-w-[6.25rem] modeChangeTransition"
+       variants={leftColMotion}>
+       {title}
+      </motion.h2>
+     )}
      <motion.div
       className={`flex-1 max-w-5xl ${rightColClass}`}
       variants={rightColMotion}>

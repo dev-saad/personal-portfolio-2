@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 import MDXContent from "@/components/mdx-content";
+import Section from "@/components/Section";
+import { Button } from "@/components/ui/button";
 import { getProjectBySlug, getProjects } from "@/lib/projects";
 import { formatDate } from "@/lib/utils";
 import { ArrowLeftIcon } from "lucide-react";
@@ -25,35 +27,55 @@ export default async function Project({ params }: { params: Params }) {
  }
 
  const { metadata, content } = project;
- const { title, image, author, publishedAt } = metadata;
+ const { title, image, author, publishedAt, link, builtWith } = metadata;
 
  return (
-  <section className="pb-24 pt-32">
-   <div className="container max-w-3xl">
+  <Section
+   Button={
     <Link
      href="/projects"
-     className="mb-8 inline-flex items-center gap-2 text-sm font-light text-muted-foreground transition-colors hover:text-foreground">
-     <ArrowLeftIcon className="h-5 w-5" />
+     className=" inline-flex items-center gap-1 text-sm font-light text-muted-foreground transition-colors hover:text-foreground py-1.5 px-2 hover:bg-primary/5 rounded-sm duration-300 group">
+     <ArrowLeftIcon className="h-5 w-5 duration-300 origin-right group-hover:scale-x-125" />
      <span>Back to projects</span>
     </Link>
+   }>
+   {image && (
+    <div className="relative mb-6 w-full aspect-video overflow-hidden rounded-lg">
+     <Image
+      src={image}
+      alt={title || ""}
+      className="object-cover object-top"
+      fill
+     />
+    </div>
+   )}
 
-    {image && (
-     <div className="relative mb-6 h-96 w-full overflow-hidden rounded-lg">
-      <Image src={image} alt={title || ""} className="object-cover" fill />
-     </div>
-    )}
+   <header>
+    <h1 className="title">{title}</h1>
+    <p className="text-xs mt-1">
+     Built with:{" "}
+     {builtWith?.map((skill) => (
+      <span key={skill} className="underline underline-offset-4">
+       {skill},{" "}
+      </span>
+     ))}
+    </p>
+    <p className="mt-3 text-xs text-muted-foreground">
+     {author} / {formatDate(publishedAt ?? "")}
+    </p>
+   </header>
 
-    <header>
-     <h1 className="title">{title}</h1>
-     <p className="mt-3 text-xs text-muted-foreground">
-      {author} / {formatDate(publishedAt ?? "")}
-     </p>
-    </header>
+   <main className="prose mt-16 dark:prose-invert">
+    <MDXContent source={content} />
+   </main>
 
-    <main className="prose mt-16 dark:prose-invert">
-     <MDXContent source={content} />
-    </main>
-   </div>
-  </section>
+   <footer className="flex justify-center items-center py-20">
+    <Link className="" href={link ?? ""} target="_blank">
+     <Button variant="link" size="lg">
+      Visit
+     </Button>
+    </Link>
+   </footer>
+  </Section>
  );
 }

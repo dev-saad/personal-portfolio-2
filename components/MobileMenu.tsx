@@ -116,7 +116,7 @@ const MobileMenu = ({
    <Button
     variant="ghost"
     size="sm"
-    className="flex flex-col items-center justify-center w-11 h-8 cursor-pointer px-2.5"
+    className="flex flex-col items-center justify-center w-11 h-8 cursor-pointer px-2.5 gap-1.5"
     onClick={toggleMenu}>
     <div
      className={`w-full h-0.5 bg-primary origin-center duration-300 ${
