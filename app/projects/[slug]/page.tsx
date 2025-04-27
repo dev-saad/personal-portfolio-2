@@ -54,9 +54,10 @@ export default async function Project({ params }: { params: Params }) {
     <h1 className="title">{title}</h1>
     <p className="text-xs mt-1">
      Built with:{" "}
-     {builtWith?.map((skill) => (
+     {builtWith?.map((skill, index) => (
       <span key={skill} className="underline underline-offset-4">
-       {skill},{" "}
+       {skill}
+       {index !== builtWith.length - 1 ? "," : ""}{" "}
       </span>
      ))}
     </p>
