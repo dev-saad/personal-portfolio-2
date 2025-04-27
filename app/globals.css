@@ -15,7 +15,7 @@
 }
 
 :root {
- --radial-background: 53.75% 53.75% at 52.19% 50%, #f5f5f5 0%, #eaeaea 100%;
+ --background: #eaeaea;
  --primary: #1e1e1e;
  --secondary: #6d9886;
  --noChangePrimary: #1e1e1e;
@@ -25,7 +25,7 @@
 }
 
 .dark {
- --radial-background: 53.75% 53.75% at 52.19% 50%, #0e0e0e 0%, #0b0b0b 100%;
+ --background: #0b0b0b;
  --primary: #ffffff;
  --switchColor: #1e1e1e;
 }
@@ -35,7 +35,7 @@
   @apply font-serif text-primary tracking-widest;
  }
  body {
-  @apply bg-[radial-gradient(var(--radial-background))];
+  @apply bg-(--background);
  }
  header,
  section,
