@@ -115,7 +115,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
       href={project.link ?? ""}
       className={cn(
        buttonVariants({ variant: "outline", size: "sm" }),
-       "text-[10px] 2sm:text-xs px-2 2sm:px-3"
+       "text-[10px] 2sm:text-xs px-2 2sm:px-3 bg-transparent"
       )}
       target="_blank">
       Visit
