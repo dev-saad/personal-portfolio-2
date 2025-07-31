@@ -12,31 +12,33 @@ const AboutSection = () => {
     <div className="w-full sm:max-w-5xl flex flex-col sm:flex-row gap-6 md:gap-8">
      <motion.div
       className={`flex-1 sm:max-w-[35.3%] pb-5 sm:pb-0 border-primary/20 h-fit static sm:sticky top-40 flex flex-col sm:flex-row aspect-[0.83/1] gap-6 md:gap-10 `}>
-      <motion.div
-       className="relative w-full h-full max-w-3/4 sm:max-w-full will-change-transform rounded-sm overflow-hidden"
-       initial={{
-        opacity: 0,
-        y: 20,
-       }}
-       whileInView={{
-        opacity: 1,
-        y: 0,
-       }}
-       viewport={{ once: true }}
-       transition={{
-        type: "tween",
-        duration: 0.5,
-       }}>
-       <Image
-        src={SaadImage}
-        alt="Saad Karim Profile"
-        fill
-        objectFit="cover"
-        objectPosition="center"
-        className={`dark:grayscale-100 grayscale-0 modeChangeTransition`}
-        priority
-       />
-      </motion.div>
+      <div className="w-full">
+       <motion.div
+        className="relative w-full h-full max-w-3/4 sm:max-w-full will-change-transform rounded-sm overflow-hidden"
+        initial={{
+         opacity: 0,
+         y: 20,
+        }}
+        whileInView={{
+         opacity: 1,
+         y: 0,
+        }}
+        viewport={{ once: true }}
+        transition={{
+         type: "tween",
+         duration: 0.5,
+        }}>
+        <Image
+         src={SaadImage}
+         alt="Saad Karim Profile"
+         fill
+         objectFit="cover"
+         objectPosition="center"
+         className={`dark:grayscale-100 grayscale-0 modeChangeTransition`}
+         priority
+        />
+       </motion.div>
+      </div>
       <motion.div
        className="origin-top will-change-transform w-full h-0.5 sm:h-full sm:w-0.5 bg-primary/10"
        initial={{ scaleY: 0 }}

@@ -71,7 +71,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
       src={project.image}
       alt={project.title || ""}
       fill
-      className="object-cover object-top"
+      className="object-cover object-center"
      />
     </motion.div>
    )}
