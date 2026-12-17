@@ -3,7 +3,6 @@
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 import { useSceneStore } from "@/store/use-scene-store";
-import { RotateCcw } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -47,7 +46,6 @@ export default function CrewPassCard({ className }: { className?: string }) {
   const strapPathRef = useRef<SVGPathElement>(null);
 
   const [ready, setReady] = useState(false);
-  const [hasDragged, setHasDragged] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
 
   const ptsRef = useRef<VerletPoint[]>([]);
@@ -305,7 +303,6 @@ export default function CrewPassCard({ className }: { className?: string }) {
       y: p.y,
     };
     setIsDragging(true);
-    setHasDragged(true);
     e.currentTarget.setPointerCapture(e.pointerId);
     useSceneStore.getState().setCursor("Grab", "pill");
   };
@@ -331,7 +328,7 @@ export default function CrewPassCard({ className }: { className?: string }) {
     <div
       ref={stageRef}
       className={cn(
-        "relative h-[470px] w-full overflow-visible rounded-2xl border border-border bg-surface sm:h-[510px]",
+        "relative h-[470px] w-full overflow-visible sm:h-[510px]",
         className
       )}
     >
@@ -453,21 +450,6 @@ export default function CrewPassCard({ className }: { className?: string }) {
             }}
           />
         </div>
-      </div>
-
-      <div className="pointer-events-none absolute inset-x-4 bottom-3 flex items-center justify-between">
-        <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
-          {hasDragged ? "Physics active" : "Grab & drag pass"}
-        </span>
-        <button
-          type="button"
-          onClick={buildSimulation}
-          aria-label="Drop ID pass again"
-          className="pointer-events-auto inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-border bg-bg/90 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.08em] text-ink transition-colors hover:border-accent hover:text-accent"
-        >
-          <RotateCcw className="size-3" />
-          Replay
-        </button>
       </div>
     </div>
   );
