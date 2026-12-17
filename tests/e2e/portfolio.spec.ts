@@ -104,6 +104,17 @@ test.describe("Portfolio QA & Visual Verification", () => {
       fullPage: false,
     });
 
+    await page
+      .getByRole("button", { name: /Interactive character portrait/i })
+      .click();
+    await page.waitForTimeout(450);
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "section-hero-happy-light.png"),
+      fullPage: false,
+    });
+    await page.evaluate(() => window.setReaction?.("idle"));
+    await page.waitForTimeout(300);
+
     // About + CrewPass
     await page.locator("#about-section").scrollIntoViewIfNeeded();
     await page.waitForTimeout(500);
@@ -165,6 +176,19 @@ test.describe("Portfolio QA & Visual Verification", () => {
         document.documentElement.classList.contains("dark")
       )
     ).toBe(true);
+
+    // Interactive HeroCharacter click-to-cycle and window.setReaction
+    const portraitBtn = page.getByRole("button", {
+      name: /Interactive character portrait/i,
+    });
+    await expect(portraitBtn).toHaveAttribute(
+      "aria-label",
+      /Idle/i
+    );
+    await portraitBtn.click();
+    await expect(portraitBtn).toHaveAttribute("aria-label", /Happy/i);
+    await page.evaluate(() => window.setReaction?.("thinking"));
+    await expect(portraitBtn).toHaveAttribute("aria-label", /Thinking/i);
   });
 
   test("mobile drawer, /work filters, case study navigation, and contact validation work", async ({

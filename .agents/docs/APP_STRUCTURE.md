@@ -49,6 +49,7 @@ src/
 │   │   ├── MarqueeTicker.tsx
 │   │   ├── ScrollProgressBar.tsx
 │   │   ├── CrewPassCard.tsx          # Verlet rope physics lanyard ID card (from zzfahh/portfolio-effects)
+│   │   ├── HeroCharacter.tsx         # Interactive 3D-tilting character portrait v3 with reactions & speech bubble
 │   │   └── PortraitLens.tsx          # Dual-layer radial focus lens portrait (from zzfahh/portfolio-effects)
 │   ├── providers/
 │   │   ├── AppProviders.tsx          # ThemeProvider + LazyMotion + MotionConfig + SmoothScroll + Toaster
@@ -66,6 +67,8 @@ src/
 │   │   ├── ContactForm.tsx           # Preserved Web3Forms + Zod + Sonner toast
 │   │   └── Footer.tsx
 │   └── ui/                           # Accessible UI primitives (button, badge, input, textarea)
+├── config/
+│   └── character.config.ts           # Character v3 config (image, reactions, followMouse, followStrength, glow, size)
 ├── data/
 │   ├── schema.ts                     # Zod schemas + inferred TypeScript types
 │   ├── portfolio.ts                  # Profile, hero, stats, process, capabilities, testimonials, socials

@@ -9,12 +9,14 @@ interface MagneticButtonProps {
   children: ReactNode;
   className?: string;
   strength?: number;
+  maxOffset?: number;
 }
 
 export default function MagneticButton({
   children,
   className,
-  strength = 0.28,
+  strength = 0.14,
+  maxOffset = 6,
 }: MagneticButtonProps) {
   const ref = useRef<HTMLDivElement>(null);
   const rawX = useMotionValue(0);
@@ -28,10 +30,17 @@ export default function MagneticButton({
     const node = ref.current;
     if (!node) return;
     const rect = node.getBoundingClientRect();
-    const dx = e.clientX - (rect.left + rect.width / 2);
-    const dy = e.clientY - (rect.top + rect.height / 2);
-    rawX.set(dx * strength);
-    rawY.set(dy * strength);
+    const nx = Math.max(
+      -1,
+      Math.min(1, (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2))
+    );
+    const ny = Math.max(
+      -1,
+      Math.min(1, (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2))
+    );
+    const limit = Math.min(maxOffset, Math.max(3, strength * 28));
+    rawX.set(nx * limit);
+    rawY.set(ny * Math.min(limit, 5));
   };
 
   const handlePointerLeave = () => {
@@ -40,14 +49,15 @@ export default function MagneticButton({
   };
 
   return (
-    <motion.div
+    <div
       ref={ref}
-      style={{ x, y }}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       className={cn("inline-flex", className)}
     >
-      {children}
-    </motion.div>
+      <motion.div style={{ x, y }} className="inline-flex">
+        {children}
+      </motion.div>
+    </div>
   );
 }

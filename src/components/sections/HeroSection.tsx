@@ -1,6 +1,6 @@
 "use client";
 
-import HeroCanvasLoader from "@/components/canvas/HeroCanvasLoader";
+import HeroCharacter from "@/components/motion/HeroCharacter";
 import MagneticButton from "@/components/motion/MagneticButton";
 import SplitTextReveal from "@/components/motion/SplitTextReveal";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
@@ -13,7 +13,7 @@ export default function HeroSection() {
       aria-labelledby="hero-heading"
       className="relative overflow-hidden border-b border-border pb-16 pt-28 sm:pb-24 sm:pt-36 lg:pt-40"
     >
-      <div className="container-editorial grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <div className="container-editorial grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
         {/* Left Editorial Column */}
         <div className="lg:col-span-7">
           <div className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-border bg-surface px-3.5 py-1.5">
@@ -89,13 +89,16 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Right Interactive WebGL Sculpture Column */}
-        <div className="relative lg:col-span-5">
-          <div className="relative overflow-hidden rounded-3xl border border-border bg-surface/65">
-            <HeroCanvasLoader />
-            <div className="flex items-center justify-between border-t border-border px-5 py-3 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
-              <span>{PORTFOLIO_DATA.name}</span>
-              <span>GLSL · R3F</span>
+        {/* Right Interactive Character Stage — 440px Card Width */}
+        <div className="relative mx-auto w-full max-w-[440px] lg:col-span-5 lg:ml-auto lg:mr-0">
+          <div className="relative overflow-hidden rounded-3xl border border-border bg-gradient-to-b from-surface via-bg to-accent/15">
+            <HeroCharacter />
+
+            {/* Minimal Nameplate Footer */}
+            <div className="border-t border-border bg-bg/90 px-4 py-3 text-center">
+              <span className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-ink">
+                {PORTFOLIO_DATA.name}
+              </span>
             </div>
           </div>
         </div>

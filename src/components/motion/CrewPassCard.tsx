@@ -163,6 +163,7 @@ export default function CrewPassCard({ className }: { className?: string }) {
 
     const solve = () => {
       const pts = ptsRef.current;
+      const isGrabbed = Boolean(dragRef.current);
       for (const c of consRef.current) {
         const A = pts[c.a];
         const B = pts[c.b];
@@ -170,7 +171,9 @@ export default function CrewPassCard({ className }: { className?: string }) {
         const dy = B.y - A.y;
         const dist = Math.hypot(dx, dy) || 0.0001;
         if (c.stretchOnly && dist <= c.len) continue;
-        const diff = (dist - c.len) / dist;
+        // Allow elastic strap stretch while dragging across the whole section
+        const stiffness = c.stretchOnly && isGrabbed ? 0.14 : 1;
+        const diff = ((dist - c.len) / dist) * stiffness;
         const wsum = A.w + B.w;
         if (!wsum) continue;
         A.x += dx * diff * (A.w / wsum);
@@ -328,12 +331,12 @@ export default function CrewPassCard({ className }: { className?: string }) {
     <div
       ref={stageRef}
       className={cn(
-        "relative h-[470px] w-full overflow-hidden rounded-2xl border border-border bg-surface sm:h-[510px]",
+        "relative h-[470px] w-full overflow-visible rounded-2xl border border-border bg-surface sm:h-[510px]",
         className
       )}
     >
       <svg
-        className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+        className="pointer-events-none absolute inset-0 z-20 h-full w-full overflow-visible"
         aria-hidden="true"
       >
         <path
@@ -369,7 +372,7 @@ export default function CrewPassCard({ className }: { className?: string }) {
         }}
         style={{ width: CARD_W, height: CARD_H }}
         className={cn(
-          "absolute left-0 top-0 origin-top-left select-none touch-none will-change-transform",
+          "absolute left-0 top-0 z-30 origin-top-left select-none touch-none will-change-transform",
           ready ? "visible" : "invisible",
           isDragging ? "cursor-grabbing" : "cursor-grab"
         )}

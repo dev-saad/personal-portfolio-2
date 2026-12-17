@@ -1,5 +1,4 @@
 import CrewPassCard from "@/components/motion/CrewPassCard";
-import RevealFrame from "@/components/motion/RevealFrame";
 import SplitTextReveal from "@/components/motion/SplitTextReveal";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { ArrowRight, Check } from "lucide-react";
@@ -10,14 +9,12 @@ export default function AboutManifestoSection() {
     <section
       id="about-section"
       aria-labelledby="about-heading"
-      className="scroll-mt-24 border-b border-border py-20 sm:py-28"
+      className="relative scroll-mt-24 overflow-x-clip border-b border-border py-20 sm:py-28"
     >
       <div className="container-editorial grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
         {/* Left Interactive Verlet ID Card */}
-        <div className="lg:col-span-5">
-          <RevealFrame>
-            <CrewPassCard />
-          </RevealFrame>
+        <div className="relative z-20 lg:col-span-5">
+          <CrewPassCard />
         </div>
 
         {/* Right Narrative & Verified Proof Points */}
