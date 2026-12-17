@@ -1,16 +1,34 @@
 "use client";
 
+import DirectionalButton from "@/components/motion/DirectionalButton";
 import MagneticButton from "@/components/motion/MagneticButton";
 import SplitTextReveal from "@/components/motion/SplitTextReveal";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
+import { DURATION, EASE } from "@/lib/motion";
 import { copyToClipboard } from "@/lib/utils";
-import { ArrowUpRight, Check, Copy } from "lucide-react";
-import Link from "next/link";
-import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { Check, Copy } from "lucide-react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { toast } from "sonner";
+
+const emptySubscribe = () => () => {};
+
+function getSheenEnabled(): boolean {
+  if (typeof window === "undefined") return false;
+  return (
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
 
 export default function ContactCtaSection() {
   const [copied, setCopied] = useState(false);
+  const sheenRef = useRef<HTMLDivElement>(null);
+  const sheenEnabled = useSyncExternalStore(
+    emptySubscribe,
+    getSheenEnabled,
+    () => false
+  );
 
   const handleCopy = async () => {
     const ok = await copyToClipboard(PORTFOLIO_DATA.email);
@@ -21,18 +39,53 @@ export default function ContactCtaSection() {
     }
   };
 
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!sheenEnabled || e.pointerType !== "mouse" || !sheenRef.current) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const mx = ((e.clientX - rect.left) / rect.width) * 100;
+    const my = ((e.clientY - rect.top) / rect.height) * 100;
+    sheenRef.current.style.setProperty("--mx", `${mx.toFixed(1)}%`);
+    sheenRef.current.style.setProperty("--my", `${my.toFixed(1)}%`);
+    sheenRef.current.style.opacity = "1";
+  };
+
+  const handlePointerLeave = () => {
+    if (sheenRef.current) {
+      sheenRef.current.style.opacity = "0";
+    }
+  };
+
   return (
     <section
       aria-labelledby="cta-heading"
-      className="border-t border-border py-20 sm:py-28"
+      className="border-t border-border py-24 sm:py-32"
     >
       <div className="container-editorial">
-        <div className="flex flex-col items-start justify-between gap-10 rounded-3xl border border-border bg-surface p-8 sm:p-12 lg:flex-row lg:items-end">
-          <div className="max-w-3xl">
+        <div
+          onPointerMove={handlePointerMove}
+          onPointerLeave={handlePointerLeave}
+          className="relative flex flex-col items-start justify-between gap-10 overflow-hidden rounded-3xl border border-border bg-surface p-8 sm:p-12 lg:flex-row lg:items-end"
+        >
+          {sheenEnabled ? (
+            <div
+              ref={sheenRef}
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300"
+              style={{
+                background:
+                  "radial-gradient(480px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklch, var(--accent-bright) 10%, transparent), transparent 60%)",
+              }}
+            />
+          ) : null}
+
+          <div className="relative z-10 max-w-3xl">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-accent">
               {PORTFOLIO_DATA.availability}
             </p>
-            <SplitTextReveal as="h2" className="mt-3 display-hero font-bold text-ink">
+            <SplitTextReveal
+              as="h2"
+              className="mt-3 display-hero font-bold text-ink"
+            >
               <span id="cta-heading">Have a project? Let&apos;s ship it.</span>
             </SplitTextReveal>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
@@ -41,30 +94,47 @@ export default function ContactCtaSection() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="relative z-10 flex flex-wrap items-center gap-3">
             <MagneticButton strength={0.22}>
-              <Link
+              <DirectionalButton
                 href="/contact"
-                className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-surface-contrast px-6 py-3 font-sans text-sm font-semibold text-ink-on-contrast transition-transform hover:opacity-92 active:scale-[0.98]"
-              >
-                <span>Open Contact Form</span>
-                <span className="flex size-5 items-center justify-center rounded-full bg-accent-bright text-accent-ink">
-                  <ArrowUpRight className="size-3.5" />
-                </span>
-              </Link>
+                label="Open Contact Form"
+                variant="contrast"
+                size="lg"
+              />
             </MagneticButton>
 
             <MagneticButton strength={0.18}>
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border bg-bg px-5 py-3 font-mono text-xs text-ink transition-colors hover:border-ink"
+                className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full border border-border bg-bg px-5 py-3 font-mono text-xs text-ink transition-colors duration-200 hover:border-ink active:scale-[0.98]"
               >
-                {copied ? (
-                  <Check className="size-4 text-accent" />
-                ) : (
-                  <Copy className="size-4 text-ink-muted" />
-                )}
+                <AnimatePresence mode="wait" initial={false}>
+                  {copied ? (
+                    <motion.span
+                      key="check"
+                      initial={{ scale: 0.6, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      exit={{ scale: 0.6, opacity: 0 }}
+                      transition={{ duration: DURATION.micro, ease: EASE.snap }}
+                      className="inline-flex"
+                    >
+                      <Check className="size-4 text-accent" />
+                    </motion.span>
+                  ) : (
+                    <motion.span
+                      key="copy"
+                      initial={{ scale: 0.6, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      exit={{ scale: 0.6, opacity: 0 }}
+                      transition={{ duration: DURATION.micro, ease: EASE.snap }}
+                      className="inline-flex"
+                    >
+                      <Copy className="size-4 text-ink-muted" />
+                    </motion.span>
+                  )}
+                </AnimatePresence>
                 <span>{copied ? "Copied Email" : PORTFOLIO_DATA.email}</span>
               </button>
             </MagneticButton>

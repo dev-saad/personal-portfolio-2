@@ -5,9 +5,12 @@ import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
+const RING_BASE_DIAMETER = 200;
+
 /**
  * Interactive focus-lens portrait reveal adapted from zzfahh/portfolio-effects `02-hero-reveal`.
  * Bottom layer renders monochrome editorial portrait; moving pointer reveals full-color portrait inside radial lens.
+ * Uses compositor-only transform (translate3d + scale) on the lens ring for zero layout thrashing.
  */
 export default function PortraitLens({ className }: { className?: string }) {
   const frameRef = useRef<HTMLDivElement>(null);
@@ -56,17 +59,15 @@ export default function PortraitLens({ className }: { className?: string }) {
 
       const w = frame.clientWidth;
       const h = frame.clientHeight;
-      const mx = `${state.x * w}px`;
-      const my = `${state.y * h}px`;
+      const px = state.x * w;
+      const py = state.y * h;
 
-      layer.style.setProperty("--mx", mx);
-      layer.style.setProperty("--my", my);
-      layer.style.setProperty("--r", `${state.r}px`);
+      layer.style.setProperty("--mx", `${px.toFixed(2)}px`);
+      layer.style.setProperty("--my", `${py.toFixed(2)}px`);
+      layer.style.setProperty("--r", `${state.r.toFixed(2)}px`);
 
-      ring.style.left = mx;
-      ring.style.top = my;
-      ring.style.width = `${state.r * 2}px`;
-      ring.style.height = `${state.r * 2}px`;
+      const scale = Math.max(0.01, (state.r * 2) / RING_BASE_DIAMETER);
+      ring.style.transform = `translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(4)})`;
 
       const moving =
         Math.abs(state.r - state.tr) > 0.3 ||
@@ -163,7 +164,7 @@ export default function PortraitLens({ className }: { className?: string }) {
           ref={ringRef}
           aria-hidden="true"
           className={cn(
-            "pointer-events-none absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-accent-bright transition-opacity duration-200",
+            "pointer-events-none absolute left-0 top-0 size-[200px] rounded-full border-2 border-accent-bright transition-opacity duration-200 will-change-transform",
             active ? "opacity-100" : "opacity-0"
           )}
         />

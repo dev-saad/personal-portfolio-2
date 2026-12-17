@@ -225,8 +225,22 @@ test.describe("Portfolio QA & Visual Verification", () => {
     await page.getByRole("link", { name: /Good Lawyer/i }).click();
     await expect(page).toHaveURL(/\/work\/good-lawyer$/);
 
-    // Contact form validation
+    // Contact form validation & WhatsApp button
     await page.goto("/contact", { waitUntil: "networkidle" });
+    const whatsappBtn = page.getByRole("link", {
+      name: /Chat on WhatsApp/i,
+    });
+    await expect(whatsappBtn).toBeVisible();
+    await expect(whatsappBtn).toHaveAttribute(
+      "href",
+      "https://wa.me/8801784188687"
+    );
+    await expect(whatsappBtn).toContainText("+8801784188687");
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "contact-page-light.png"),
+      fullPage: false,
+    });
+
     await page.getByRole("button", { name: /send inquiry/i }).click();
     await expect(page.getByText(/Please enter your full name/i)).toBeVisible();
     await expect(page.getByText(/Email address is required/i)).toBeVisible();
@@ -246,5 +260,220 @@ test.describe("Portfolio QA & Visual Verification", () => {
     await expect(page.locator("h1")).toBeVisible();
 
     expect(errors).toEqual([]);
+  });
+
+  test("verifies hover tilt, magnetic pull, scroll parallax transforms, and mobile touch gating", async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+      hasTouch: false,
+    });
+    const page = await context.newPage();
+    await page.goto("/", { waitUntil: "networkidle" });
+    await page.waitForTimeout(700);
+
+    // 1. MagneticButton computed transform changes on off-center hover
+    const heroCtaWrap = page.locator("section a[href='/contact']").first();
+    const magneticInner = heroCtaWrap.locator("xpath=ancestor::div[1]");
+    const beforeMag = await magneticInner.evaluate(
+      (el) => getComputedStyle(el).transform
+    );
+    const ctaBox = await heroCtaWrap.boundingBox();
+    expect(ctaBox).toBeTruthy();
+    await page.mouse.move(
+      ctaBox!.x + ctaBox!.width * 0.85,
+      ctaBox!.y + ctaBox!.height * 0.25
+    );
+    await page.waitForTimeout(260);
+    const afterMag = await magneticInner.evaluate(
+      (el) => getComputedStyle(el).transform
+    );
+    expect(afterMag).not.toBe(beforeMag);
+    expect(afterMag).not.toBe("none");
+
+    // 2. ParallaxTiltCard 3D transform + hover screenshot on ProjectCard
+    const firstCard = page.locator("#selected-work article").first();
+    await firstCard.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(600);
+    const tiltContainer = firstCard.locator("xpath=ancestor::div[1]");
+    const beforeTilt = await tiltContainer.evaluate(
+      (el) => getComputedStyle(el).transform
+    );
+    const cardBox = await firstCard.boundingBox();
+    expect(cardBox).toBeTruthy();
+    await page.mouse.move(
+      cardBox!.x + cardBox!.width * 0.82,
+      cardBox!.y + cardBox!.height * 0.22
+    );
+    await page.waitForTimeout(350);
+    const afterTilt = await tiltContainer.evaluate(
+      (el) => getComputedStyle(el).transform
+    );
+    expect(afterTilt).not.toBe(beforeTilt);
+    expect(afterTilt).not.toBe("none");
+
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "section-work-hover-light.png"),
+      fullPage: false,
+    });
+
+    // 3. Scroll-linked ParallaxMedia transform changes on /work/[slug]
+    await page.goto("/work/bansl-ecommerce", { waitUntil: "networkidle" });
+    await page.waitForTimeout(500);
+    const parallaxInner = page.locator("article img").first().locator("xpath=ancestor::div[1]");
+    const yBefore = await parallaxInner.evaluate(
+      (el) => getComputedStyle(el).transform
+    );
+    await page.evaluate(() => window.scrollTo(0, 620));
+    await page.waitForTimeout(450);
+    const yAfter = await parallaxInner.evaluate(
+      (el) => getComputedStyle(el).transform
+    );
+    expect(yAfter).not.toBe(yBefore);
+
+    // 4. Mobile touch viewport disables 3D tilt & custom cursor
+    const mobileCtx = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      hasTouch: true,
+      isMobile: true,
+    });
+    const mPage = await mobileCtx.newPage();
+    await mPage.goto("/", { waitUntil: "networkidle" });
+    await mPage.waitForTimeout(500);
+    await mPage.locator("#selected-work article").first().scrollIntoViewIfNeeded();
+    await mPage.waitForTimeout(450);
+    const mobileTilt = await mPage
+      .locator("#selected-work article")
+      .first()
+      .locator("xpath=ancestor::div[1]")
+      .evaluate((el) => getComputedStyle(el).transform);
+    expect(mobileTilt).toBe("none");
+
+    await context.close();
+    await mobileCtx.close();
+  });
+
+  test("verifies button hover colors, tactile highlight bg, smooth scroll-to-explore, and stable header pill on scroll", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/", { waitUntil: "networkidle" });
+    await page.waitForTimeout(600);
+
+    // 1. Tactile highlight box keeps visible background in light & dark mode
+    const tactileLightBg = await page
+      .locator("#hero-heading span", { hasText: "tactile" })
+      .first()
+      .evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(tactileLightBg).not.toBe("rgba(0, 0, 0, 0)");
+
+    // 2. Scroll to explore smoothly scrolls down to #about-section
+    await page.getByRole("link", { name: /Scroll to explore/i }).click();
+    await page.waitForTimeout(1250);
+    const afterExploreY = await page.evaluate(() => window.scrollY);
+    expect(afterExploreY).toBeGreaterThan(450);
+
+    // 3. Active white pill stays vertically locked to Home link during header hide/reveal
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(500);
+    await page.mouse.wheel(0, 650);
+    await page.waitForTimeout(600);
+    await page.mouse.wheel(0, -300);
+    await page.waitForTimeout(550);
+
+    const pillOffsetDelta = await page.evaluate(() => {
+      const homeLink = document.querySelector('header nav a[href="/"]');
+      const pill = document.querySelector('header nav ul > span');
+      if (!homeLink || !pill) return 999;
+      return Math.abs(
+        homeLink.getBoundingClientRect().top - pill.getBoundingClientRect().top
+      );
+    });
+    expect(pillOffsetDelta).toBeLessThan(2);
+
+    // Verify white pill slides horizontally to Work & About on navigation
+    await page.locator('header nav a[href="/work"]').click();
+    await expect(page).toHaveURL(/\/work$/);
+    await page.waitForTimeout(550);
+    const workPillDelta = await page.evaluate(() => {
+      const link = document.querySelector('header nav a[href="/work"]');
+      const pill = document.querySelector('header nav ul > span');
+      if (!link || !pill) return 999;
+      const lr = link.getBoundingClientRect();
+      const pr = pill.getBoundingClientRect();
+      return Math.abs(lr.left - pr.left) + Math.abs(lr.width - pr.width);
+    });
+    expect(workPillDelta).toBeLessThan(3);
+
+    await page.locator('header nav a[href="/about"]').click();
+    await expect(page).toHaveURL(/\/about$/);
+    await page.waitForTimeout(550);
+    const aboutPillDelta = await page.evaluate(() => {
+      const link = document.querySelector('header nav a[href="/about"]');
+      const pill = document.querySelector('header nav ul > span');
+      if (!link || !pill) return 999;
+      const lr = link.getBoundingClientRect();
+      const pr = pill.getBoundingClientRect();
+      return Math.abs(lr.left - pr.left) + Math.abs(lr.width - pr.width);
+    });
+    expect(aboutPillDelta).toBeLessThan(3);
+
+    await page.locator('header nav a[href="/"]').click();
+    await expect(page).toHaveURL(/\/$/);
+    await page.waitForTimeout(550);
+
+    // 4. Button hover color & border parity in Light and Dark mode
+    const heroBtn = page.locator("section a[href='/contact']").first();
+    const restBg = await heroBtn.evaluate((el) => getComputedStyle(el).backgroundColor);
+    const box = await heroBtn.boundingBox();
+    expect(box).toBeTruthy();
+    await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2);
+    await page.waitForTimeout(350);
+    const hoverBg = await heroBtn.evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(hoverBg).not.toBe(restBg);
+
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "hero-btn-hover-light.png"),
+      fullPage: false,
+    });
+
+    const lightOutlineBtn = page.locator("section a[href='/work']").first();
+    const loBox = await lightOutlineBtn.boundingBox();
+    await page.mouse.move(loBox!.x + loBox!.width / 2, loBox!.y + loBox!.height / 2);
+    await page.waitForTimeout(350);
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "hero-outline-hover-light.png"),
+      fullPage: false,
+    });
+
+    await page.getByRole("button", { name: /switch to dark mode/i }).click();
+    await page.waitForTimeout(400);
+    const tactileDarkBg = await page
+      .locator("#hero-heading span", { hasText: "tactile" })
+      .first()
+      .evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(tactileDarkBg).not.toBe("rgba(0, 0, 0, 0)");
+
+    const darkOutlineBtn = page.locator("section a[href='/work']").first();
+    const oBox = await darkOutlineBtn.boundingBox();
+    await page.mouse.move(oBox!.x + oBox!.width / 2, oBox!.y + oBox!.height / 2);
+    await page.waitForTimeout(350);
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "hero-btn-hover-dark.png"),
+      fullPage: false,
+    });
+
+    // 5. Tools marquee renders brand icons cleanly in dark mode & light mode
+    await page.locator("#capabilities").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(450);
+    const marqueeIconsCount = await page
+      .locator("#capabilities svg[aria-hidden='true'], #capabilities img")
+      .count();
+    expect(marqueeIconsCount).toBeGreaterThanOrEqual(16);
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "capabilities-marquee-dark.png"),
+      fullPage: false,
+    });
   });
 });

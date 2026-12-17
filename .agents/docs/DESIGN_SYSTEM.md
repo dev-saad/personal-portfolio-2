@@ -42,9 +42,10 @@ Defined in `src/app/globals.css` under `:root` (Light — default) and `.dark` (
 ## 3. Grid, Spacing & Surface Rules
 
 - **Container:** Max width `1360px` (`max-w-[85rem]`), horizontal gutter `clamp(1rem, 4vw, 3rem)`.
-- **12-Column Asymmetric Editorial Grid:** Left 4 cols for sticky section indices/titles (`01 — Selected Work`), right 8 cols for content/lists; full-bleed bands reserved for Hero WebGL canvas, Process stage, and Footer lockup.
-- **Zero Cards-Inside-Cards:** Use hairline `1px` dividers (`border-t border-border`) for capability/process rows and unboxed editorial media frames with subtle `rounded-2xl` corners for project thumbnails.
-- **Signature Typographic Selection Box:** Inspired by Atlas's Figma-frame caret accent—the hero keyword (`Interfaces`, `Launch`, or `Saad Karim`) sits inside a crisp `--accent-bright/20` selection box with hairline corner handles and blinking editorial caret.
+- **12-Column Asymmetric Editorial Grid:** Left 4 cols for sticky section indices/titles (`01 — Selected Work`), right 8 cols for content/lists; full-bleed bands reserved for Process stage and Footer lockup.
+- **Section Cadence & Radii:** Consistent `py-24 sm:py-32` vertical rhythm on major sections; `rounded-2xl` for media frames/inspector cards, `rounded-3xl` for dark feature bands & portrait stages, and `rounded-full` for pills/buttons.
+- **Zero Cards-Inside-Cards:** Use `HairlineRule` `1px` dividers (`border-border`), subtle radial-masked `80px` `.bg-editorial-grid` depth on `--band` dark surfaces, `.link-underline` directional hairlines, and `.focus-grid`/`.focus-list` sibling dimming instead of nested bordered boxes.
+- **Signature Typographic Selection Box:** Inspired by Atlas's Figma-frame caret accent—the hero keyword (`tactile`) sits inside a crisp `--accent-bright/30` clip-path swept selection box with hairline corner handles and blinking editorial caret.
 
 ## 4. Imagery & Iconography
 

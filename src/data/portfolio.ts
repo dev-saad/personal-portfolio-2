@@ -11,6 +11,8 @@ const rawPortfolio: PortfolioProfile = {
     "Freelance front-end developer with 5+ years of experience building clean, responsive, and high-performance websites, web apps, and interactive experiences with React, Next.js, and modern motion systems.",
   availability: "Available for freelance & select builds",
   email: "hi@alsaadkarim.com",
+  whatsappNumber: "+8801784188687",
+  whatsappUrl: "https://wa.me/8801784188687",
   siteUrl: "https://alsaadkarim.com",
   handle: "@alsaadkarim",
   locationLabel: "Bangladesh · Remote Worldwide",
@@ -125,6 +127,9 @@ const rawPortfolio: PortfolioProfile = {
     "Zod",
     "Supabase",
     "Drizzle",
+    "Neon",
+    "Amazon AWS",
+    "Cloudflare",
     "Figma",
   ],
   skills: [

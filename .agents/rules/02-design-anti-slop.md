@@ -1,6 +1,6 @@
 ---
 trigger: glob
-globs: ["src/**/*.tsx", "src/**/*.css"]
+globs: "src/**/*.tsx, src/**/*.css"
 ---
 
 # Design Tokens & Anti-AI-Slop Rules

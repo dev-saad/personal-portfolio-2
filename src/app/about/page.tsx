@@ -1,11 +1,14 @@
+import DirectionalButton from "@/components/motion/DirectionalButton";
+import HairlineRule from "@/components/motion/HairlineRule";
+import MagneticButton from "@/components/motion/MagneticButton";
 import PortraitLens from "@/components/motion/PortraitLens";
+import ScrollHighlightText from "@/components/motion/ScrollHighlightText";
 import SplitTextReveal from "@/components/motion/SplitTextReveal";
 import ContactCtaSection from "@/components/sections/ContactCtaSection";
 import TestimonialsSection from "@/components/sections/TestimonialsSection";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "About",
@@ -16,11 +19,13 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
+  const [leadParagraph, ...restParagraphs] = PORTFOLIO_DATA.aboutParagraphs;
+
   return (
     <>
       <section
         aria-labelledby="about-page-heading"
-        className="border-b border-border pb-20 pt-32 sm:pb-28 sm:pt-40"
+        className="border-b border-border pb-24 pt-32 sm:pb-32 sm:pt-40"
       >
         <div className="container-editorial grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5 lg:sticky lg:top-28">
@@ -42,22 +47,32 @@ export default function AboutPage() {
             </SplitTextReveal>
 
             <div className="mt-8 space-y-5 text-base leading-relaxed text-ink-muted sm:text-lg">
-              {PORTFOLIO_DATA.aboutParagraphs.map((paragraph, idx) => (
+              {leadParagraph ? (
+                <ScrollHighlightText
+                  text={leadParagraph}
+                  className="font-medium text-ink"
+                />
+              ) : null}
+              {restParagraphs.map((paragraph, idx) => (
                 <p key={idx}>{paragraph}</p>
               ))}
             </div>
 
-            <ul className="mt-8 grid grid-cols-1 gap-3 border-y border-border py-8 sm:grid-cols-2">
-              {PORTFOLIO_DATA.coreProofPoints.map((point) => (
-                <li
-                  key={point}
-                  className="flex items-start gap-2.5 text-sm text-ink"
-                >
-                  <Check className="mt-0.5 size-4 shrink-0 text-accent" />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-8">
+              <HairlineRule />
+              <ul className="grid grid-cols-1 gap-3 py-8 sm:grid-cols-2">
+                {PORTFOLIO_DATA.coreProofPoints.map((point) => (
+                  <li
+                    key={point}
+                    className="flex items-start gap-2.5 text-sm text-ink"
+                  >
+                    <Check className="mt-0.5 size-4 shrink-0 text-accent" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+              <HairlineRule delay={0.1} />
+            </div>
 
             {/* Skills & Tools Matrix */}
             <div className="mt-10 space-y-8">
@@ -69,7 +84,7 @@ export default function AboutPage() {
                   {PORTFOLIO_DATA.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="rounded-full border border-border bg-surface px-3.5 py-1.5 font-mono text-xs text-ink"
+                      className="rounded-full border border-border bg-surface px-3.5 py-1.5 font-mono text-xs text-ink transition-colors duration-200 hover:border-accent"
                     >
                       {skill}
                     </span>
@@ -85,7 +100,7 @@ export default function AboutPage() {
                   {PORTFOLIO_DATA.tools.map((tool) => (
                     <span
                       key={tool}
-                      className="rounded-full border border-border bg-bg px-3.5 py-1.5 font-mono text-xs text-ink-muted"
+                      className="rounded-full border border-border bg-bg px-3.5 py-1.5 font-mono text-xs text-ink-muted transition-colors duration-200 hover:border-accent hover:text-ink"
                     >
                       {tool}
                     </span>
@@ -95,19 +110,23 @@ export default function AboutPage() {
             </div>
 
             <div className="mt-10 flex flex-wrap items-center gap-4">
-              <Link
-                href="/work"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface-contrast px-6 py-3 text-sm font-semibold text-ink-on-contrast transition-opacity hover:opacity-92"
-              >
-                <span>Browse Case Studies</span>
-                <ArrowRight className="size-4" />
-              </Link>
-              <Link
-                href="/contact"
-                className="inline-flex min-h-11 items-center rounded-full border border-border px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-ink"
-              >
-                Get in Touch
-              </Link>
+              <MagneticButton strength={0.2}>
+                <DirectionalButton
+                  href="/work"
+                  label="Browse Case Studies"
+                  variant="contrast"
+                  size="lg"
+                />
+              </MagneticButton>
+              <MagneticButton strength={0.16}>
+                <DirectionalButton
+                  href="/contact"
+                  label="Get in Touch"
+                  variant="outline"
+                  size="lg"
+                  withArrow={false}
+                />
+              </MagneticButton>
             </div>
           </div>
         </div>

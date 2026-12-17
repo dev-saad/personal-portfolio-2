@@ -1,10 +1,11 @@
 "use client";
 
 import MagneticButton from "@/components/motion/MagneticButton";
+import SlotText from "@/components/motion/SlotText";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
-import { EASE_EDITORIAL } from "@/lib/motion";
+import { DURATION, EASE } from "@/lib/motion";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Loader2, MailCheck } from "lucide-react";
@@ -77,7 +78,10 @@ export default function ContactForm() {
         body: JSON.stringify(values),
       });
 
-      const result = (await response.json()) as { success?: boolean; message?: string };
+      const result = (await response.json()) as {
+        success?: boolean;
+        message?: string;
+      };
       if (!response.ok || !result.success) {
         throw new Error(result.message || "Submission failed");
       }
@@ -108,7 +112,7 @@ export default function ContactForm() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.25, ease: EASE_EDITORIAL }}
+            transition={{ duration: DURATION.hover, ease: EASE.editorial }}
             className="flex min-h-[360px] flex-col items-center justify-center gap-4 text-center"
           >
             <span className="flex size-14 items-center justify-center rounded-full bg-accent-bright text-accent-ink">
@@ -127,7 +131,7 @@ export default function ContactForm() {
                 setIsSuccess(false);
                 reset();
               }}
-              className="mt-2 inline-flex min-h-11 items-center rounded-full border border-border px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink"
+              className="mt-2 inline-flex min-h-11 cursor-pointer items-center rounded-full border border-border px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink active:scale-[0.98]"
             >
               Send another inquiry
             </button>
@@ -138,7 +142,7 @@ export default function ContactForm() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.25, ease: EASE_EDITORIAL }}
+            transition={{ duration: DURATION.hover, ease: EASE.editorial }}
             className="space-y-5"
           >
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -155,11 +159,20 @@ export default function ContactForm() {
                   hasError={!!errors.fullname}
                   {...register("fullname")}
                 />
-                {errors.fullname ? (
-                  <p role="alert" className="mt-1.5 text-xs text-danger">
-                    {errors.fullname.message}
-                  </p>
-                ) : null}
+                <AnimatePresence>
+                  {errors.fullname ? (
+                    <motion.p
+                      role="alert"
+                      initial={{ opacity: 0, y: -4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: DURATION.micro }}
+                      className="mt-1.5 text-xs text-danger"
+                    >
+                      {errors.fullname.message}
+                    </motion.p>
+                  ) : null}
+                </AnimatePresence>
               </div>
 
               <div>
@@ -176,11 +189,20 @@ export default function ContactForm() {
                   hasError={!!errors.email}
                   {...register("email")}
                 />
-                {errors.email ? (
-                  <p role="alert" className="mt-1.5 text-xs text-danger">
-                    {errors.email.message}
-                  </p>
-                ) : null}
+                <AnimatePresence>
+                  {errors.email ? (
+                    <motion.p
+                      role="alert"
+                      initial={{ opacity: 0, y: -4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: DURATION.micro }}
+                      className="mt-1.5 text-xs text-danger"
+                    >
+                      {errors.email.message}
+                    </motion.p>
+                  ) : null}
+                </AnimatePresence>
               </div>
             </div>
 
@@ -218,11 +240,20 @@ export default function ContactForm() {
                   onChange: (e) => setMessageLength(e.target.value.length),
                 })}
               />
-              {errors.message ? (
-                <p role="alert" className="mt-1.5 text-xs text-danger">
-                  {errors.message.message}
-                </p>
-              ) : null}
+              <AnimatePresence>
+                {errors.message ? (
+                  <motion.p
+                    role="alert"
+                    initial={{ opacity: 0, y: -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: DURATION.micro }}
+                    className="mt-1.5 text-xs text-danger"
+                  >
+                    {errors.message.message}
+                  </motion.p>
+                ) : null}
+              </AnimatePresence>
             </div>
 
             <div className="pt-2">
@@ -230,7 +261,7 @@ export default function ContactForm() {
                 <button
                   type="submit"
                   disabled={isSending}
-                  className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-surface-contrast px-7 py-3 font-sans text-sm font-semibold text-ink-on-contrast transition-opacity hover:opacity-92 disabled:opacity-60"
+                  className="group relative inline-flex min-h-12 cursor-pointer items-center gap-2.5 overflow-hidden rounded-full bg-surface-contrast px-7 py-3 font-sans text-sm font-semibold text-ink-on-contrast transition-colors duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-accent-bright hover:text-accent-ink active:scale-[0.98] disabled:opacity-60"
                 >
                   {isSending ? (
                     <>
@@ -239,9 +270,10 @@ export default function ContactForm() {
                     </>
                   ) : (
                     <>
-                      <span>Send Inquiry</span>
-                      <span className="flex size-5 items-center justify-center rounded-full bg-accent-bright text-accent-ink">
-                        <ArrowUpRight className="size-3.5" />
+                      <SlotText>Send Inquiry</SlotText>
+                      <span className="relative flex size-5 items-center justify-center overflow-hidden rounded-full bg-accent-bright text-accent-ink transition-colors duration-300 group-hover:bg-accent-ink group-hover:text-accent-bright">
+                        <ArrowUpRight className="size-3.5 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-4 group-hover:translate-x-4" />
+                        <ArrowUpRight className="absolute size-3.5 -translate-x-4 translate-y-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0 group-hover:translate-y-0" />
                       </span>
                     </>
                   )}

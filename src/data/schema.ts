@@ -70,6 +70,8 @@ export const PortfolioProfileSchema = z.object({
   positioning: z.string().min(1),
   availability: z.string().min(1),
   email: z.string().email(),
+  whatsappNumber: z.string().min(1),
+  whatsappUrl: z.string().url(),
   siteUrl: z.string().url(),
   handle: z.string().min(1),
   locationLabel: z.string().min(1),

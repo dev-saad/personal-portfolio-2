@@ -25,6 +25,7 @@ src/
 │   ├── robots.ts
 │   ├── sitemap.ts
 │   ├── manifest.ts
+│   ├── template.tsx                  # Subtle non-blocking route cross-fade transition
 │   ├── page.tsx
 │   ├── work/
 │   │   ├── page.tsx
@@ -42,8 +43,13 @@ src/
 │   │   └── AmbientField.tsx          # Subtle low-draw-call ambient spatial particles
 │   ├── motion/
 │   │   ├── SplitTextReveal.tsx
-│   │   ├── MagneticButton.tsx
-│   │   ├── CustomCursor.tsx
+│   │   ├── ParallaxTiltCard.tsx      # 3D tilt, multi-layer --px/--py parallax & specular sheen
+│   │   ├── DirectionalButton.tsx     # Entry-edge fill wipe button with SlotText & arrow swap
+│   │   ├── SlotText.tsx              # Dual-line vertical text roll
+│   │   ├── HairlineRule.tsx          # 1px scaleX viewport hairline draw
+│   │   ├── ScrollHighlightText.tsx   # Scroll-scrubbed word-by-word contrast fill
+│   │   ├── MagneticButton.tsx        # Dual-layer magnetic pull
+│   │   ├── CustomCursor.tsx          # Spring cursor with pill & thumbnail preview modes
 │   │   ├── RevealFrame.tsx
 │   │   ├── ParallaxMedia.tsx
 │   │   ├── MarqueeTicker.tsx
@@ -66,7 +72,7 @@ src/
 │   │   ├── ContactCtaSection.tsx
 │   │   ├── ContactForm.tsx           # Preserved Web3Forms + Zod + Sonner toast
 │   │   └── Footer.tsx
-│   └── ui/                           # Accessible UI primitives (button, badge, input, textarea)
+│   └── ui/                           # Accessible UI primitives (button, input, textarea, StackBrandIcon)
 ├── config/
 │   └── character.config.ts           # Character v3 config (image, reactions, followMouse, followStrength, glow, size)
 ├── data/

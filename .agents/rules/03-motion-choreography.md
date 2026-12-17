@@ -1,6 +1,6 @@
 ---
 trigger: glob
-globs: ["src/components/motion/**", "src/components/sections/**", "src/lib/motion*"]
+globs: "src/components/motion/**, src/components/sections/**, src/lib/motion*"
 ---
 
 # Motion Choreography & Smooth Scroll Rules

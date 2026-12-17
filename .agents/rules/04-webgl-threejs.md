@@ -1,6 +1,6 @@
 ---
 trigger: glob
-globs: ["src/components/canvas/**", "src/shaders/**", "src/store/**"]
+globs: "src/components/canvas/**, src/shaders/**, src/store/**"
 ---
 
 # WebGL & React Three Fiber Rules

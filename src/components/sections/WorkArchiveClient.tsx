@@ -1,9 +1,11 @@
 "use client";
 
+import HairlineRule from "@/components/motion/HairlineRule";
 import { PROJECT_CATEGORIES } from "@/data/projects";
 import type { Project, ProjectCategory } from "@/data/schema";
-import { SPRING_PILL } from "@/lib/motion";
+import { DURATION, EASE, SPRING_PILL } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+import { useSceneStore } from "@/store/use-scene-store";
 import { motion } from "motion/react";
 import { ArrowUpRight, LayoutGrid, List } from "lucide-react";
 import Link from "next/link";
@@ -43,7 +45,7 @@ export default function WorkArchiveClient({
                 aria-pressed={active}
                 onClick={() => setSelectedCategory(category)}
                 className={cn(
-                  "relative min-h-10 rounded-full px-4 py-2 text-xs font-medium transition-colors sm:text-sm",
+                  "relative z-10 min-h-10 cursor-pointer rounded-full px-4 py-2 text-xs font-medium transition-colors duration-200 sm:text-sm",
                   active ? "text-accent-ink" : "text-ink-muted hover:text-ink"
                 )}
               >
@@ -76,12 +78,19 @@ export default function WorkArchiveClient({
               aria-label="Grid view"
               onClick={() => setViewMode("grid")}
               className={cn(
-                "inline-flex size-8 items-center justify-center rounded-full transition-colors",
+                "relative z-10 inline-flex size-8 cursor-pointer items-center justify-center rounded-full transition-colors",
                 viewMode === "grid"
-                  ? "bg-surface-contrast text-ink-on-contrast"
+                  ? "text-ink-on-contrast"
                   : "text-ink-muted hover:text-ink"
               )}
             >
+              {viewMode === "grid" ? (
+                <motion.span
+                  layoutId="work-view-pill"
+                  transition={SPRING_PILL}
+                  className="absolute inset-0 -z-10 rounded-full bg-surface-contrast"
+                />
+              ) : null}
               <LayoutGrid className="size-4" />
             </button>
             <button
@@ -90,12 +99,19 @@ export default function WorkArchiveClient({
               aria-label="Index list view"
               onClick={() => setViewMode("index")}
               className={cn(
-                "inline-flex size-8 items-center justify-center rounded-full transition-colors",
+                "relative z-10 inline-flex size-8 cursor-pointer items-center justify-center rounded-full transition-colors",
                 viewMode === "index"
-                  ? "bg-surface-contrast text-ink-on-contrast"
+                  ? "text-ink-on-contrast"
                   : "text-ink-muted hover:text-ink"
               )}
             >
+              {viewMode === "index" ? (
+                <motion.span
+                  layoutId="work-view-pill"
+                  transition={SPRING_PILL}
+                  className="absolute inset-0 -z-10 rounded-full bg-surface-contrast"
+                />
+              ) : null}
               <List className="size-4" />
             </button>
           </div>
@@ -104,7 +120,13 @@ export default function WorkArchiveClient({
 
       {/* Results */}
       {viewMode === "grid" ? (
-        <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2">
+        <motion.div
+          key={`grid-${selectedCategory}`}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: DURATION.hover, ease: EASE.editorial }}
+          className="focus-grid mt-12 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2"
+        >
           {filtered.map((project, idx) => (
             <ProjectCard
               key={project.slug}
@@ -113,11 +135,28 @@ export default function WorkArchiveClient({
               priority={idx < 2}
             />
           ))}
-        </div>
+        </motion.div>
       ) : (
-        <ol className="mt-6 divide-y divide-border border-b border-border">
+        <motion.ol
+          key={`index-${selectedCategory}`}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: DURATION.hover, ease: EASE.editorial }}
+          className="focus-list mt-6 border-b border-border"
+        >
           {filtered.map((project, idx) => (
-            <li key={project.slug}>
+            <li
+              key={project.slug}
+              onPointerEnter={() => {
+                useSceneStore
+                  .getState()
+                  .setCursor("Read", "preview", project.image, project.title);
+              }}
+              onPointerLeave={() => {
+                useSceneStore.getState().setCursor(null, "default");
+              }}
+            >
+              {idx > 0 ? <HairlineRule delay={idx * 0.03} /> : null}
               <Link
                 href={`/work/${project.slug}`}
                 className="group grid grid-cols-1 gap-3 py-6 transition-colors hover:bg-surface/60 sm:grid-cols-12 sm:items-center sm:px-3"
@@ -126,7 +165,7 @@ export default function WorkArchiveClient({
                   {String(idx + 1).padStart(2, "0")}
                 </span>
                 <div className="sm:col-span-4">
-                  <h2 className="font-display text-xl font-bold text-ink group-hover:text-accent">
+                  <h2 className="font-display text-xl font-bold text-ink transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2.5 group-hover:text-accent">
                     {project.title}
                   </h2>
                   <p className="text-xs text-ink-muted">{project.subtitle}</p>
@@ -141,12 +180,14 @@ export default function WorkArchiveClient({
                   <span className="font-mono text-xs tabular-nums text-ink-muted">
                     {project.year}
                   </span>
-                  <ArrowUpRight className="size-4 text-ink transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
+                  <span className="inline-flex size-9 items-center justify-center rounded-full border border-border text-ink transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:border-surface-contrast group-hover:bg-surface-contrast group-hover:text-ink-on-contrast">
+                    <ArrowUpRight className="size-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-45" />
+                  </span>
                 </div>
               </Link>
             </li>
           ))}
-        </ol>
+        </motion.ol>
       )}
     </div>
   );

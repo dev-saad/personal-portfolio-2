@@ -1,6 +1,9 @@
+import HairlineRule from "@/components/motion/HairlineRule";
+import MagneticButton from "@/components/motion/MagneticButton";
 import SplitTextReveal from "@/components/motion/SplitTextReveal";
 import ContactForm from "@/components/sections/ContactForm";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
+import { SiWhatsapp } from "@icons-pack/react-simple-icons";
 import { ArrowUpRight, Mail } from "lucide-react";
 import type { Metadata } from "next";
 
@@ -35,18 +38,48 @@ export default function ContactPage() {
             needs stronger engineering and motion craft.
           </p>
 
-          <div className="mt-10 space-y-6 border-t border-border pt-8">
-            <div>
+          <div className="mt-10 space-y-6">
+            <HairlineRule />
+            <div className="pt-2">
               <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
                 Direct Email
               </p>
               <a
                 href={`mailto:${PORTFOLIO_DATA.email}`}
-                className="mt-1.5 inline-flex items-center gap-2 font-mono text-base font-medium text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
+                className="link-underline mt-1.5 inline-flex items-center gap-2 font-mono text-base font-medium text-ink transition-colors hover:text-accent"
               >
                 <Mail className="size-4 text-accent" />
                 <span>{PORTFOLIO_DATA.email}</span>
               </a>
+            </div>
+
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
+                WhatsApp
+              </p>
+              <div className="mt-2.5">
+                <MagneticButton strength={0.18}>
+                  <a
+                    href={PORTFOLIO_DATA.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Chat on WhatsApp (${PORTFOLIO_DATA.whatsappNumber})`}
+                    className="group inline-flex min-h-11 items-center gap-2.5 rounded-full border border-border bg-surface px-5 py-2.5 font-sans text-sm font-semibold text-ink transition-[background-color,color,border-color,transform] duration-[280ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-surface-contrast hover:bg-surface-contrast hover:text-ink-on-contrast active:scale-[0.98]"
+                  >
+                    <SiWhatsapp
+                      size={16}
+                      color="default"
+                      aria-hidden="true"
+                      className="shrink-0 transition-transform duration-300 group-hover:scale-110"
+                    />
+                    <span>Chat on WhatsApp</span>
+                    <span className="font-mono text-xs font-normal tabular-nums opacity-75">
+                      {PORTFOLIO_DATA.whatsappNumber}
+                    </span>
+                    <ArrowUpRight className="size-3.5 opacity-70 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
+                  </a>
+                </MagneticButton>
+              </div>
             </div>
 
             <div>
@@ -60,10 +93,10 @@ export default function ContactPage() {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-border bg-surface px-4 py-2 text-xs font-medium text-ink transition-colors hover:border-ink"
+                      className="group inline-flex min-h-10 items-center gap-1.5 rounded-full border border-border bg-surface px-4 py-2 text-xs font-medium text-ink transition-colors duration-200 hover:border-ink"
                     >
                       <span>{social.name}</span>
-                      <ArrowUpRight className="size-3.5 text-ink-muted" />
+                      <ArrowUpRight className="size-3.5 text-ink-muted transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" />
                     </a>
                   </li>
                 ))}

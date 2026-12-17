@@ -1,12 +1,16 @@
+import DirectionalButton from "@/components/motion/DirectionalButton";
+import HairlineRule from "@/components/motion/HairlineRule";
 import MagneticButton from "@/components/motion/MagneticButton";
 import ParallaxMedia from "@/components/motion/ParallaxMedia";
+import ParallaxTiltCard from "@/components/motion/ParallaxTiltCard";
 import SplitTextReveal from "@/components/motion/SplitTextReveal";
 import ContactCtaSection from "@/components/sections/ContactCtaSection";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { getAllProjects, getNextProject, getProjectBySlug } from "@/data/projects";
+import { PARALLAX } from "@/lib/motion";
 import { buildProjectJsonLd } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -64,14 +68,14 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
           {/* Back Navigation */}
           <Link
             href="/work"
-            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border bg-surface px-4 py-1.5 font-mono text-xs uppercase tracking-[0.1em] text-ink transition-colors hover:border-ink"
+            className="group inline-flex min-h-10 items-center gap-2 rounded-full border border-border bg-surface px-4 py-1.5 font-mono text-xs uppercase tracking-[0.1em] text-ink transition-colors duration-200 hover:border-ink"
           >
-            <ArrowLeft className="size-3.5" />
+            <ArrowLeft className="size-3.5 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-x-0.5" />
             <span>All Projects</span>
           </Link>
 
           {/* Header */}
-          <header className="mt-8 grid grid-cols-1 gap-8 border-b border-border pb-10 lg:grid-cols-12 lg:items-end">
+          <header className="mt-8 grid grid-cols-1 gap-8 pb-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
               <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs uppercase tracking-[0.12em] text-accent">
                 <span>{project.category}</span>
@@ -92,20 +96,18 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
 
             <div className="flex flex-wrap items-center gap-3 lg:col-span-4 lg:justify-end">
               <MagneticButton strength={0.2}>
-                <a
+                <DirectionalButton
                   href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-surface-contrast px-6 py-3 font-sans text-sm font-semibold text-ink-on-contrast transition-opacity hover:opacity-92"
-                >
-                  <span>Visit Live Website</span>
-                  <span className="flex size-5 items-center justify-center rounded-full bg-accent-bright text-accent-ink">
-                    <ArrowUpRight className="size-3.5" />
-                  </span>
-                </a>
+                  external
+                  label="Visit Live Website"
+                  variant="contrast"
+                  size="lg"
+                />
               </MagneticButton>
             </div>
           </header>
+
+          <HairlineRule />
 
           {/* Metadata Strip */}
           <dl className="grid grid-cols-2 border-b border-border sm:grid-cols-4">
@@ -145,7 +147,11 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
 
           {/* Hero Banner */}
           <div className="mt-10 overflow-hidden rounded-3xl border border-border bg-surface">
-            <ParallaxMedia offset={20} className="aspect-video w-full">
+            <ParallaxMedia
+              offset={PARALLAX.subtle}
+              scale={1.08}
+              className="aspect-video w-full"
+            >
               <Image
                 src={project.image}
                 alt={`${project.title} preview`}
@@ -172,71 +178,88 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
           </dl>
 
           {/* Narrative Sections */}
-          <div className="mt-16 grid grid-cols-1 gap-12 border-t border-border pt-14 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <h2 className="font-display text-2xl font-bold text-ink">
-                01 · The Challenge
-              </h2>
+          <div className="mt-16">
+            <HairlineRule />
+            <div className="grid grid-cols-1 gap-12 pt-14 lg:grid-cols-12">
+              <div className="lg:col-span-4">
+                <h2 className="font-display text-2xl font-bold text-ink">
+                  01 · The Challenge
+                </h2>
+              </div>
+              <p className="text-base leading-relaxed text-ink-muted sm:text-lg lg:col-span-8">
+                {project.challenge}
+              </p>
             </div>
-            <p className="text-base leading-relaxed text-ink-muted sm:text-lg lg:col-span-8">
-              {project.challenge}
-            </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-12 border-t border-border pt-12 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <h2 className="font-display text-2xl font-bold text-ink">
-                02 · Architecture &amp; Solution
-              </h2>
+          <div className="mt-12">
+            <HairlineRule delay={0.05} />
+            <div className="grid grid-cols-1 gap-12 pt-12 lg:grid-cols-12">
+              <div className="lg:col-span-4">
+                <h2 className="font-display text-2xl font-bold text-ink">
+                  02 · Architecture &amp; Solution
+                </h2>
+              </div>
+              <p className="text-base leading-relaxed text-ink-muted sm:text-lg lg:col-span-8">
+                {project.solution}
+              </p>
             </div>
-            <p className="text-base leading-relaxed text-ink-muted sm:text-lg lg:col-span-8">
-              {project.solution}
-            </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-12 border-t border-border pt-12 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <h2 className="font-display text-2xl font-bold text-ink">
-                03 · Delivered Outcomes
-              </h2>
+          <div className="mt-12">
+            <HairlineRule delay={0.1} />
+            <div className="grid grid-cols-1 gap-12 pt-12 lg:grid-cols-12">
+              <div className="lg:col-span-4">
+                <h2 className="font-display text-2xl font-bold text-ink">
+                  03 · Delivered Outcomes
+                </h2>
+              </div>
+              <ul className="space-y-3.5 lg:col-span-8">
+                {project.outcomes.map((outcome) => (
+                  <li
+                    key={outcome}
+                    className="flex items-start gap-3 text-base text-ink"
+                  >
+                    <Check className="mt-1 size-4 shrink-0 text-accent" />
+                    <span>{outcome}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="space-y-3.5 lg:col-span-8">
-              {project.outcomes.map((outcome) => (
-                <li
-                  key={outcome}
-                  className="flex items-start gap-3 text-base text-ink"
-                >
-                  <Check className="mt-1 size-4 shrink-0 text-accent" />
-                  <span>{outcome}</span>
-                </li>
-              ))}
-            </ul>
           </div>
 
           {/* Next Project Magnetic Link */}
-          <div className="mt-20 border-t border-border pt-14">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
+          <div className="mt-20">
+            <HairlineRule />
+            <p className="pt-14 font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
               Next Case Study
             </p>
-            <Link
-              href={`/work/${nextProject.slug}`}
-              className="group mt-4 flex flex-col justify-between gap-6 rounded-3xl border border-border bg-surface p-6 transition-colors hover:border-accent sm:flex-row sm:items-center sm:p-10"
-            >
-              <div>
-                <span className="font-mono text-xs uppercase tracking-[0.12em] text-accent">
-                  {nextProject.category} · {nextProject.year}
+            <ParallaxTiltCard maxTilt={3.5} className="mt-4 rounded-3xl">
+              <Link
+                href={`/work/${nextProject.slug}`}
+                className="group flex flex-col justify-between gap-6 rounded-3xl border border-border bg-surface p-6 transition-colors duration-300 hover:border-accent sm:flex-row sm:items-center sm:p-10"
+              >
+                <div
+                  style={{
+                    transform:
+                      "translate3d(calc(var(--px, 0) * 4px), calc(var(--py, 0) * 3px), 0)",
+                  }}
+                >
+                  <span className="font-mono text-xs uppercase tracking-[0.12em] text-accent">
+                    {nextProject.category} · {nextProject.year}
+                  </span>
+                  <h3 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5 group-hover:text-accent sm:text-4xl">
+                    {nextProject.title}
+                  </h3>
+                  <p className="mt-2 max-w-xl text-sm text-ink-muted">
+                    {nextProject.subtitle}
+                  </p>
+                </div>
+                <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-surface-contrast text-ink-on-contrast transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:bg-accent-bright group-hover:text-accent-ink">
+                  <ArrowRight className="size-5" />
                 </span>
-                <h3 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink transition-colors group-hover:text-accent sm:text-4xl">
-                  {nextProject.title}
-                </h3>
-                <p className="mt-2 max-w-xl text-sm text-ink-muted">
-                  {nextProject.subtitle}
-                </p>
-              </div>
-              <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-surface-contrast text-ink-on-contrast transition-transform group-hover:translate-x-1">
-                <ArrowRight className="size-5" />
-              </span>
-            </Link>
+              </Link>
+            </ParallaxTiltCard>
           </div>
         </div>
       </article>

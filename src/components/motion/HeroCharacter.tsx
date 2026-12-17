@@ -94,7 +94,12 @@ export default function HeroCharacter({ className }: { className?: string }) {
     );
     observer.observe(wrap);
 
+    const finePointer = window.matchMedia(
+      "(hover: hover) and (pointer: fine)"
+    ).matches;
+
     const onMove = (e: PointerEvent) => {
+      if (!finePointer || e.pointerType !== "mouse") return;
       const { followMouse } = useSceneStore.getState();
       if (!followMouse) {
         tx = 0;

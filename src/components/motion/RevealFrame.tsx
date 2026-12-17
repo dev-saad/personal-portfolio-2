@@ -1,6 +1,6 @@
 "use client";
 
-import { EASE_EDITORIAL, VIEWPORT_ONCE } from "@/lib/motion";
+import { DURATION, EASE, VIEWPORT_ONCE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
@@ -18,14 +18,14 @@ export default function RevealFrame({
 }: RevealFrameProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18, clipPath: "inset(6% 0% 0% 0% round 12px)" }}
+      initial={{ opacity: 0, y: 20, clipPath: "inset(6% 0% 0% 0% round 16px)" }}
       whileInView={{
         opacity: 1,
         y: 0,
-        clipPath: "inset(0% 0% 0% 0% round 12px)",
+        clipPath: "inset(0% 0% 0% 0% round 16px)",
       }}
       viewport={VIEWPORT_ONCE}
-      transition={{ duration: 0.65, delay, ease: EASE_EDITORIAL }}
+      transition={{ duration: DURATION.reveal, delay, ease: EASE.editorial }}
       className={cn(className)}
     >
       {children}

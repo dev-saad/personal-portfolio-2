@@ -1,13 +1,24 @@
 "use client";
 
+import DirectionalButton from "@/components/motion/DirectionalButton";
 import HeroCharacter from "@/components/motion/HeroCharacter";
 import MagneticButton from "@/components/motion/MagneticButton";
 import SplitTextReveal from "@/components/motion/SplitTextReveal";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
-import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
-import Link from "next/link";
+import { DURATION, EASE } from "@/lib/motion";
+import { motion } from "motion/react";
+import { ArrowDown } from "lucide-react";
 
 export default function HeroSection() {
+  const handleScrollExplore = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    window.dispatchEvent(
+      new CustomEvent("lenis-scroll-to", {
+        detail: { target: "#about-section", offset: -16 },
+      })
+    );
+  };
+
   return (
     <section
       aria-labelledby="hero-heading"
@@ -16,24 +27,31 @@ export default function HeroSection() {
       <div className="container-editorial grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
         {/* Left Editorial Column */}
         <div className="lg:col-span-7">
-          <div className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-border bg-surface px-3.5 py-1.5">
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: DURATION.ui, ease: EASE.editorial }}
+            className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-border bg-surface px-3.5 py-1.5"
+          >
             <span className="relative flex size-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:animate-none" />
               <span className="relative inline-flex size-2 rounded-full bg-accent" />
             </span>
             <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink">
               {PORTFOLIO_DATA.availability}
             </span>
-          </div>
+          </motion.div>
 
           <SplitTextReveal
             as="h1"
             triggerOnMount
+            delay={0.04}
+            stagger={0.075}
             className="display-hero font-bold text-ink"
           >
             <span id="hero-heading" className="block py-1">
               {PORTFOLIO_DATA.headlineLead}{" "}
-              <span className="relative inline-block border border-accent/65 bg-accent-bright/30 px-2.5 py-0.5 text-ink">
+              <span className="relative inline-block border border-accent/65 bg-accent-bright/30 px-2.5 py-0.5 text-ink dark:bg-accent-bright/22">
                 <span
                   aria-hidden="true"
                   className="absolute left-0 top-0 size-1.5 bg-accent"
@@ -60,37 +78,60 @@ export default function HeroSection() {
             </span>
           </SplitTextReveal>
 
-          <p className="mt-7 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.55,
+              delay: 0.2,
+              ease: EASE.editorial,
+            }}
+            className="mt-7 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg"
+          >
             {PORTFOLIO_DATA.positioning}
-          </p>
+          </motion.p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-4">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.55,
+              delay: 0.3,
+              ease: EASE.editorial,
+            }}
+            className="mt-9 flex flex-wrap items-center gap-4"
+          >
             <MagneticButton strength={0.22}>
-              <Link
+              <DirectionalButton
                 href="/contact"
-                className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-surface-contrast px-6 py-3 font-sans text-sm font-semibold text-ink-on-contrast transition-transform hover:opacity-92 active:scale-[0.98]"
-              >
-                <span>Start a Project</span>
-                <span className="flex size-5 items-center justify-center rounded-full bg-accent-bright text-accent-ink">
-                  <ArrowUpRight className="size-3.5" />
-                </span>
-              </Link>
+                label="Start a Project"
+                variant="contrast"
+                size="lg"
+              />
             </MagneticButton>
 
             <MagneticButton strength={0.18}>
-              <Link
+              <DirectionalButton
                 href="/work"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border bg-bg px-6 py-3 font-sans text-sm font-medium text-ink transition-colors hover:border-ink hover:bg-surface"
-              >
-                <span>Explore Selected Work</span>
-                <ArrowRight className="size-4" />
-              </Link>
+                label="Explore Selected Work"
+                variant="outline"
+                size="lg"
+              />
             </MagneticButton>
-          </div>
+          </motion.div>
         </div>
 
         {/* Right Interactive Character Stage — 440px Card Width */}
-        <div className="relative mx-auto w-full max-w-[440px] lg:col-span-5 lg:ml-auto lg:mr-0">
+        <motion.div
+          initial={{ opacity: 0, scale: 1.035 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{
+            duration: 0.65,
+            delay: 0.14,
+            ease: EASE.editorial,
+          }}
+          className="relative mx-auto w-full max-w-[440px] lg:col-span-5 lg:ml-auto lg:mr-0"
+        >
           <div className="relative overflow-hidden rounded-3xl border border-border bg-gradient-to-b from-surface via-bg to-accent/15">
             <HeroCharacter />
 
@@ -101,22 +142,28 @@ export default function HeroSection() {
               </span>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* Scroll Cue */}
-      <div className="container-editorial mt-12 hidden items-center justify-between border-t border-border pt-5 sm:flex">
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5, delay: 0.42, ease: EASE.smooth }}
+        className="container-editorial mt-12 hidden items-center justify-between border-t border-border pt-5 sm:flex"
+      >
         <span className="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">
           {PORTFOLIO_DATA.role}
         </span>
         <a
           href="#about-section"
-          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-ink-muted transition-colors hover:text-ink"
+          onClick={handleScrollExplore}
+          className="group link-underline inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-ink-muted transition-colors hover:text-ink"
         >
           <span>Scroll to explore</span>
-          <ArrowDown className="size-3.5" />
+          <ArrowDown className="size-3.5 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0.5" />
         </a>
-      </div>
+      </motion.div>
     </section>
   );
 }
