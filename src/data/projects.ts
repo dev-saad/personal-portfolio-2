@@ -38,6 +38,41 @@ const rawProjects: Project[] = [
     accentOklch: "oklch(0.55 0.11 165)",
   },
   {
+    slug: "soldword",
+    title: "SoldWord",
+    subtitle: "Listing drafts for real estate agents",
+    summary:
+      "Building SoldWord, a listing tool for real estate agents: walkthrough notes and photos go in, an MLS description, social post and buyer email come out, with a fair-housing wording check.",
+    client: "Own product",
+    role: "Creator & Developer",
+    year: "2026",
+    category: "SaaS & Performance",
+    builtWith: ["Next.js", "Supabase", "Drizzle ORM"],
+    image: "/projects/soldword-banner.png",
+    liveUrl: "https://soldword.haulta.com",
+    challenge:
+      "After a showing, an agent still has to write the same home up three times, and a single phrase can raise a fair-housing problem.",
+    solution:
+      "Built a web app that takes the agent's notes and up to 4 photos, drafts all three texts around saved writing examples, and flags risky wording with a safer rewrite before anything is published.",
+    outcomes: [
+      "MLS description, social post and buyer email from one set of notes",
+      "Fair-housing and agent-pay wording check on every draft",
+      "Free listing check on the home page, with no sign-up",
+      "Accounts with saved writing examples and listing history",
+    ],
+    metrics: [
+      { label: "Model", value: "SaaS" },
+      { label: "Drafts", value: "3 per Listing" },
+      { label: "Photos", value: "Up to 4" },
+    ],
+    featured: true,
+    gallery: [{"src": "/projects/live/soldword-0.webp", "title": "Home page", "caption": "What the tool does, with a free start."}, {"src": "/projects/live/soldword-1.webp", "title": "Free listing check", "caption": "Paste a listing and see which phrases to fix."}, {"src": "/projects/live/soldword-3.webp", "title": "How it works", "caption": "From notes to checked drafts."}],
+    features: [{"title": "Three drafts", "text": "MLS description, social post and buyer email from the same notes."}, {"title": "Wording check", "text": "Flags fair-housing and agent-pay phrases and suggests a rewrite."}, {"title": "Saved voice", "text": "Past listings are saved as writing examples for new drafts."}, {"title": "Photos", "text": "Up to 4 photos can go in with the notes."}],
+    forYou: "Have a SaaS idea that needs accounts, a focused workflow and a clear landing page? This is my own product, built that way.",
+    mobileShot: "/projects/live/soldword-m.webp",
+    accentOklch: "oklch(0.62 0.17 45)",
+  },
+  {
     slug: "need2buy",
     title: "Need2Buy",
     subtitle: "WordPress VPS operations and performance tuning",
