@@ -3,6 +3,7 @@ import ServicesSection from "@/components/conversion/ServicesSection";
 import AssembleBuild from "@/components/signature/AssembleBuild";
 import JourneyRoad from "@/components/signature/JourneyRoad";
 import AboutManifestoSection from "@/components/sections/AboutManifestoSection";
+import AiVideoSection from "@/components/sections/AiVideoSection";
 import CapabilitiesSection from "@/components/sections/CapabilitiesSection";
 import ContactCtaSection from "@/components/sections/ContactCtaSection";
 import HeroSection from "@/components/sections/HeroSection";
@@ -25,6 +26,7 @@ export default function HomePage() {
       <ServicesSection />
       <AssembleBuild links={BUILD_LINKS} />
       <SelectedWorkSection />
+      <AiVideoSection />
       <JourneyRoad />
       <ProcessSection />
       <AboutManifestoSection />
