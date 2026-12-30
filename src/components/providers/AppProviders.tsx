@@ -1,5 +1,6 @@
 "use client";
 
+import StickyCta from "@/components/conversion/StickyCta";
 import CustomCursor from "@/components/motion/CustomCursor";
 import ScrollProgressBar from "@/components/motion/ScrollProgressBar";
 import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
@@ -12,8 +13,9 @@ export default function AppProviders({ children }: { children: ReactNode }) {
   return (
     <ThemeProvider
       attribute="class"
-      defaultTheme="light"
-      enableSystem
+      defaultTheme="dark"
+      enableSystem={false}
+      storageKey="arc-theme"
       disableTransitionOnChange={false}
     >
       <LazyMotion features={domAnimation}>
@@ -22,6 +24,7 @@ export default function AppProviders({ children }: { children: ReactNode }) {
             <ScrollProgressBar />
             <CustomCursor />
             {children}
+            <StickyCta />
             <Toaster
               position="bottom-right"
               toastOptions={{

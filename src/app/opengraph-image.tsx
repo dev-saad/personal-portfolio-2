@@ -16,7 +16,7 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px",
-          backgroundColor: "#141c17",
+          backgroundColor: "#1a0d0c",
           color: "#f7f6f2",
           fontFamily: "system-ui, sans-serif",
         }}
@@ -29,7 +29,7 @@ export default function OpenGraphImage() {
             fontSize: 22,
             letterSpacing: "0.08em",
             textTransform: "uppercase",
-            color: "#b7e66b",
+            color: "#f2b33d",
           }}
         >
           <span>{`${PORTFOLIO_DATA.monogram} · Portfolio`}</span>
@@ -52,7 +52,7 @@ export default function OpenGraphImage() {
             style={{
               display: "flex",
               fontSize: 34,
-              color: "#c5cdc7",
+              color: "#d8cbc0",
               maxWidth: 880,
               lineHeight: 1.3,
             }}
@@ -68,7 +68,7 @@ export default function OpenGraphImage() {
             borderTop: "1px solid rgba(255,255,255,0.16)",
             paddingTop: 24,
             fontSize: 20,
-            color: "#9aa59d",
+            color: "#b3a095",
           }}
         >
           <span>6+ Years Front-End Craft</span>

@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { useSceneStore } from "@/store/use-scene-store";
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 declare global {
   interface Window {
@@ -32,6 +32,92 @@ const UNIQUE_PORTRAITS: ReadonlyArray<{ src: string; key: string }> = Array.from
   ).values()
 );
 
+const SUIT_SRC = "/images/suit.webp";
+const LENS_SHARE = 0.3; // hover lens radius as a share of the portrait width
+
+// Two complementary circles: the suit shows inside, the person only outside.
+const CIRCLE = "circle at var(--lens-x, 50%) var(--lens-y, 40%)";
+const EDGE = "calc(var(--lens-r, 0px) - 1px), ";
+const inside = `radial-gradient(${CIRCLE}, #000 ${EDGE}transparent var(--lens-r, 0px))`;
+const outside = `radial-gradient(${CIRCLE}, transparent ${EDGE}#000 var(--lens-r, 0px))`;
+const mask = (image: string): CSSProperties => ({ maskImage: image, WebkitMaskImage: image });
+
+/**
+ * Armor reveal: a lens follows the mouse over the portrait and shows the suit
+ * underneath; tap or keyboard opens it over the whole figure.
+ */
+function useSuitReveal() {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [suited, setSuited] = useState(false);
+  const suitedRef = useRef(false);
+  const lens = useRef({ x: 0.5, y: 0.4, r: 0, tx: 0.5, ty: 0.4, hover: false, raf: 0 });
+
+  const run = () => {
+    const l = lens.current;
+    if (l.raf) return;
+    const instant = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const step = () => {
+      l.raf = 0;
+      const el = stageRef.current;
+      if (!el) return;
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      const target = suitedRef.current ? Math.hypot(w, h) * 1.05 : l.hover ? w * LENS_SHARE : 0;
+      l.x += (l.tx - l.x) * (instant ? 1 : 0.2);
+      l.y += (l.ty - l.y) * (instant ? 1 : 0.2);
+      l.r += (target - l.r) * (instant ? 1 : 0.11);
+      if (Math.abs(target - l.r) < 0.5) l.r = target;
+      el.style.setProperty("--lens-x", `${(l.x * w).toFixed(1)}px`);
+      el.style.setProperty("--lens-y", `${(l.y * h).toFixed(1)}px`);
+      el.style.setProperty("--lens-r", `${l.r.toFixed(1)}px`);
+      el.style.setProperty("--lens-ring", !suitedRef.current && l.r > 3 ? "1" : "0");
+      if (l.r !== target || Math.abs(l.tx - l.x) > 0.001 || Math.abs(l.ty - l.y) > 0.001) {
+        l.raf = window.requestAnimationFrame(step);
+      }
+    };
+    l.raf = window.requestAnimationFrame(step);
+  };
+
+  const aim = (clientX: number, clientY: number) => {
+    const rect = stageRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    lens.current.tx = (clientX - rect.left) / rect.width;
+    lens.current.ty = (clientY - rect.top) / rect.height;
+  };
+
+  useEffect(() => {
+    const l = lens.current;
+    return () => window.cancelAnimationFrame(l.raf);
+  }, []);
+
+  return {
+    stageRef,
+    suited,
+    hover(e: React.PointerEvent) {
+      if (e.pointerType === "touch") return;
+      const l = lens.current;
+      aim(e.clientX, e.clientY);
+      if (l.r < 1) { l.x = l.tx; l.y = l.ty; }
+      l.hover = true;
+      run();
+    },
+    leave(e: React.PointerEvent) {
+      if (e.pointerType === "touch") return;
+      lens.current.hover = false;
+      run();
+    },
+    toggle(e: React.MouseEvent) {
+      const l = lens.current;
+      // keyboard clicks have no pointer position: open from the chest core
+      if (e.detail === 0) { l.tx = 0.5; l.ty = 0.82; } else aim(e.clientX, e.clientY);
+      if (l.r < 1) { l.x = l.tx; l.y = l.ty; }
+      suitedRef.current = !suitedRef.current;
+      setSuited(suitedRef.current);
+      run();
+    },
+  };
+}
+
 /**
  * Interactive 3D-tilting portrait character (Portfolio Character Final).
  * Swaps cleanly between preloaded transparent reaction expressions (`idle`,
@@ -40,7 +126,8 @@ const UNIQUE_PORTRAITS: ReadonlyArray<{ src: string; key: string }> = Array.from
  */
 export default function HeroCharacter({ className }: { className?: string }) {
   const wrapRef = useRef<HTMLDivElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
+  const { stageRef, suited, hover, leave, toggle } = useSuitReveal();
+  const lastPointerRef = useRef("mouse");
   const clickImpulseRef = useRef(0);
 
   const reaction = useSceneStore((s) => s.characterReaction);
@@ -165,7 +252,7 @@ export default function HeroCharacter({ className }: { className?: string }) {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("pointermove", onMove);
     };
-  }, []);
+  }, [stageRef]);
 
   const cycleReaction = () => {
     clickImpulseRef.current = 1;
@@ -213,42 +300,73 @@ export default function HeroCharacter({ className }: { className?: string }) {
       {/* Full-Width 3D Tilting Portrait Stage — Natural Aspect, Unclipped Shoulders & Hands */}
       <button
         type="button"
-        onClick={cycleReaction}
-        onPointerEnter={() => useSceneStore.getState().setCursor("React", "pill")}
-        onPointerLeave={() => useSceneStore.getState().setCursor(null, "default")}
-        aria-label={`Interactive character portrait (${activeMeta.label}). Click to change reaction.`}
+        onPointerDown={(e) => { lastPointerRef.current = e.pointerType; }}
+        onClick={(e) => {
+          // mouse click keeps cycling expressions; touch and keyboard suit up
+          if (e.detail !== 0 && lastPointerRef.current === "mouse") cycleReaction();
+          else toggle(e);
+        }}
+        onPointerEnter={hover}
+        onPointerMove={hover}
+        onPointerLeave={leave}
+        aria-pressed={suited}
+        aria-label="Portrait of Saad Karim. Hover, tap or press Enter to reveal the armor suit."
         className="group relative z-10 block w-full cursor-pointer focus-visible:outline-2"
       >
         <div
           ref={stageRef}
           className="relative aspect-[900/1043] w-full origin-bottom will-change-transform drop-shadow-[0_14px_24px_rgba(0,0,0,0.18)]"
         >
-          {UNIQUE_PORTRAITS.map((portrait) => {
-            const isActive = activeSrc === portrait.src;
-            return (
-              <Image
-                key={portrait.key}
-                src={portrait.src}
-                alt={
-                  portrait.key === "idle"
-                    ? "Saad Karim illustrated 3D portrait"
-                    : ""
-                }
-                aria-hidden={!isActive}
-                width={900}
-                height={1043}
-                unoptimized
-                priority
-                draggable={false}
-                className={cn(
-                  "absolute inset-0 h-full w-full select-none object-contain object-bottom transition-opacity duration-150",
-                  isActive ? "opacity-100" : "pointer-events-none opacity-0"
-                )}
-              />
-            );
-          })}
+          <div className="absolute inset-0" style={mask(outside)}>
+            {UNIQUE_PORTRAITS.filter((p) => p.key === "idle" || p.src === activeSrc).map((portrait) => {
+              const isActive = activeSrc === portrait.src;
+              return (
+                <Image
+                  key={portrait.key}
+                  src={portrait.src}
+                  alt={
+                    portrait.key === "idle"
+                      ? "Saad Karim illustrated 3D portrait"
+                      : ""
+                  }
+                  aria-hidden={!isActive}
+                  width={900}
+                  height={1043}
+                  unoptimized
+                  priority={portrait.key === "idle"}
+                  draggable={false}
+                  className={cn(
+                    "absolute inset-0 h-full w-full select-none object-contain object-bottom transition-opacity duration-150",
+                    isActive ? "opacity-100" : "pointer-events-none opacity-0"
+                  )}
+                />
+              );
+            })}
+          </div>
+          <div aria-hidden="true" className="absolute inset-0" style={mask(inside)}>
+            <Image
+              src={SUIT_SRC}
+              alt=""
+              width={900}
+              height={1043}
+              unoptimized
+              loading="eager"
+              fetchPriority="low"
+              draggable={false}
+              className="absolute inset-0 h-full w-full select-none object-contain object-bottom"
+            />
+          </div>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent-bright/80 transition-opacity duration-200"
+            style={{ left: "var(--lens-x, 50%)", top: "var(--lens-y, 40%)", width: "calc(var(--lens-r, 0px) * 2)", opacity: "var(--lens-ring, 0)" }}
+          />
         </div>
       </button>
+      <p aria-hidden="true" className="pointer-events-none absolute bottom-2 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-bg/80 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted backdrop-blur-sm">
+        <span className="pointer-coarse:hidden">Hover to reveal the suit</span>
+        <span className="hidden pointer-coarse:inline">{suited ? "Tap to remove" : "Tap to suit up"}</span>
+      </p>
     </div>
   );
 }

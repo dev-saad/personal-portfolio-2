@@ -1,0 +1,163 @@
+"use client";
+
+import type { Project } from "@/data/schema";
+import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
+import { Check } from "lucide-react";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+
+type Shot = NonNullable<Project["gallery"]>[number];
+
+const reveal = {
+  initial: { opacity: 0, y: 28 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-12% 0px" },
+  transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const },
+};
+
+function Chapter({ id, index, title, children }: { id: string; index: string; title: string; children: React.ReactNode }) {
+  return (
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-28 border-t border-border py-16 sm:py-24">
+      <motion.div {...reveal}>
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent-bright-text">Stage {index}</p>
+        <h2 id={`${id}-title`} className="display-h2 mt-2 font-bold text-ink">{title}</h2>
+      </motion.div>
+      <div className="mt-10">{children}</div>
+    </section>
+  );
+}
+
+function Frame({ shot, priority = false }: { shot: Shot; priority?: boolean }) {
+  return (
+    <div className="hud-frame">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-surface">
+        <Image src={shot.src} alt={shot.title} fill priority={priority} sizes="(max-width: 1024px) 100vw, 780px" className="object-cover object-top" />
+      </div>
+    </div>
+  );
+}
+
+/** Screens pinned on the right while the notes scroll past and drive which one is shown. */
+function Walkthrough({ shots }: { shots: Shot[] }) {
+  const [active, setActive] = useState(0);
+  const refs = useRef<(HTMLLIElement | null)[]>([]);
+
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.i));
+      },
+      { rootMargin: "-48% 0px -48% 0px" }
+    );
+    refs.current.forEach((el) => el && io.observe(el));
+    return () => io.disconnect();
+  }, [shots]);
+
+  return (
+    <div className="grid gap-10 lg:grid-cols-12">
+      <ol className="lg:col-span-4">
+        {shots.map((shot, i) => (
+          <li
+            key={shot.src}
+            data-i={i}
+            ref={(el) => { refs.current[i] = el; }}
+            className="flex flex-col justify-center gap-4 pb-12 lg:min-h-[62vh] lg:pb-0"
+          >
+            <div className={`border-l-2 pl-5 transition-opacity duration-300 ${active === i ? "border-accent-bright" : "border-border lg:opacity-40"}`}>
+              <span className="font-mono text-xs text-reactor tabular-nums">{String(i + 1).padStart(2, "0")} / {String(shots.length).padStart(2, "0")}</span>
+              <h3 className="display-h3 mt-1 font-semibold text-ink">{shot.title}</h3>
+              <p className="mt-2 text-ink-muted">{shot.caption}</p>
+            </div>
+            <div className="lg:hidden"><Frame shot={shot} /></div>
+          </li>
+        ))}
+      </ol>
+      <div className="hidden lg:col-span-8 lg:block">
+        <div className="sticky top-[18vh]">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={shots[active].src}
+              initial={{ opacity: 0, scale: 0.97, clipPath: "inset(0 0 100% 0)" }}
+              animate={{ opacity: 1, scale: 1, clipPath: "inset(0 0 0% 0)" }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <Frame shot={shots[active]} />
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function CaseStudyStory({ project }: { project: Project }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 30%", "end 70%"] });
+  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 26 });
+  const shots = project.gallery ?? [];
+  const chapters = [
+    ["problem", "Problem"],
+    ["approach", "Approach"],
+    ["build", "Build"],
+    ["results", "Results"],
+  ] as const;
+
+  return (
+    <div ref={ref} className="mt-12">
+      <nav aria-label="Case study stages" className="sticky top-20 z-30 rounded-full border border-border bg-bg/85 px-2 py-1.5 backdrop-blur">
+        <ul className="flex justify-between gap-1 sm:justify-start sm:gap-3">
+          {chapters.map(([id, label], i) => (
+            <li key={id}>
+              <a href={`#${id}`} className="inline-flex min-h-11 items-center gap-2 rounded-full px-2 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted hover:text-ink sm:px-3">
+                <span className="hidden text-accent-bright-text sm:inline">0{i + 1}</span>{label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <motion.span aria-hidden="true" style={{ scaleX }} className="absolute inset-x-6 bottom-0 h-0.5 origin-left bg-reactor" />
+      </nav>
+
+      <Chapter id="problem" index="01" title="The problem">
+        <motion.p {...reveal} className="max-w-3xl text-xl leading-relaxed text-ink sm:text-2xl">{project.challenge}</motion.p>
+      </Chapter>
+
+      <Chapter id="approach" index="02" title="The approach">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <motion.p {...reveal} className="text-lg leading-relaxed text-ink-muted lg:col-span-7">{project.solution}</motion.p>
+          <motion.ul {...reveal} className="flex flex-wrap content-start gap-2 lg:col-span-5">
+            {project.builtWith.map((tech) => (
+              <li key={tech} className="rounded-full border border-border bg-surface px-3.5 py-1.5 font-mono text-xs text-ink">{tech}</li>
+            ))}
+          </motion.ul>
+        </div>
+      </Chapter>
+
+      <Chapter id="build" index="03" title={shots.length ? "Walk through the build" : "Build highlights"}>
+        {shots.length ? (
+          <Walkthrough shots={shots} />
+        ) : (
+          <ol className="relative space-y-8 border-l border-border pl-8">
+            {project.outcomes.map((item, i) => (
+              <motion.li key={item} {...reveal} className="relative text-lg text-ink">
+                <span aria-hidden="true" className="absolute -left-[37px] top-2 size-2.5 rounded-full bg-reactor shadow-[0_0_10px_2px_var(--reactor)]" />
+                <span className="mr-3 font-mono text-xs text-accent-bright-text">0{i + 1}</span>{item}
+              </motion.li>
+            ))}
+          </ol>
+        )}
+      </Chapter>
+
+      <Chapter id="results" index="04" title="Results">
+        <ul className="grid gap-4 md:grid-cols-2">
+          {project.outcomes.map((outcome) => (
+            <motion.li key={outcome} {...reveal} className="flex items-start gap-3 text-ink">
+              <Check className="mt-1 size-4 shrink-0 text-reactor" />
+              <span>{outcome}</span>
+            </motion.li>
+          ))}
+        </ul>
+      </Chapter>
+    </div>
+  );
+}

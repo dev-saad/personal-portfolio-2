@@ -30,6 +30,10 @@ export const ProjectSchema = z.object({
   outcomes: z.array(z.string().min(1)).min(1),
   metrics: z.array(ProjectMetricSchema).min(1),
   featured: z.boolean(),
+  /** Optional walkthrough screens. Drop files in /public/projects/story and list them here. */
+  gallery: z
+    .array(z.object({ src: z.string().startsWith("/"), title: z.string().min(1), caption: z.string().min(1) }))
+    .optional(),
   accentOklch: z.string().min(1),
 });
 

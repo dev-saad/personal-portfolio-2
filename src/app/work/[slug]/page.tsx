@@ -1,3 +1,4 @@
+import CaseStudyStory from "@/components/arc/CaseStudyStory";
 import DirectionalButton from "@/components/motion/DirectionalButton";
 import HairlineRule from "@/components/motion/HairlineRule";
 import MagneticButton from "@/components/motion/MagneticButton";
@@ -10,7 +11,7 @@ import { getAllProjects, getNextProject, getProjectBySlug } from "@/data/project
 import { PARALLAX } from "@/lib/motion";
 import { buildProjectJsonLd } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -112,6 +113,19 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
             </div>
           </header>
 
+          {/* Results first */}
+          <section aria-label="Results" className="mb-8">
+            <dl className="grid grid-cols-3 gap-2 sm:gap-3">
+              {project.metrics.map((m) => (
+                <div key={m.label} className="flex flex-col-reverse justify-end rounded-2xl border border-border bg-surface p-3 sm:p-5">
+                  <dt className="mt-1 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted sm:text-[11px]">{m.label}</dt>
+                  <dd className="font-display text-base font-bold leading-tight text-accent-bright-text sm:text-3xl">{m.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-4 max-w-3xl text-base font-medium text-ink sm:text-lg">{project.outcomes[0]}</p>
+          </section>
+
           <HairlineRule />
 
           {/* Metadata Strip */}
@@ -168,70 +182,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
             </ParallaxMedia>
           </div>
 
-          {/* Metrics Strip */}
-          <dl className="mt-10 grid grid-cols-1 divide-y divide-border rounded-2xl border border-border bg-surface sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-            {project.metrics.map((metric) => (
-              <div key={metric.label} className="p-6">
-                <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
-                  {metric.label}
-                </dt>
-                <dd className="mt-2 font-display text-2xl font-bold text-ink">
-                  {metric.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-
-          {/* Narrative Sections */}
-          <div className="mt-16">
-            <HairlineRule />
-            <div className="grid grid-cols-1 gap-12 pt-14 lg:grid-cols-12">
-              <div className="lg:col-span-4">
-                <h2 className="font-display text-2xl font-bold text-ink">
-                  01 · The Challenge
-                </h2>
-              </div>
-              <p className="text-base leading-relaxed text-ink-muted sm:text-lg lg:col-span-8">
-                {project.challenge}
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-12">
-            <HairlineRule delay={0.05} />
-            <div className="grid grid-cols-1 gap-12 pt-12 lg:grid-cols-12">
-              <div className="lg:col-span-4">
-                <h2 className="font-display text-2xl font-bold text-ink">
-                  02 · Architecture &amp; Solution
-                </h2>
-              </div>
-              <p className="text-base leading-relaxed text-ink-muted sm:text-lg lg:col-span-8">
-                {project.solution}
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-12">
-            <HairlineRule delay={0.1} />
-            <div className="grid grid-cols-1 gap-12 pt-12 lg:grid-cols-12">
-              <div className="lg:col-span-4">
-                <h2 className="font-display text-2xl font-bold text-ink">
-                  03 · Delivered Outcomes
-                </h2>
-              </div>
-              <ul className="space-y-3.5 lg:col-span-8">
-                {project.outcomes.map((outcome) => (
-                  <li
-                    key={outcome}
-                    className="flex items-start gap-3 text-base text-ink"
-                  >
-                    <Check className="mt-1 size-4 shrink-0 text-accent" />
-                    <span>{outcome}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          <CaseStudyStory project={project} />
 
           {/* Next Project Magnetic Link */}
           <div className="mt-20">

@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: PORTFOLIO_DATA.positioning,
     start_url: "/",
     display: "standalone",
-    background_color: "#f7f6f2",
-    theme_color: "#1b241f",
+    background_color: "#0f0a0a",
+    theme_color: "#8f1d1a",
     icons: [
       {
         src: "/images/favicon-light.png",
