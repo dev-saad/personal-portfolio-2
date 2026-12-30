@@ -1,5 +1,6 @@
 "use client";
 
+import LogoMark from "@/components/ui/LogoMark";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import type { Project } from "@/data/schema";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
@@ -36,6 +37,45 @@ function Frame({ shot, priority = false }: { shot: Shot; priority?: boolean }) {
         <Image src={shot.src} alt={shot.title} fill priority={priority} sizes="(max-width: 1024px) 100vw, 780px" className="object-cover object-top" />
       </div>
     </div>
+  );
+}
+
+/** Screens from inside the app. Wide cards lead (and close an odd row); each opens full size. */
+function Inside({ title, inside }: { title: string; inside: NonNullable<Project["inside"]> }) {
+  const last = inside.shots.length - 1;
+  return (
+    <section aria-labelledby="inside-title" className="border-t border-border py-16 sm:py-24">
+      <h2 id="inside-title" className="display-h2 font-bold text-ink">Inside the app</h2>
+      <p className="mt-3 max-w-2xl text-ink-muted">{inside.note}</p>
+      <ul className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
+        {inside.shots.map((shot, i) => {
+          const wide = i === 0 || (i === last && last % 2 === 1);
+          return (
+            <motion.li key={shot.src} {...reveal} className={wide ? "min-w-0 md:col-span-2" : "min-w-0"}>
+              <figure>
+                <a href={shot.src} target="_blank" rel="noopener noreferrer" aria-label={`Open the ${shot.title} screen full size`} className="core-glow block">
+                  <div className="core-panel">
+                    <div className="core-panel-body">
+                      <div aria-hidden="true" className="flex items-center gap-2.5 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
+                        <span className="core-lamp"><LogoMark className="size-4" /></span>
+                        <span className="min-w-0 flex-1 truncate">{shot.title}</span>
+                        <span className="shrink-0 md:hidden">Swipe · tap</span>
+                        <span className="hidden shrink-0 md:inline">Full size</span>
+                      </div>
+                      {/* on a phone the screen stays large enough to read and pans sideways */}
+                      <div className="overflow-x-auto">
+                        <Image src={shot.src} alt={`${title}: ${shot.title}`} width={1280} height={720} sizes={wide ? "(max-width: 768px) 760px, 1100px" : "(max-width: 768px) 760px, 550px"} className="h-auto w-[760px] max-w-none md:w-full" />
+                      </div>
+                    </div>
+                  </div>
+                </a>
+                <figcaption className="mt-3 text-sm leading-relaxed text-ink-muted">{shot.caption}</figcaption>
+              </figure>
+            </motion.li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }
 
@@ -168,6 +208,8 @@ export default function CaseStudyStory({ project }: { project: Project }) {
           </div>
         </section>
       ) : null}
+
+      {project.inside ? <Inside title={project.title} inside={project.inside} /> : null}
 
       <Chapter id="build" index="03" title={shots.length ? "Walk through the build" : "Build highlights"}>
         {shots.length ? (
