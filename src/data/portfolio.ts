@@ -177,11 +177,6 @@ const rawPortfolio: PortfolioProfile = {
   ],
   socials: [
     { name: "GitHub", href: "https://github.com/dev-saad", handle: "@dev-saad" },
-    {
-      name: "LinkedIn",
-      href: "https://www.linkedin.com/in/alsaadkarim/",
-      handle: "in/alsaadkarim",
-    },
     { name: "X", href: "https://x.com/alsaadkarim", handle: "@alsaadkarim" },
     {
       name: "Behance",
