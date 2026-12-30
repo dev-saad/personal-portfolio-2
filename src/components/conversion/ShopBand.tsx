@@ -20,9 +20,9 @@ export default function ShopBand() {
             Browse products
           </Link>
         </div>
-        <Link href="/products#video" aria-label="See the video kits" className="grid grid-cols-3 gap-3 lg:w-[30rem]">
-          {PREVIEW.map((id) => (
-            <Image key={id} src={`/shop/${id}.webp`} alt="" width={600} height={600} sizes="(max-width: 1024px) 30vw, 160px" className="h-auto w-full rounded-xl border border-border" />
+        <Link href="/products#video" aria-label="See the video kits" className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:w-[30rem]">
+          {PREVIEW.map((id, i) => (
+            <Image key={id} src={`/shop/${id}.webp`} alt="" width={600} height={600} sizes={i === 0 ? "(max-width: 640px) 92vw, (max-width: 1024px) 30vw, 160px" : "(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 160px"} className={`h-auto w-full rounded-xl border border-border ${i === 0 ? "col-span-2 sm:col-span-1" : ""}`} />
           ))}
         </Link>
       </div>
