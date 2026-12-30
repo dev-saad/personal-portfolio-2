@@ -192,6 +192,7 @@ const rawPortfolio: PortfolioProfile = {
   navLinks: [
     { label: "Home", href: "/" },
     { label: "Work", href: "/work" },
+    { label: "Products", href: "/products" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],

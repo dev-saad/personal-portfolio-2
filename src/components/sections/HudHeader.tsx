@@ -79,12 +79,12 @@ export default function HudHeader() {
             </Link>
             <nav aria-label="Main navigation" className="pointer-events-auto absolute left-1/2 top-0 hidden -translate-x-1/2 md:block">
               <div className="bg-accent-bright/50 pb-px [clip-path:polygon(0_0,100%_0,calc(100%-28px)_100%,28px_100%)]">
-                <ul className={cn("flex items-center px-9 transition-[height] duration-300 [clip-path:polygon(0_0,100%_0,calc(100%-28px)_100%,28px_100%)]", PLATE, sticky ? "h-12" : "h-14")}>
+                <ul className={cn("flex items-center px-6 transition-[height] xl:px-9 duration-300 [clip-path:polygon(0_0,100%_0,calc(100%-28px)_100%,28px_100%)]", PLATE, sticky ? "h-12" : "h-14")}>
                   {PORTFOLIO_DATA.navLinks.map((item) => (
                     <li key={item.href} className="h-full">
-                      <Link href={item.href} aria-current={active(item.href) ? "page" : undefined} className={cn("relative flex h-full items-center px-3 font-mono text-xs uppercase tracking-[0.18em] transition-colors lg:px-5", active(item.href) ? "text-accent-bright" : "text-white/65 hover:text-white")}>
+                      <Link href={item.href} aria-current={active(item.href) ? "page" : undefined} className={cn("relative flex h-full items-center px-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors xl:px-5 xl:text-xs xl:tracking-[0.18em]", active(item.href) ? "text-accent-bright" : "text-white/65 hover:text-white")}>
                         {item.label}
-                        {active(item.href) ? <motion.span layoutId="notch-mark" aria-hidden="true" className="absolute inset-x-3 bottom-0 h-[3px] bg-accent-bright lg:inset-x-5" /> : null}
+                        {active(item.href) ? <motion.span layoutId="notch-mark" aria-hidden="true" className="absolute inset-x-2 bottom-0 h-[3px] bg-accent-bright xl:inset-x-5" /> : null}
                       </Link>
                     </li>
                   ))}

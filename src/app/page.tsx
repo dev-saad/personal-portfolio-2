@@ -9,6 +9,7 @@ import ContactCtaSection from "@/components/sections/ContactCtaSection";
 import HeroSection from "@/components/sections/HeroSection";
 import ProcessSection from "@/components/sections/ProcessSection";
 import SelectedWorkSection from "@/components/sections/SelectedWorkSection";
+import ShopBand from "@/components/conversion/ShopBand";
 
 const WA = "https://wa.me/8801784188687?text=Hi+Saad%2C+I+saw+your+portfolio.+I+need+";
 const BUILD_LINKS = {
@@ -27,6 +28,7 @@ export default function HomePage() {
       <AssembleBuild links={BUILD_LINKS} />
       <SelectedWorkSection />
       <AiVideoSection />
+      <ShopBand />
       <JourneyRoad />
       <ProcessSection />
       <AboutManifestoSection />

@@ -4,7 +4,7 @@ import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = PORTFOLIO_DATA.siteUrl;
-  const staticRoutes = ["", "/work", "/about", "/contact"].map((route) => ({
+  const staticRoutes = ["", "/work", "/products", "/about", "/contact"].map((route) => ({
     url: `${base}${route}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
