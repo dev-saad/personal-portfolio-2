@@ -2,6 +2,7 @@
 
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
+import { useSceneStore } from "@/store/use-scene-store";
 import { SiWhatsapp } from "@icons-pack/react-simple-icons";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -10,7 +11,9 @@ import { useEffect, useState } from "react";
 /** Hire-me actions that stay reachable after the first screen. Full-width bar on phones, corner pill on desktop. */
 export default function StickyCta() {
   const pathname = usePathname();
-  const [shown, setShown] = useState(false);
+  const [scrolled, setShown] = useState(false);
+  // on desktop the footer has its own CTA and the particle name, so step aside there
+  const inFooter = useSceneStore((s) => s.isInFooter);
 
   useEffect(() => {
     const update = () => setShown(window.scrollY > window.innerHeight * 0.6);
@@ -20,6 +23,7 @@ export default function StickyCta() {
   }, [pathname]);
 
   if (pathname === "/contact") return null;
+  const shown = scrolled;
 
   return (
     <div
@@ -27,10 +31,11 @@ export default function StickyCta() {
       className={cn(
         "fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-border bg-bg/95 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md transition-[translate,opacity] duration-300 motion-reduce:transition-none",
         "md:inset-x-auto md:bottom-5 md:left-5 md:rounded-full md:border md:p-1.5",
-        shown ? "translate-y-0 opacity-100" : "translate-y-full opacity-0"
+        shown ? "translate-y-0 opacity-100" : "translate-y-full opacity-0",
+        inFooter && "md:invisible md:opacity-0"
       )}
     >
-      <Link href="/contact" className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-accent-bright px-5 text-sm font-semibold text-accent-ink md:min-h-11">
+      <Link href="/contact" className="inline-flex min-h-12 flex-1 items-center justify-center whitespace-nowrap rounded-full bg-accent-bright px-5 text-sm font-semibold text-accent-ink md:min-h-11">
         Start a Project
       </Link>
       <a

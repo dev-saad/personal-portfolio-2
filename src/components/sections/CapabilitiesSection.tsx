@@ -1,3 +1,4 @@
+import RevealFrame from "@/components/motion/RevealFrame";
 import HairlineRule from "@/components/motion/HairlineRule";
 import MarqueeTicker from "@/components/motion/MarqueeTicker";
 import SplitTextReveal from "@/components/motion/SplitTextReveal";
@@ -30,6 +31,7 @@ export default function CapabilitiesSection() {
           {PORTFOLIO_DATA.capabilities.map((group, idx) => (
             <li key={group.index} className="group">
               {idx > 0 ? <HairlineRule delay={idx * 0.05} /> : null}
+              <RevealFrame delay={idx * 0.08}>
               <div className="grid grid-cols-1 gap-4 py-7 md:grid-cols-12 md:items-center md:gap-8">
                 <div className="flex items-baseline gap-4 md:col-span-4">
                   <span className="font-mono text-xs font-medium tabular-nums text-accent">
@@ -55,6 +57,7 @@ export default function CapabilitiesSection() {
                   ))}
                 </div>
               </div>
+              </RevealFrame>
             </li>
           ))}
         </ol>

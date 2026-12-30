@@ -1,4 +1,5 @@
 import HairlineRule from "@/components/motion/HairlineRule";
+import RevealFrame from "@/components/motion/RevealFrame";
 import MagneticButton from "@/components/motion/MagneticButton";
 import SplitTextReveal from "@/components/motion/SplitTextReveal";
 import ContactForm from "@/components/sections/ContactForm";
@@ -112,9 +113,9 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <div className="lg:col-span-7">
+        <RevealFrame className="lg:col-span-7" delay={0.1}>
           <ContactForm />
-        </div>
+        </RevealFrame>
       </div>
     </section>
   );

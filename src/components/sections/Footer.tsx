@@ -2,28 +2,14 @@
 
 import DirectionalButton from "@/components/motion/DirectionalButton";
 import MagneticButton from "@/components/motion/MagneticButton";
+import ParticleWordmark from "@/components/motion/ParticleWordmark";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
-import { PARALLAX, useSafeReducedMotion } from "@/lib/motion";
-import { motion, useScroll, useTransform } from "motion/react";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function Footer() {
   const [localTime, setLocalTime] = useState<string>("");
-  const footerRef = useRef<HTMLElement>(null);
-  const reduceMotion = useSafeReducedMotion();
-
-  const { scrollYProgress } = useScroll({
-    target: footerRef,
-    offset: ["start end", "end end"],
-  });
-  const wordmarkY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [PARALLAX.wordmark, 0]
-  );
-
   useEffect(() => {
     const updateClock = () => {
       try {
@@ -49,7 +35,6 @@ export default function Footer() {
 
   return (
     <footer
-      ref={footerRef}
       className="relative overflow-hidden bg-[oklch(0.13_0.03_25)] text-white"
     >
       <div
@@ -164,17 +149,9 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Subtle Oversized Editorial Wordmark with gentle scroll parallax */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none select-none overflow-hidden border-t border-white/6 pt-2"
-      >
-        <motion.p
-          style={reduceMotion ? undefined : { y: wordmarkY }}
-          className="container-editorial text-center font-display text-[clamp(3.2rem,14vw,11.5rem)] font-extrabold leading-[0.82] tracking-[-0.05em] text-white/[0.04]"
-        >
-          SAAD KARIM
-        </motion.p>
+      {/* Oversized particle wordmark */}
+      <div className="relative z-10 border-t border-white/6">
+        <ParticleWordmark text="SAAD KARIM" />
       </div>
     </footer>
   );

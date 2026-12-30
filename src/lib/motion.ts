@@ -72,7 +72,7 @@ export const SPRING = {
 
 export const PARALLAX = {
   subtle: 18,
-  card: 24,
+  card: 30,
   hero: 36,
   wordmark: 48,
 } as const;

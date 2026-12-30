@@ -2,6 +2,7 @@
 
 import DirectionalButton from "@/components/motion/DirectionalButton";
 import MagneticButton from "@/components/motion/MagneticButton";
+import RevealFrame from "@/components/motion/RevealFrame";
 import SplitTextReveal from "@/components/motion/SplitTextReveal";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { DURATION, EASE } from "@/lib/motion";
@@ -60,7 +61,7 @@ export default function ContactCtaSection() {
       aria-labelledby="cta-heading"
       className="border-t border-border py-24 sm:py-32"
     >
-      <div className="container-editorial">
+      <RevealFrame className="container-editorial">
         <div
           onPointerMove={handlePointerMove}
           onPointerLeave={handlePointerLeave}
@@ -144,7 +145,7 @@ export default function ContactCtaSection() {
             </MagneticButton>
           </div>
         </div>
-      </div>
+      </RevealFrame>
     </section>
   );
 }

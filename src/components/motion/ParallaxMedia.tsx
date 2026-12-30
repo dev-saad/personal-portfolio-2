@@ -16,7 +16,7 @@ export default function ParallaxMedia({
   children,
   className,
   offset = PARALLAX.card,
-  scale = 1.1,
+  scale = 1.18,
 }: ParallaxMediaProps) {
   const ref = useRef<HTMLDivElement>(null);
   const reduceMotion = useSafeReducedMotion();

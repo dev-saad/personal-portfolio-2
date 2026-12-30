@@ -1,5 +1,6 @@
 import CaseStudyStory from "@/components/arc/CaseStudyStory";
 import DirectionalButton from "@/components/motion/DirectionalButton";
+import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import HairlineRule from "@/components/motion/HairlineRule";
 import MagneticButton from "@/components/motion/MagneticButton";
 import ParallaxMedia from "@/components/motion/ParallaxMedia";
@@ -115,14 +116,14 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
 
           {/* Results first */}
           <section aria-label="Results" className="mb-8">
-            <dl className="grid grid-cols-3 gap-2 sm:gap-3">
+            <RevealGroup className="grid grid-cols-3 gap-2 sm:gap-3">
               {project.metrics.map((m) => (
-                <div key={m.label} className="flex flex-col-reverse justify-end rounded-2xl border border-border bg-surface p-3 sm:p-5">
-                  <dt className="mt-1 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted sm:text-[11px]">{m.label}</dt>
-                  <dd className="font-display text-base font-bold leading-tight text-accent-bright-text sm:text-3xl">{m.value}</dd>
-                </div>
+                <RevealItem key={m.label} className="flex flex-col-reverse justify-end rounded-2xl border border-border bg-surface p-3 sm:p-5">
+                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted sm:text-[11px]">{m.label}</p>
+                  <p className="font-display text-base font-bold leading-tight text-accent-bright-text sm:text-3xl">{m.value}</p>
+                </RevealItem>
               ))}
-            </dl>
+            </RevealGroup>
             <p className="mt-4 max-w-3xl text-base font-medium text-ink sm:text-lg">{project.outcomes[0]}</p>
           </section>
 

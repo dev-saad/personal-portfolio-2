@@ -1,6 +1,7 @@
 "use client";
 
 import SuitStage from "@/components/arc/SuitStage";
+import Parallax from "@/components/motion/Parallax";
 import HeroCharacter from "@/components/motion/HeroCharacter";
 import SplitTextReveal from "@/components/motion/SplitTextReveal";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
@@ -32,7 +33,7 @@ export default function HeroSection() {
     >
       <div className="container-editorial grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
         {/* Left Editorial Column */}
-        <div className="lg:col-span-7">
+        <Parallax fromTop speed={-35} className="lg:col-span-7">
           <motion.div
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -120,7 +121,7 @@ export default function HeroSection() {
               Download CV
             </a>
           </motion.div>
-        </div>
+        </Parallax>
 
         {/* Right Interactive Character Stage — 440px Card Width */}
         <motion.div
@@ -133,6 +134,7 @@ export default function HeroSection() {
           }}
           className="relative mx-auto w-full max-w-[440px] lg:col-span-5 lg:ml-auto lg:mr-0"
         >
+          <Parallax fromTop speed={55}>
           <SuitStage>
           <div className="relative overflow-hidden rounded-3xl border border-border bg-gradient-to-b from-surface via-bg to-accent/15">
             <HeroCharacter />
@@ -145,6 +147,7 @@ export default function HeroSection() {
             </div>
           </div>
           </SuitStage>
+          </Parallax>
         </motion.div>
       </div>
 
