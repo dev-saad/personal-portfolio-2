@@ -1,7 +1,6 @@
 "use client";
 
-import BootSequence from "@/components/arc/BootSequence";
-import PowerGauge from "@/components/arc/PowerGauge";
+import StickyCta from "@/components/conversion/StickyCta";
 import CustomCursor from "@/components/motion/CustomCursor";
 import ScrollProgressBar from "@/components/motion/ScrollProgressBar";
 import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
@@ -24,9 +23,8 @@ export default function AppProviders({ children }: { children: ReactNode }) {
           <SmoothScrollProvider>
             <ScrollProgressBar />
             <CustomCursor />
-            <BootSequence />
-            <PowerGauge />
             {children}
+            <StickyCta />
             <Toaster
               position="bottom-right"
               toastOptions={{

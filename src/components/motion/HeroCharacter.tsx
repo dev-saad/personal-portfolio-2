@@ -318,7 +318,7 @@ export default function HeroCharacter({ className }: { className?: string }) {
           className="relative aspect-[900/1043] w-full origin-bottom will-change-transform drop-shadow-[0_14px_24px_rgba(0,0,0,0.18)]"
         >
           <div className="absolute inset-0" style={mask(outside)}>
-            {UNIQUE_PORTRAITS.map((portrait) => {
+            {UNIQUE_PORTRAITS.filter((p) => p.key === "idle" || p.src === activeSrc).map((portrait) => {
               const isActive = activeSrc === portrait.src;
               return (
                 <Image
@@ -333,7 +333,7 @@ export default function HeroCharacter({ className }: { className?: string }) {
                   width={900}
                   height={1043}
                   unoptimized
-                  priority
+                  priority={portrait.key === "idle"}
                   draggable={false}
                   className={cn(
                     "absolute inset-0 h-full w-full select-none object-contain object-bottom transition-opacity duration-150",
@@ -350,7 +350,8 @@ export default function HeroCharacter({ className }: { className?: string }) {
               width={900}
               height={1043}
               unoptimized
-              priority
+              loading="eager"
+              fetchPriority="low"
               draggable={false}
               className="absolute inset-0 h-full w-full select-none object-contain object-bottom"
             />

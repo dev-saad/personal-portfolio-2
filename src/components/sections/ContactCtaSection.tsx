@@ -98,11 +98,15 @@ export default function ContactCtaSection() {
             <MagneticButton strength={0.22}>
               <DirectionalButton
                 href="/contact"
-                label="Open Contact Form"
+                label="Start a Project"
                 variant="contrast"
                 size="lg"
               />
             </MagneticButton>
+
+            <a href={PORTFOLIO_DATA.whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center rounded-full bg-accent-bright px-6 text-sm font-semibold text-accent-ink">
+              Chat on WhatsApp
+            </a>
 
             <MagneticButton strength={0.18}>
               <button

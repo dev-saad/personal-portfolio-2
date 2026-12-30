@@ -1,21 +1,20 @@
 "use client";
 
 import SuitStage from "@/components/arc/SuitStage";
-import DirectionalButton from "@/components/motion/DirectionalButton";
 import HeroCharacter from "@/components/motion/HeroCharacter";
-import MagneticButton from "@/components/motion/MagneticButton";
 import SplitTextReveal from "@/components/motion/SplitTextReveal";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { DURATION, EASE } from "@/lib/motion";
 import { motion } from "motion/react";
 import { ArrowDown } from "lucide-react";
+import Link from "next/link";
 
 export default function HeroSection() {
   const handleScrollExplore = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     window.dispatchEvent(
       new CustomEvent("lenis-scroll-to", {
-        detail: { target: "#about-section", offset: -16 },
+        detail: { target: "#services", offset: -16 },
       })
     );
   };
@@ -29,7 +28,7 @@ export default function HeroSection() {
         e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
         e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
       }}
-      className="hud-spotlight relative isolate overflow-hidden border-b border-border pb-16 pt-28 sm:pb-24 sm:pt-36 lg:pt-40"
+      className="hud-spotlight relative isolate overflow-hidden border-b border-border pb-12 pt-24 sm:pb-20 sm:pt-32 lg:pt-36"
     >
       <div className="container-editorial grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
         {/* Left Editorial Column */}
@@ -108,33 +107,18 @@ export default function HeroSection() {
             }}
             className="mt-9 flex flex-wrap items-center gap-4"
           >
-            <MagneticButton strength={0.22}>
-              <DirectionalButton
-                href="/contact"
-                label="Start a Project"
-                variant="contrast"
-                size="lg"
-              />
-            </MagneticButton>
-
-            <MagneticButton strength={0.18}>
-              <DirectionalButton
-                href="/work"
-                label="Explore Selected Work"
-                variant="outline"
-                size="lg"
-              />
-            </MagneticButton>
-
-            <MagneticButton strength={0.18}>
-              <DirectionalButton
-                href={PORTFOLIO_DATA.cvPath}
-                download="Saad-Karim-CV.pdf"
-                label="Download CV"
-                variant="accent"
-                size="lg"
-              />
-            </MagneticButton>
+            <Link href="/contact" className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-accent-bright px-7 font-semibold text-accent-ink sm:w-auto">
+              Start a Project
+            </Link>
+            <a href={PORTFOLIO_DATA.whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-border bg-surface px-7 font-semibold text-ink sm:w-auto">
+              Chat on WhatsApp
+            </a>
+            <Link href="/work" className="link-underline inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">
+              See my work
+            </Link>
+            <a href={PORTFOLIO_DATA.cvPath} download="Saad-Karim-CV.pdf" className="link-underline inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">
+              Download CV
+            </a>
           </motion.div>
         </div>
 
@@ -175,7 +159,7 @@ export default function HeroSection() {
           {PORTFOLIO_DATA.role}
         </span>
         <a
-          href="#about-section"
+          href="#services"
           onClick={handleScrollExplore}
           className="group link-underline inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-ink-muted transition-colors hover:text-ink"
         >

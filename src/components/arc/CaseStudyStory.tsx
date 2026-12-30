@@ -109,8 +109,8 @@ export default function CaseStudyStory({ project }: { project: Project }) {
         <ul className="flex justify-between gap-1 sm:justify-start sm:gap-3">
           {chapters.map(([id, label], i) => (
             <li key={id}>
-              <a href={`#${id}`} className="inline-flex min-h-9 items-center gap-2 rounded-full px-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted hover:text-ink sm:px-3">
-                <span className="text-accent-bright-text">0{i + 1}</span>{label}
+              <a href={`#${id}`} className="inline-flex min-h-11 items-center gap-2 rounded-full px-2 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted hover:text-ink sm:px-3">
+                <span className="hidden text-accent-bright-text sm:inline">0{i + 1}</span>{label}
               </a>
             </li>
           ))}
@@ -149,15 +149,7 @@ export default function CaseStudyStory({ project }: { project: Project }) {
       </Chapter>
 
       <Chapter id="results" index="04" title="Results">
-        <dl className="grid gap-4 sm:grid-cols-3">
-          {project.metrics.map((metric, i) => (
-            <motion.div key={metric.label} {...reveal} transition={{ ...reveal.transition, delay: i * 0.1 }} className="rounded-2xl border border-border bg-surface p-6">
-              <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">{metric.label}</dt>
-              <dd className="mt-2 font-display text-3xl font-bold text-accent-bright-text">{metric.value}</dd>
-            </motion.div>
-          ))}
-        </dl>
-        <ul className="mt-10 grid gap-4 md:grid-cols-2">
+        <ul className="grid gap-4 md:grid-cols-2">
           {project.outcomes.map((outcome) => (
             <motion.li key={outcome} {...reveal} className="flex items-start gap-3 text-ink">
               <Check className="mt-1 size-4 shrink-0 text-reactor" />

@@ -131,7 +131,7 @@ export default function PortraitLens({ className }: { className?: string }) {
           setActive(false);
           kick();
         }}
-        className="relative aspect-[4/5] w-full touch-none overflow-hidden rounded-2xl border border-border bg-surface select-none"
+        className="relative aspect-[4/5] w-full touch-pan-y overflow-hidden rounded-2xl border border-border bg-surface select-none"
       >
         <Image
           src={PORTFOLIO_DATA.portraitSrc}
