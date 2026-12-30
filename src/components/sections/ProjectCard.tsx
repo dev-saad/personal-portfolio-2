@@ -1,120 +1,87 @@
 "use client";
 
-import ParallaxMedia from "@/components/motion/ParallaxMedia";
-import ParallaxTiltCard from "@/components/motion/ParallaxTiltCard";
 import RevealFrame from "@/components/motion/RevealFrame";
 import type { Project } from "@/data/schema";
 import { cn } from "@/lib/utils";
 import { useSceneStore } from "@/store/use-scene-store";
 import { ArrowUpRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
+import ProjectScreen from "./ProjectScreen";
 
 interface ProjectCardProps {
   project: Project;
   index: number;
   priority?: boolean;
+  /** Full-row layout for the lead project. */
+  wide?: boolean;
 }
 
 export default function ProjectCard({
   project,
   index,
   priority = false,
+  wide = false,
 }: ProjectCardProps) {
-  const numLabel = String(index + 1).padStart(2, "0");
+  const href = `/work/${project.slug}`;
 
   return (
-    <RevealFrame delay={(index % 2) * 0.08}>
-      <ParallaxTiltCard className="rounded-2xl">
-        <article
-          onPointerEnter={() => {
-            useSceneStore.getState().setCursor("View", "pill");
-            useSceneStore.getState().setActiveProjectAccent(project.accentOklch);
-          }}
-          onPointerLeave={() => {
-            useSceneStore.getState().setCursor(null, "default");
-            useSceneStore.getState().setActiveProjectAccent(null);
-          }}
-          className="group relative flex flex-col"
-        >
-          <Link
-            href={`/work/${project.slug}`}
-            className="block overflow-hidden rounded-2xl border border-border bg-surface transition-colors duration-300 group-hover:border-accent/45 focus-visible:outline-2"
-          >
-            <ParallaxMedia
-              offset={10}
-              scale={1.04}
-              className="aspect-[16/10] w-full"
-            >
-              <div
-                className="relative h-full w-full"
-                style={{
-                  transform:
-                    "translate3d(calc(var(--px, 0) * -4px), calc(var(--py, 0) * -4px), 0)",
-                }}
-              >
-                <Image
-                  src={project.image}
-                  alt={`${project.title} — ${project.subtitle}`}
-                  fill
-                  priority={priority}
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-                />
-              </div>
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/35 via-black/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-            </ParallaxMedia>
-          </Link>
+    <RevealFrame delay={(index % 2) * 0.08} className={wide ? "md:col-span-2" : undefined}>
+      <article
+        onPointerEnter={() => {
+          useSceneStore.getState().setCursor("View", "pill");
+          useSceneStore.getState().setActiveProjectAccent(project.accentOklch);
+        }}
+        onPointerLeave={() => {
+          useSceneStore.getState().setCursor(null, "default");
+          useSceneStore.getState().setActiveProjectAccent(null);
+        }}
+        className={cn("group flex h-full flex-col", wide && "lg:grid lg:grid-cols-12 lg:items-center lg:gap-10")}
+      >
+        <Link href={href} tabIndex={-1} aria-hidden="true" className={cn("core-glow block", wide && "lg:col-span-7")}>
+          <ProjectScreen
+            project={project}
+            priority={priority}
+            sizes={wide ? "(max-width: 1024px) 100vw, 760px" : "(max-width: 768px) 100vw, 640px"}
+          />
+        </Link>
 
-          <div
-            className="mt-4 flex items-start justify-between gap-4 border-b border-border pb-5"
-            style={{
-              transform:
-                "translate3d(calc(var(--px, 0) * 3px), calc(var(--py, 0) * 2px), 0)",
-            }}
-          >
-            <div className="min-w-0">
-              <div className="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
-                <span className="tabular-nums text-accent">{numLabel}</span>
-                <span>·</span>
-                <span>{project.category}</span>
-                <span>·</span>
-                <span className="tabular-nums">{project.year}</span>
-              </div>
-              <Link href={`/work/${project.slug}`} className="mt-1.5 block">
-                <h3 className="font-display text-2xl font-bold tracking-tight text-ink transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:text-accent">
-                  {project.title}
-                </h3>
-              </Link>
-              <p className="mt-1.5 line-clamp-2 max-w-lg text-sm leading-relaxed text-ink-muted">
-                {project.summary}
-              </p>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {project.builtWith.map((tech) => (
-                  <span
-                    key={tech}
-                    className={cn(
-                      "rounded-full border border-border bg-surface px-2.5 py-0.5 font-mono text-[11px] text-ink-muted transition-colors duration-200 group-hover:border-accent/30"
-                    )}
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex shrink-0 items-center gap-2 pt-1">
-              <Link
-                href={`/work/${project.slug}`}
-                aria-label={`Read ${project.title} case study`}
-                className="inline-flex size-10 items-center justify-center overflow-hidden rounded-full border border-border text-ink transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:border-surface-contrast group-hover:bg-surface-contrast group-hover:text-ink-on-contrast"
-              >
-                <ArrowUpRight className="size-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-45" />
-              </Link>
-            </div>
+        <div className={cn("mt-5 flex flex-1 flex-col border-b border-border pb-5", wide && "lg:col-span-5 lg:mt-0 lg:flex-none lg:border-b-0 lg:pb-0")}>
+          <div className="flex flex-wrap items-center gap-x-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
+            <span className="tabular-nums text-accent">{String(index + 1).padStart(2, "0")}</span>
+            <span>·</span>
+            <span>{project.category}</span>
+            <span>·</span>
+            <span className="tabular-nums">{project.year}</span>
           </div>
-        </article>
-      </ParallaxTiltCard>
+          <h3 className={cn("mt-2 font-display text-2xl font-bold tracking-tight text-ink transition-colors duration-200 group-hover:text-accent-bright-text", wide && "lg:text-4xl")}>
+            <Link href={href}>{project.title}</Link>
+          </h3>
+          <p className={cn("mt-2 line-clamp-3 max-w-lg text-sm leading-relaxed text-ink-muted", wide && "lg:line-clamp-none lg:text-base")}>
+            {project.summary}
+          </p>
+          <ul aria-label="Highlights" className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+            {project.metrics.slice(0, wide ? 3 : 2).map((metric) => (
+              <li key={metric.label} className="border-l-2 border-accent-bright pl-2.5">
+                <span className="block font-display text-sm font-bold text-ink">{metric.value}</span>
+                <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted">{metric.label}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 font-mono text-[11px] text-ink-muted">{project.builtWith.join(" · ")}</p>
+          <div className={cn("mt-auto flex flex-wrap items-center gap-x-6 pt-4", wide && "lg:mt-6 lg:pt-0")}>
+            <Link href={href} aria-label={`Read ${project.title} case study`} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent-bright-text">
+              Open case study
+              <ArrowUpRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:rotate-45" />
+            </Link>
+            {project.liveUrl ? (
+              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-sm text-ink-muted hover:text-ink">
+                Live site
+                <span className="sr-only"> for {project.title}</span>
+              </a>
+            ) : null}
+          </div>
+        </div>
+      </article>
     </RevealFrame>
   );
 }
