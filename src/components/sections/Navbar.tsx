@@ -117,8 +117,8 @@ export default function Navbar() {
           className={cn(
             "pointer-events-auto flex items-center gap-2 rounded-full border p-1.5 text-white backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
             isHeaderSticky
-              ? "border-white/18 bg-[oklch(0.14_0.012_160/0.96)] shadow-[0_18px_46px_-14px_rgba(0,0,0,0.58)]"
-              : "border-white/12 bg-[oklch(0.15_0.012_160/0.90)] shadow-[0_14px_40px_-14px_rgba(0,0,0,0.42)]"
+              ? "border-white/18 bg-[oklch(0.14_0.03_25/0.96)] shadow-[0_18px_46px_-14px_rgba(0,0,0,0.58)]"
+              : "border-white/12 bg-[oklch(0.15_0.03_25/0.90)] shadow-[0_14px_40px_-14px_rgba(0,0,0,0.42)]"
           )}
         >
           {/* Monogram Home Mark */}

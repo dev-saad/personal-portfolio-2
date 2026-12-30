@@ -1,5 +1,8 @@
 "use client";
 
+import BootSequence from "@/components/arc/BootSequence";
+import PowerGauge from "@/components/arc/PowerGauge";
+import RepulsorFX from "@/components/arc/RepulsorFX";
 import CustomCursor from "@/components/motion/CustomCursor";
 import ScrollProgressBar from "@/components/motion/ScrollProgressBar";
 import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
@@ -12,8 +15,9 @@ export default function AppProviders({ children }: { children: ReactNode }) {
   return (
     <ThemeProvider
       attribute="class"
-      defaultTheme="light"
-      enableSystem
+      defaultTheme="dark"
+      enableSystem={false}
+      storageKey="arc-theme"
       disableTransitionOnChange={false}
     >
       <LazyMotion features={domAnimation}>
@@ -21,6 +25,9 @@ export default function AppProviders({ children }: { children: ReactNode }) {
           <SmoothScrollProvider>
             <ScrollProgressBar />
             <CustomCursor />
+            <BootSequence />
+            <RepulsorFX />
+            <PowerGauge />
             {children}
             <Toaster
               position="bottom-right"

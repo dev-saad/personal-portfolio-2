@@ -1,5 +1,6 @@
 "use client";
 
+import SuitStage from "@/components/arc/SuitStage";
 import DirectionalButton from "@/components/motion/DirectionalButton";
 import HeroCharacter from "@/components/motion/HeroCharacter";
 import MagneticButton from "@/components/motion/MagneticButton";
@@ -22,7 +23,13 @@ export default function HeroSection() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden border-b border-border pb-16 pt-28 sm:pb-24 sm:pt-36 lg:pt-40"
+      onPointerMove={(e) => {
+        if (e.pointerType !== "mouse") return;
+        const r = e.currentTarget.getBoundingClientRect();
+        e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+      }}
+      className="hud-spotlight relative isolate overflow-hidden border-b border-border pb-16 pt-28 sm:pb-24 sm:pt-36 lg:pt-40"
     >
       <div className="container-editorial grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
         {/* Left Editorial Column */}
@@ -142,6 +149,7 @@ export default function HeroSection() {
           }}
           className="relative mx-auto w-full max-w-[440px] lg:col-span-5 lg:ml-auto lg:mr-0"
         >
+          <SuitStage>
           <div className="relative overflow-hidden rounded-3xl border border-border bg-gradient-to-b from-surface via-bg to-accent/15">
             <HeroCharacter />
 
@@ -152,6 +160,7 @@ export default function HeroSection() {
               </span>
             </div>
           </div>
+          </SuitStage>
         </motion.div>
       </div>
 

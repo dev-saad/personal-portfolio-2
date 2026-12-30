@@ -50,7 +50,7 @@ export default function Footer() {
   return (
     <footer
       ref={footerRef}
-      className="relative overflow-hidden bg-[oklch(0.13_0.01_160)] text-white"
+      className="relative overflow-hidden bg-[oklch(0.13_0.03_25)] text-white"
     >
       <div
         aria-hidden="true"

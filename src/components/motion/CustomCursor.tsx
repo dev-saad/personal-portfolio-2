@@ -110,8 +110,10 @@ export default function CustomCursor() {
             animate={{ scale: 1, opacity: 0.75 }}
             exit={{ scale: 0.6, opacity: 0 }}
             transition={{ duration: DURATION.micro }}
-            className="size-2.5 rounded-full bg-accent ring-1 ring-bg/60"
-          />
+            className="flex size-8 items-center justify-center rounded-full border border-dashed border-reactor"
+          >
+            <span className="size-1.5 rounded-full bg-reactor shadow-[0_0_10px_2px_var(--reactor)]" />
+          </motion.div>
         )}
       </AnimatePresence>
     </motion.div>
