@@ -30,9 +30,9 @@ export default function ProductsPage() {
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted">
             Checkout and download happen on Gumroad. Prices are in US dollars, and any running discount shows at checkout.
           </p>
-          <nav aria-label="Product groups" className="mt-8 flex flex-wrap gap-2">
+          <nav aria-label="Product groups" className="mt-8 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
             {SHOP_GROUPS.map((group) => (
-              <a key={group.id} href={`#${group.id}`} className="inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-5 text-sm font-semibold text-ink hover:border-accent-bright">
+              <a key={group.id} href={`#${group.id}`} className="inline-flex min-h-11 items-center justify-center rounded-full border border-border bg-surface px-3 py-2 text-center text-sm leading-snug sm:px-5 font-semibold text-ink hover:border-accent-bright">
                 {group.title}
               </a>
             ))}
@@ -48,9 +48,9 @@ export default function ProductsPage() {
             <ul className="mt-8 grid grid-cols-1 gap-4 min-[520px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {group.items.map((item) => (
                 <li key={item.url}>
-                  <a href={item.url} target="_blank" rel="noopener noreferrer" className="group flex h-full overflow-hidden min-[520px]:flex-col rounded-2xl border border-border bg-surface transition-colors hover:border-accent-bright">
-                    <Image src={item.image} alt="" width={600} height={600} sizes="(max-width: 520px) 112px, (max-width: 1024px) 50vw, 25vw" className="h-auto w-28 shrink-0 self-start min-[520px]:w-full" />
-                    <span className="flex min-w-0 flex-1 flex-col p-4 min-[520px]:p-5">
+                  <a href={item.url} target="_blank" rel="noopener noreferrer" className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-colors hover:border-accent-bright">
+                    <Image src={item.image} alt="" width={600} height={600} sizes="(max-width: 520px) 92vw, (max-width: 1024px) 50vw, 25vw" className="h-auto w-full border-b border-border" />
+                    <span className="flex min-w-0 flex-1 flex-col p-5">
                       <h3 className="font-display text-lg font-bold text-ink">{item.name}</h3>
                       <span className="mt-1 flex-1 text-sm leading-relaxed text-ink-muted">{item.text}</span>
                       <span className="mt-4 flex items-center justify-between gap-3">
