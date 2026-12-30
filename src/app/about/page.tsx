@@ -11,10 +11,17 @@ import { Check } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About",
-  description: `Learn about ${PORTFOLIO_DATA.name} — ${PORTFOLIO_DATA.role} with 5+ years building clean React, Next.js, and interactive web experiences.`,
+  title: "About: Front-End Developer with 6+ Years",
+  description: `About ${PORTFOLIO_DATA.name}, a front-end developer with 6+ years of experience in React, Next.js and TypeScript, and the creator of Haulta.`,
   alternates: {
     canonical: `${PORTFOLIO_DATA.siteUrl}/about`,
+  },
+  openGraph: {
+    type: "website",
+    url: `${PORTFOLIO_DATA.siteUrl}/about`,
+    siteName: PORTFOLIO_DATA.name,
+    title: `About | ${PORTFOLIO_DATA.name}`,
+    images: ["/opengraph-image"],
   },
 };
 
@@ -110,6 +117,15 @@ export default function AboutPage() {
             </div>
 
             <div className="mt-10 flex flex-wrap items-center gap-4">
+              <MagneticButton strength={0.18}>
+              <DirectionalButton
+                href={PORTFOLIO_DATA.cvPath}
+                download="Saad-Karim-CV.pdf"
+                label="Download CV"
+                variant="accent"
+                size="lg"
+              />
+            </MagneticButton>
               <MagneticButton strength={0.2}>
                 <DirectionalButton
                   href="/work"

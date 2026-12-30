@@ -9,6 +9,7 @@ interface DirectionalButtonProps {
   label: string;
   href?: string;
   external?: boolean;
+  download?: string;
   onClick?: () => void;
   type?: "button" | "submit" | "reset";
   disabled?: boolean;
@@ -23,6 +24,7 @@ export default function DirectionalButton({
   label,
   href,
   external = false,
+  download,
   onClick,
   type = "button",
   disabled = false,
@@ -79,6 +81,19 @@ export default function DirectionalButton({
       ) : null}
     </>
   );
+
+  if (href && download) {
+    return (
+      <a
+        href={href}
+        download={download}
+        aria-label={ariaLabel}
+        className={sharedClasses}
+      >
+        {innerContent}
+      </a>
+    );
+  }
 
   if (href && external) {
     return (

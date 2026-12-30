@@ -35,7 +35,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(PORTFOLIO_DATA.siteUrl),
   title: {
-    default: `${PORTFOLIO_DATA.name} — ${PORTFOLIO_DATA.role}`,
+    default: `${PORTFOLIO_DATA.name} — React & Next.js Front-End Developer`,
     template: `%s | ${PORTFOLIO_DATA.name}`,
   },
   description: PORTFOLIO_DATA.positioning,
@@ -46,6 +46,8 @@ export const metadata: Metadata = {
     "React Developer",
     "Next.js Developer",
     "Three.js Portfolio",
+    "WordPress Performance",
+    "Haulta",
     "Tailwind CSS",
     "TypeScript",
   ],

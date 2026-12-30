@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 export const ProjectCategorySchema = z.enum([
+  "SaaS & Performance",
   "Next.js & React",
   "Enterprise & Brand",
   "Landing Pages",
@@ -19,11 +20,11 @@ export const ProjectSchema = z.object({
   client: z.string().min(1),
   role: z.string().min(1),
   year: z.string().min(4),
-  publishedAt: z.string().min(1),
+  publishedAt: z.string().min(1).optional(),
   category: ProjectCategorySchema,
   builtWith: z.array(z.string().min(1)).min(1),
   image: z.string().startsWith("/"),
-  liveUrl: z.string().url(),
+  liveUrl: z.string().url().optional(),
   challenge: z.string().min(1),
   solution: z.string().min(1),
   outcomes: z.array(z.string().min(1)).min(1),
@@ -73,6 +74,7 @@ export const PortfolioProfileSchema = z.object({
   whatsappNumber: z.string().min(1),
   whatsappUrl: z.string().url(),
   siteUrl: z.string().url(),
+  cvPath: z.string().startsWith("/"),
   handle: z.string().min(1),
   locationLabel: z.string().min(1),
   timezone: z.string().min(1),

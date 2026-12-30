@@ -178,6 +178,15 @@ export default function Navbar() {
           {/* Theme Switcher */}
           <ThemeToggle />
 
+          {/* CV Download */}
+          <a
+            href={PORTFOLIO_DATA.cvPath}
+            download="Saad-Karim-CV.pdf"
+            className="hidden min-h-10 items-center rounded-full border border-white/15 px-3.5 text-sm font-medium text-white/85 transition-colors hover:bg-white/15 hover:text-white lg:inline-flex"
+          >
+            CV
+          </a>
+
           {/* Primary CTA */}
           <div className="hidden sm:block">
             <MagneticButton strength={0.2}>
@@ -271,6 +280,14 @@ export default function Navbar() {
                 <span>Start a Project</span>
                 <ArrowUpRight className="size-4" />
               </Link>
+              <a
+                href={PORTFOLIO_DATA.cvPath}
+                download="Saad-Karim-CV.pdf"
+                onClick={() => setMobileOpen(false)}
+                className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-border px-6 py-3 font-sans text-base font-semibold text-ink active:scale-[0.98]"
+              >
+                Download CV
+              </a>
               <div className="flex items-center justify-between text-xs text-ink-muted">
                 <a
                   href={`mailto:${PORTFOLIO_DATA.email}`}

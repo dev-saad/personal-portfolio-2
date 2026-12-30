@@ -118,6 +118,16 @@ export default function HeroSection() {
                 size="lg"
               />
             </MagneticButton>
+
+            <MagneticButton strength={0.18}>
+              <DirectionalButton
+                href={PORTFOLIO_DATA.cvPath}
+                download="Saad-Karim-CV.pdf"
+                label="Download CV"
+                variant="accent"
+                size="lg"
+              />
+            </MagneticButton>
           </motion.div>
         </div>
 

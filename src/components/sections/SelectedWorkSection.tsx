@@ -1,7 +1,7 @@
 import DirectionalButton from "@/components/motion/DirectionalButton";
 import MagneticButton from "@/components/motion/MagneticButton";
 import SplitTextReveal from "@/components/motion/SplitTextReveal";
-import { getFeaturedProjects } from "@/data/projects";
+import { getAllProjects, getFeaturedProjects } from "@/data/projects";
 import ProjectCard from "./ProjectCard";
 
 export default function SelectedWorkSection() {
@@ -30,7 +30,7 @@ export default function SelectedWorkSection() {
           <MagneticButton strength={0.16} className="shrink-0 self-start md:self-auto">
             <DirectionalButton
               href="/work"
-              label="View all 7 projects"
+              label={`View all ${getAllProjects().length} projects`}
               variant="outline"
               size="md"
               className="bg-surface"

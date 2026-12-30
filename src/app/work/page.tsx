@@ -6,10 +6,17 @@ import { getAllProjects } from "@/data/projects";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Selected Work & Case Studies",
-  description: `Explore production websites, Next.js storefronts, React apps, and enterprise builds engineered by ${PORTFOLIO_DATA.name}.`,
+  title: "Work: React, Next.js & SaaS Case Studies",
+  description: `Case studies by ${PORTFOLIO_DATA.name}: the Haulta SaaS platform, WordPress performance work for Need2Buy, and sites for Mahindra Accelo and 360.one.`,
   alternates: {
     canonical: `${PORTFOLIO_DATA.siteUrl}/work`,
+  },
+  openGraph: {
+    type: "website",
+    url: `${PORTFOLIO_DATA.siteUrl}/work`,
+    siteName: PORTFOLIO_DATA.name,
+    title: `Work | ${PORTFOLIO_DATA.name}`,
+    images: ["/opengraph-image"],
   },
 };
 

@@ -71,7 +71,7 @@ export default function OpenGraphImage() {
             color: "#9aa59d",
           }}
         >
-          <span>5+ Years Front-End Craft</span>
+          <span>6+ Years Front-End Craft</span>
           <span>{PORTFOLIO_DATA.email}</span>
         </div>
       </div>

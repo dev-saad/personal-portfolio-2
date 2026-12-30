@@ -8,12 +8,13 @@ const rawPortfolio: PortfolioProfile = {
   headlineHighlight: "tactile",
   headlineTail: "web interfaces.",
   positioning:
-    "Freelance front-end developer with 5+ years of experience building clean, responsive, and high-performance websites, web apps, and interactive experiences with React, Next.js, and modern motion systems.",
+    "Freelance front-end developer with 6+ years of experience building clean, responsive, and high-performance websites, web apps, and interactive experiences with React, Next.js, and modern motion systems.",
   availability: "Available for freelance & select builds",
-  email: "hi@alsaadkarim.com",
+  email: "alsaadkarim@gmail.com",
   whatsappNumber: "+8801784188687",
   whatsappUrl: "https://wa.me/8801784188687",
-  siteUrl: "https://alsaadkarim.com",
+  siteUrl: "https://alsaadkarim.vercel.app",
+  cvPath: "/Saad-Karim-CV.pdf",
   handle: "@alsaadkarim",
   locationLabel: "Bangladesh · Remote Worldwide",
   timezone: "Asia/Dhaka",
@@ -21,12 +22,12 @@ const rawPortfolio: PortfolioProfile = {
   ogImageSrc: "/images/saad-social-profile.png",
   web3formsAccessKey: "935e1125-bde7-4655-853d-b6d2d5629bf3",
   aboutParagraphs: [
-    "I am Saad Karim, a freelance front-end developer with 5+ years of experience turning Figma and Adobe XD designs into fast, clean, and responsive websites.",
+    "I am Saad Karim, a freelance front-end developer with 6+ years of experience turning Figma and Adobe XD designs into fast, clean, and responsive websites.",
     "I have helped brands including Mahindra Accelo and 360.one ship multi-page production sites, alongside React and Next.js landing pages, e-commerce starters, and interactive web applications.",
     "My focus stays consistent across every project: clean semantic architecture, smooth GPU-friendly motion, cross-browser reliability, and Core Web Vitals optimization—whether building from scratch or elevating an existing site.",
   ],
   coreProofPoints: [
-    "5+ years of experience in front-end web development",
+    "6+ years of experience in front-end web development",
     "Proficient in HTML, CSS, JavaScript, and TypeScript",
     "Production experience with React, Next.js, Vue.js, and Tailwind CSS",
     "Responsive architecture and cross-browser precision",
@@ -34,8 +35,8 @@ const rawPortfolio: PortfolioProfile = {
     "Technical SEO foundations and performance tuning",
   ],
   stats: [
-    { label: "Experience", value: "5+ Years" },
-    { label: "Case Studies", value: "7 Shipped" },
+    { label: "Experience", value: "6+ Years" },
+    { label: "Case Studies", value: "9 Shipped" },
     { label: "Largest Build", value: "9 Pages" },
   ],
   process: [

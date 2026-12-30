@@ -433,7 +433,7 @@ export default function CrewPassCard({ className }: { className?: string }) {
             className="mt-2.5 flex items-center justify-between px-1"
           >
             <span className="font-mono text-[9px] tracking-[0.1em] text-ink-muted">
-              ID · SK · 05YRS
+              ID · SK · 06YRS
             </span>
             <span className="h-3.5 w-14 opacity-60 [background:repeating-linear-gradient(90deg,currentColor_0_2px,transparent_2px_4px,currentColor_4px_5px,transparent_5px_8px)]" />
           </div>

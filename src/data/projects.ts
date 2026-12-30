@@ -3,6 +3,65 @@ import { ProjectSchema, type Project, type ProjectCategory } from "./schema";
 
 const rawProjects: Project[] = [
   {
+    slug: "haulta",
+    title: "Haulta",
+    subtitle: "Multi-organisation SaaS for online store operations",
+    summary:
+      "Created Haulta, a SaaS platform that runs orders, stock, shipping, customers and profit reporting for Shopify and WooCommerce stores.",
+    client: "Own product",
+    role: "Creator & Developer",
+    year: "Ongoing",
+    category: "SaaS & Performance",
+    builtWith: ["Next.js", "Shopify", "WooCommerce"],
+    image: "/projects/haulta-banner.png",
+    liveUrl: "https://haulta.com",
+    challenge:
+      "Busy online stores often run on a store admin, a stock spreadsheet and a separate site for each courier, so the same order gets typed more than once and the numbers stop matching.",
+    solution:
+      "Built one multi-organisation workspace for orders, warehouse stock, supplier purchasing, courier booking and reporting, with two-factor sign-in, custom team roles, audit logs, and subscription plans with usage quotas.",
+    outcomes: [
+      "Shopify, WooCommerce, CartFlows, Elementor and manual orders in one queue",
+      "Stock reserved per order across warehouses, with transfers and low-stock alerts",
+      "Courier booking with Pathao, Steadfast, RedX and CarryBee, plus cash-on-delivery reconciliation",
+      "Abandoned-cart recovery, Meta, Google and TikTok Ads analytics, and 36 built-in reports",
+    ],
+    metrics: [
+      { label: "Model", value: "Multi-Org SaaS" },
+      { label: "Reports", value: "36 Built-in" },
+      { label: "Couriers", value: "4 Integrated" },
+    ],
+    featured: true,
+    accentOklch: "oklch(0.55 0.11 165)",
+  },
+  {
+    slug: "need2buy",
+    title: "Need2Buy",
+    subtitle: "WordPress VPS operations and performance tuning",
+    summary:
+      "Handled the WordPress VPS for Need2Buy, an online retail store, and optimised it to handle 40,000 to 50,000 daily visitors.",
+    client: "Need2Buy",
+    role: "WordPress VPS & Performance Engineer",
+    year: "1 Year",
+    category: "SaaS & Performance",
+    builtWith: ["WordPress", "VPS"],
+    image: "/projects/need2buy-banner.png",
+    challenge:
+      "An online retail store on WordPress needed its server to hold up under tens of thousands of visitors a day.",
+    solution:
+      "Managed the store's 8-core VPS for one year and optimised it for heavy daily traffic.",
+    outcomes: [
+      "Server optimised to handle 40,000 to 50,000 daily visitors",
+      "One year of hands-on WordPress VPS management on an 8-core server",
+    ],
+    metrics: [
+      { label: "Daily Visitors", value: "40K-50K" },
+      { label: "Server", value: "8-Core VPS" },
+      { label: "Duration", value: "1 Year" },
+    ],
+    featured: true,
+    accentOklch: "oklch(0.55 0.12 60)",
+  },
+  {
     slug: "bansl-ecommerce",
     title: "Bansl E-commerce",
     subtitle: "Modern Next.js & TypeScript storefront foundation",
@@ -225,6 +284,7 @@ export const PROJECTS: Project[] = z.array(ProjectSchema).parse(rawProjects);
 
 export const PROJECT_CATEGORIES: Array<"All" | ProjectCategory> = [
   "All",
+  "SaaS & Performance",
   "Next.js & React",
   "Enterprise & Brand",
   "Landing Pages",

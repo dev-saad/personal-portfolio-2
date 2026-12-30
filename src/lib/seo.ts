@@ -34,7 +34,7 @@ export function buildProjectJsonLd(project: Project) {
     name: project.title,
     description: project.summary,
     url: `${PORTFOLIO_DATA.siteUrl}/work/${project.slug}`,
-    datePublished: project.year,
+    ...(project.publishedAt ? { datePublished: project.year } : {}),
     author: {
       "@type": "Person",
       name: PORTFOLIO_DATA.name,

@@ -32,12 +32,15 @@ export async function generateMetadata({
   if (!project) return {};
 
   return {
-    title: `${project.title} — Case Study`,
+    title: `${project.title}: ${project.subtitle}`,
     description: project.summary,
     alternates: {
       canonical: `${PORTFOLIO_DATA.siteUrl}/work/${project.slug}`,
     },
     openGraph: {
+      type: "article",
+      url: `${PORTFOLIO_DATA.siteUrl}/work/${project.slug}`,
+      siteName: PORTFOLIO_DATA.name,
       title: `${project.title} — ${PORTFOLIO_DATA.name}`,
       description: project.summary,
       images: [{ url: project.image, alt: project.title }],
@@ -95,15 +98,17 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
             </div>
 
             <div className="flex flex-wrap items-center gap-3 lg:col-span-4 lg:justify-end">
-              <MagneticButton strength={0.2}>
-                <DirectionalButton
-                  href={project.liveUrl}
-                  external
-                  label="Visit Live Website"
-                  variant="contrast"
-                  size="lg"
-                />
-              </MagneticButton>
+              {project.liveUrl ? (
+                <MagneticButton strength={0.2}>
+                  <DirectionalButton
+                    href={project.liveUrl}
+                    external
+                    label="Visit Live Website"
+                    variant="contrast"
+                    size="lg"
+                  />
+                </MagneticButton>
+              ) : null}
             </div>
           </header>
 
@@ -129,10 +134,10 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
             </div>
             <div className="border-t border-border py-5 pr-4 sm:border-l sm:border-t-0 sm:pl-4">
               <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
-                Shipped
+                {project.publishedAt ? "Shipped" : "Timeline"}
               </dt>
               <dd className="mt-1 text-sm font-medium tabular-nums text-ink">
-                {formatDate(project.publishedAt)}
+                {project.publishedAt ? formatDate(project.publishedAt) : project.year}
               </dd>
             </div>
             <div className="border-l border-t border-border py-5 pl-4 sm:border-t-0">

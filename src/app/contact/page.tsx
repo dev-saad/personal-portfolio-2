@@ -8,10 +8,17 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact: Hire a React & Next.js Developer",
   description: `Get in touch with ${PORTFOLIO_DATA.name}, ${PORTFOLIO_DATA.role}. Share your project idea or frontend engineering needs.`,
   alternates: {
     canonical: `${PORTFOLIO_DATA.siteUrl}/contact`,
+  },
+  openGraph: {
+    type: "website",
+    url: `${PORTFOLIO_DATA.siteUrl}/contact`,
+    siteName: PORTFOLIO_DATA.name,
+    title: `Contact | ${PORTFOLIO_DATA.name}`,
+    images: ["/opengraph-image"],
   },
 };
 
