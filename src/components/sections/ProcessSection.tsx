@@ -1,202 +1,113 @@
 "use client";
 
-import SplitTextReveal from "@/components/motion/SplitTextReveal";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
-import { DURATION, EASE, SPRING, SPRING_PILL, useSafeReducedMotion } from "@/lib/motion";
-import { cn } from "@/lib/utils";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import {
-  AnimatePresence,
-  motion,
-  useScroll,
-  useSpring,
-} from "motion/react";
-import { useRef, useState } from "react";
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+/** The six steps in the words a client would use. Order matches PORTFOLIO_DATA.process. */
+const PLAIN = [
+  { name: "We talk", text: "You tell me what you need and what it has to do for your business.", gets: ["A clear plan", "Milestones"] },
+  { name: "I map it", text: "We agree the pages and how a visitor moves through them, on phones first.", gets: ["Page layout", "Menu and flow"] },
+  { name: "I design the look", text: "Colours, type and movement, so it feels like your brand.", gets: ["Colours and type", "Movement style"] },
+  { name: "I build it", text: "The pages become working code, with your forms and data connected.", gets: ["Working pages", "Connected forms"] },
+  { name: "I make it fast", text: "Speed, search basics, keyboard use and different screen sizes get checked.", gets: ["Faster loading", "Search basics"] },
+  { name: "We launch", text: "It goes live, you get the code, and I polish what comes up.", gets: ["A live site", "Your code"] },
+];
 
+/**
+ * "Flight path": on desktop the page holds still while the steps fly past sideways;
+ * on phones each step card slides up and stacks on the one before.
+ */
 export default function ProcessSection() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const sectionRef = useRef<HTMLElement>(null);
-  const listRef = useRef<HTMLOListElement>(null);
-  const reduceMotion = useSafeReducedMotion();
-
   const steps = PORTFOLIO_DATA.process;
-  const active = steps[activeIndex];
+  const ref = useRef<HTMLElement>(null);
+  const railRef = useRef<HTMLOListElement>(null);
+  const reduce = useReducedMotion();
+  const [travel, setTravel] = useState(0);
+  const [wide, setWide] = useState(false);
+  const [current, setCurrent] = useState(0);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const smooth = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.4 });
+  const x = useTransform(smooth, [0.04, 0.96], [0, -travel]);
+  const ghostX = useTransform(smooth, [0, 1], ["8%", "-30%"]);
+  const sideways = wide && !reduce;
 
-  const { scrollYProgress } = useScroll({
-    target: listRef,
-    offset: ["start 65%", "end 55%"],
-  });
-  const railScaleY = useSpring(scrollYProgress, SPRING.scroll);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const measure = () => {
+      setWide(mq.matches);
+      const rail = railRef.current;
+      if (rail) setTravel(Math.max(0, rail.scrollWidth - rail.parentElement!.clientWidth));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (railRef.current) ro.observe(railRef.current);
+    mq.addEventListener("change", measure);
+    return () => {
+      ro.disconnect();
+      mq.removeEventListener("change", measure);
+    };
+  }, [sideways]);
 
-  useGSAP(
-    () => {
-      if (reduceMotion) return;
-      const items = gsap.utils.toArray<HTMLElement>("[data-process-step]");
-      items.forEach((item, index) => {
-        ScrollTrigger.create({
-          trigger: item,
-          start: "top 58%",
-          end: "bottom 58%",
-          onEnter: () => setActiveIndex(index),
-          onEnterBack: () => setActiveIndex(index),
-        });
-      });
-    },
-    { scope: sectionRef, dependencies: [reduceMotion] }
-  );
+  useMotionValueEvent(scrollYProgress, "change", (p) => setCurrent(Math.min(steps.length - 1, Math.floor(p * steps.length))));
 
   return (
-    <section
-      ref={sectionRef}
-      id="process"
-      aria-labelledby="process-heading"
-      className="relative scroll-mt-24 overflow-x-clip border-y border-border bg-band py-24 text-band-ink sm:py-32"
-    >
-      <div
-        aria-hidden="true"
-        className="bg-editorial-grid pointer-events-none absolute inset-0"
-      />
+    <section ref={ref} id="process" aria-labelledby="process-heading" className="relative border-b border-border" style={sideways ? { height: `${steps.length * 55}vh` } : undefined}>
+      <div className={sideways ? "sticky top-0 flex h-screen flex-col justify-center overflow-hidden pt-16" : "py-16 sm:py-24"}>
+        {sideways ? (
+          <motion.p aria-hidden="true" style={{ x: ghostX }} className="pointer-events-none absolute bottom-2 left-0 whitespace-nowrap font-display text-[16vw] font-extrabold leading-none text-ink/[0.04]">
+            IDEA TO LAUNCH
+          </motion.p>
+        ) : null}
+        <div className="container-editorial relative">
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-accent">How we work</p>
+          <h2 id="process-heading" className="mt-2 display-h2 font-bold text-ink">From idea to launch.</h2>
 
-      <div className="container-editorial relative z-10">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
-          {/* Left Sticky Header + Active Detail Stage */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
-            <SplitTextReveal
-              as="h2"
-              className="display-h2 font-bold text-band-ink"
-            >
-              <span id="process-heading">
-                From idea to launch, step by step.
-              </span>
-            </SplitTextReveal>
-            <p className="mt-4 max-w-md text-base leading-relaxed text-band-ink/70">
-              One consistent engineering workflow from design handoff to
-              production polish—clear milestones, zero guesswork.
-            </p>
+          {sideways ? (
+            <div className="mt-8">
+              <div aria-hidden="true" className="relative h-[3px] bg-border">
+                <motion.span style={{ scaleX: smooth }} className="absolute inset-0 origin-left bg-accent-bright" />
+              </div>
+              <div aria-hidden="true" className="mt-3 flex justify-between font-mono text-[11px] uppercase tracking-[0.12em]">
+                {PLAIN.map((s, i) => (
+                  <span key={s.name} className={i <= current ? "text-accent-bright-text" : "text-ink-muted/60"}>{s.name}</span>
+                ))}
+              </div>
+            </div>
+          ) : null}
 
-            {/* Active Stage Inspector Card */}
-            <div className="mt-8 overflow-hidden rounded-2xl border border-white/12 bg-white/[0.04] p-6 backdrop-blur-xs">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={active.step}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: DURATION.hover, ease: EASE.editorial }}
+          <div className={sideways ? "mt-8" : "mt-10"}>
+            <motion.ol ref={railRef} style={sideways ? { x } : undefined} className={sideways ? "flex w-max gap-6" : "space-y-6"}>
+              {steps.map((step, i) => (
+                <li
+                  key={step.step}
+                  className={sideways ? "w-[30rem] shrink-0" : "sticky"}
+                  // each phone card pins a little lower, so the stack stays readable
+                  style={sideways || reduce ? (reduce ? { position: "static" } : undefined) : { top: `${5.5 + i * 0.9}rem` }}
                 >
-                  <div className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.14em] text-accent-bright">
-                    <span className="tabular-nums">Stage {active.step}</span>
-                    <span>{active.subtitle}</span>
+                  <div className={`flex h-full min-h-72 flex-col rounded-3xl border bg-surface p-6 transition-[border-color,opacity,translate] duration-500 sm:p-8 ${sideways ? (i === current ? "-translate-y-2 border-accent-bright" : "border-border opacity-60") : "border-accent-bright/40"}`}>
+                    <div className="flex items-baseline justify-between gap-4">
+                      <span className="font-display text-6xl font-extrabold tabular-nums text-accent-bright-text">{step.step}</span>
+                      <span className="text-right font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">{step.title}</span>
+                    </div>
+                    <h3 className="mt-4 font-display text-2xl font-bold text-ink sm:text-3xl">{PLAIN[i].name}</h3>
+                    <p className="mt-2 flex-1 text-base leading-relaxed text-ink-muted">{PLAIN[i].text}</p>
+                    <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">You get</p>
+                    <ul className="mt-2 flex flex-wrap gap-2">
+                      {PLAIN[i].gets.map((d) => (
+                        <li key={d} className="rounded-full border border-border bg-bg px-3 py-1 font-mono text-xs text-ink">{d}</li>
+                      ))}
+                    </ul>
                   </div>
-                  <h3 className="mt-3 font-display text-2xl font-bold text-band-ink">
-                    {active.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-band-ink/75">
-                    {active.description}
-                  </p>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {active.deliverables.map((item) => (
-                      <span
-                        key={item}
-                        className="rounded-full border border-white/15 px-3 py-1 font-mono text-[11px] text-band-ink/85"
-                      >
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
+                </li>
+              ))}
+            </motion.ol>
           </div>
 
-          {/* Right Numbered 01–06 Step Selector Rows + Vertical Progress Rail */}
-          <div className="relative lg:col-span-7">
-            {/* Desktop Scroll Progress Rail */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-6 left-0 top-6 hidden w-px bg-white/12 sm:block"
-            >
-              <motion.div
-                style={{ scaleY: reduceMotion ? 1 : railScaleY }}
-                className="h-full w-full origin-top bg-accent-bright"
-              />
-            </div>
-
-            <ol
-              ref={listRef}
-              className="divide-y divide-white/12 border-y border-white/12 sm:pl-8"
-            >
-              {steps.map((step, index) => {
-                const isSelected = index === activeIndex;
-                return (
-                  <li key={step.step} data-process-step={step.step}>
-                    <button
-                      type="button"
-                      onClick={() => setActiveIndex(index)}
-                      aria-pressed={isSelected}
-                      className={cn(
-                        "group flex w-full cursor-pointer items-start gap-5 py-6 text-left transition-colors duration-300 sm:items-center sm:gap-8 sm:py-7",
-                        isSelected
-                          ? "text-band-ink"
-                          : "text-band-ink/55 hover:text-band-ink"
-                      )}
-                    >
-                      <span
-                        className={cn(
-                          "font-mono text-sm font-medium tabular-nums transition-colors duration-300",
-                          isSelected
-                            ? "text-accent-bright"
-                            : "text-band-ink/45 group-hover:text-accent-bright"
-                        )}
-                      >
-                        {step.step}
-                      </span>
-
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-baseline justify-between gap-2">
-                          <span
-                            className={cn(
-                              "font-display text-xl font-bold tracking-tight transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] sm:text-2xl",
-                              isSelected
-                                ? "translate-x-1.5"
-                                : "group-hover:translate-x-2"
-                            )}
-                          >
-                            {step.title}
-                          </span>
-                          <span className="font-mono text-xs text-band-ink/55">
-                            {step.subtitle}
-                          </span>
-                        </div>
-                        <p className="mt-1.5 text-sm leading-relaxed text-band-ink/70 lg:hidden">
-                          {step.description}
-                        </p>
-                      </div>
-
-                      <span className="relative mt-1 flex size-3 shrink-0 items-center justify-center">
-                        <span
-                          aria-hidden="true"
-                          className="size-2 rounded-full bg-white/25 transition-colors group-hover:bg-accent-bright/60"
-                        />
-                        {isSelected ? (
-                          <motion.span
-                            layoutId="process-active-dot"
-                            transition={SPRING_PILL}
-                            aria-hidden="true"
-                            className="absolute inset-0 rounded-full bg-accent-bright shadow-[0_0_0_4px_oklch(0.85_0.16_128/0.22)]"
-                          />
-                        ) : null}
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
+          {sideways ? null : (
+            <Link href="/contact" className="mt-8 inline-flex min-h-12 items-center rounded-full bg-accent-bright px-7 font-semibold text-accent-ink">Start with step 01</Link>
+          )}
         </div>
       </div>
     </section>

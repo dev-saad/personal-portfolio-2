@@ -34,6 +34,12 @@ export const ProjectSchema = z.object({
   gallery: z
     .array(z.object({ src: z.string().startsWith("/"), title: z.string().min(1), caption: z.string().min(1) }))
     .optional(),
+  /** What was built, in client terms. */
+  features: z.array(z.object({ title: z.string().min(1), text: z.string().min(1) })).optional(),
+  /** Phone screenshot of the live site. */
+  mobileShot: z.string().startsWith("/").optional(),
+  /** What this project means for someone thinking of hiring. */
+  forYou: z.string().optional(),
   accentOklch: z.string().min(1),
 });
 

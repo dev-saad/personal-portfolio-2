@@ -1,9 +1,11 @@
 "use client";
 
+import { PORTFOLIO_DATA } from "@/data/portfolio";
 import type { Project } from "@/data/schema";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { Check } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 type Shot = NonNullable<Project["gallery"]>[number];
@@ -133,6 +135,31 @@ export default function CaseStudyStory({ project }: { project: Project }) {
         </div>
       </Chapter>
 
+      {project.features ? (
+        <section aria-labelledby="built-title" className="border-t border-border py-16 sm:py-24">
+          <h2 id="built-title" className="display-h2 font-bold text-ink">What was built</h2>
+          <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-start">
+            <ol className={`grid content-start gap-3 sm:grid-cols-2 ${project.mobileShot ? "lg:col-span-8" : "lg:col-span-12"}`}>
+              {project.features.map((f, i) => (
+                <motion.li key={f.title} {...reveal} transition={{ ...reveal.transition, delay: (i % 2) * 0.08 }} className="rounded-2xl border border-border bg-surface p-5">
+                  <span className="font-mono text-xs text-accent-bright-text">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="mt-1 font-display text-lg font-bold text-ink">{f.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{f.text}</p>
+                </motion.li>
+              ))}
+            </ol>
+            {project.mobileShot ? (
+              <motion.figure {...reveal} className="mx-auto w-full max-w-[260px] lg:col-span-4">
+                <div className="rounded-3xl border border-accent-bright/40 bg-surface p-2.5">
+                  <Image src={project.mobileShot} alt={`${project.title} on a phone`} width={585} height={1266} sizes="260px" className="h-auto w-full rounded-2xl" />
+                </div>
+                <figcaption className="mt-3 text-center font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">Live site on a phone</figcaption>
+              </motion.figure>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
+
       <Chapter id="build" index="03" title={shots.length ? "Walk through the build" : "Build highlights"}>
         {shots.length ? (
           <Walkthrough shots={shots} />
@@ -157,6 +184,15 @@ export default function CaseStudyStory({ project }: { project: Project }) {
             </motion.li>
           ))}
         </ul>
+        {project.forYou ? (
+          <motion.div {...reveal} className="mt-12 rounded-3xl border border-accent-bright/50 bg-surface p-6 sm:p-10">
+            <p className="max-w-3xl font-display text-2xl font-bold leading-snug text-ink sm:text-3xl">{project.forYou}</p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <Link href="/contact" className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent-bright px-7 font-semibold text-accent-ink">Start a Project</Link>
+              <a href={PORTFOLIO_DATA.whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-full border border-border bg-bg px-7 font-semibold text-ink">Chat on WhatsApp</a>
+            </div>
+          </motion.div>
+        ) : null}
       </Chapter>
     </div>
   );
