@@ -8,10 +8,10 @@ type Stop = { when: string; title: string; text: string; big?: string; href?: st
 
 const STOPS: Stop[] = [
   { when: "April 2020", title: "First freelance work", text: "Started building for clients on Upwork and directly." },
-  { when: "Enterprise build", title: "Mahindra Accelo", big: "9 pages", text: "Pixel-perfect from Figma, with an interactive factory map.", href: "/work/mahindra-accelo" },
-  { when: "2023", title: "360.one", big: "6 pages", text: "Built from Adobe XD with custom carousels and parallax.", href: "/work/360-one" },
+  { when: "2020 to 2022", title: "Mahindra Accelo", big: "9 pages", text: "Pixel-perfect from Figma, with an interactive factory map.", href: "/work/mahindra-accelo" },
+  { when: "2023 to 2024", title: "360.one", big: "6 pages", text: "Built from Adobe XD with custom carousels and parallax.", href: "/work/360-one" },
   { when: "2024 to 2025", title: "Radisson", text: "On-brand landing pages in React and CSS." },
-  { when: "One year on the server", title: "Need2Buy", big: "40K-50K", text: "Daily visitors handled after tuning the store's WordPress server.", href: "/work/need2buy" },
+  { when: "2025", title: "Need2Buy", big: "40K-50K", text: "Daily visitors handled after tuning the store's WordPress server.", href: "/work/need2buy" },
   { when: "Now", title: "Haulta", big: "36 reports", text: "My own SaaS for online stores: orders, stock, couriers and profit.", href: "/work/haulta" },
 ];
 
