@@ -1,6 +1,7 @@
 "use client";
 
 import StickyCta from "@/components/conversion/StickyCta";
+import ReactorCharge from "@/components/signature/ReactorCharge";
 import CustomCursor from "@/components/motion/CustomCursor";
 import ScrollProgressBar from "@/components/motion/ScrollProgressBar";
 import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
@@ -25,6 +26,7 @@ export default function AppProviders({ children }: { children: ReactNode }) {
             <CustomCursor />
             {children}
             <StickyCta />
+            <ReactorCharge />
             <Toaster
               position="bottom-right"
               toastOptions={{

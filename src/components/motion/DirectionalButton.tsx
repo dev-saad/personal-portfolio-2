@@ -71,7 +71,7 @@ export default function DirectionalButton({
         <span
           aria-hidden="true"
           className={cn(
-            "relative flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-full transition-colors duration-[280ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
+            "relative flex size-5 shrink-0 items-center justify-center overflow-hidden notch-xs transition-colors duration-[280ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
             badgeClasses
           )}
         >

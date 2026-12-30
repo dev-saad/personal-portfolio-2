@@ -18,11 +18,11 @@ export default function RevealFrame({
 }: RevealFrameProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20, clipPath: "inset(6% 0% 0% 0% round 16px)" }}
+      initial={{ opacity: 0, y: 20, clipPath: "inset(6% 0% 0% 0%)" }}
       whileInView={{
         opacity: 1,
         y: 0,
-        clipPath: "inset(0% 0% 0% 0% round 16px)",
+        clipPath: "inset(0% 0% 0% 0%)",
       }}
       viewport={VIEWPORT_ONCE}
       transition={{ duration: DURATION.reveal, delay, ease: EASE.editorial }}

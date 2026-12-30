@@ -1,7 +1,7 @@
 import AppProviders from "@/components/providers/AppProviders";
 import CommandPalette from "@/components/sections/CommandPalette";
 import Footer from "@/components/sections/Footer";
-import Navbar from "@/components/sections/Navbar";
+import HudHeader from "@/components/sections/HudHeader";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { buildPersonJsonLd, buildWebsiteJsonLd } from "@/lib/seo";
 import { Analytics } from "@vercel/analytics/next";
@@ -119,7 +119,7 @@ export default function RootLayout({
         />
 
         <AppProviders>
-          <Navbar />
+          <HudHeader />
           <CommandPalette />
           <main id="main-content" className="flex-1">
             {children}
