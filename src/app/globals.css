@@ -240,7 +240,6 @@
 .arc-pulse { animation: arc-pulse 2.4s ease-in-out infinite; }
 @keyframes arc-turn { to { transform: rotate(360deg); } }
 @keyframes arc-pulse { 50% { opacity: 0.6; } }
-.visor-glow { filter: drop-shadow(0 0 3px #7fdcff) drop-shadow(0 0 7px #7fdcff); }
 
 .arc-boot {
   position: fixed; inset: 0; z-index: 130; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem;
