@@ -3,6 +3,7 @@
 import DirectionalButton from "@/components/motion/DirectionalButton";
 import MagneticButton from "@/components/motion/MagneticButton";
 import ParticleWordmark from "@/components/motion/ParticleWordmark";
+import LogoMark from "@/components/ui/LogoMark";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
@@ -47,9 +48,7 @@ export default function Footer() {
           {/* Column 1: Identity */}
           <div className="space-y-4">
             <div className="inline-flex items-center gap-2.5">
-              <span className="flex size-8 items-center justify-center rounded-full bg-accent-bright font-display text-xs font-bold text-accent-ink">
-                {PORTFOLIO_DATA.monogram}
-              </span>
+              <LogoMark className="size-8 text-accent-bright" />
               <span className="font-display text-base font-semibold">
                 {PORTFOLIO_DATA.name}
               </span>

@@ -1,5 +1,10 @@
+import { LOGO_CORE, LOGO_RING } from "@/components/ui/LogoMark";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { ImageResponse } from "next/og";
+
+const MARK_SRC = `data:image/svg+xml;utf8,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="${LOGO_RING}" fill="#F5B93C"/><path d="${LOGO_CORE}" fill="#F6F1E6"/></svg>`
+)}`;
 
 export const alt = `${PORTFOLIO_DATA.name} — ${PORTFOLIO_DATA.role}`;
 export const size = { width: 1200, height: 630 };
@@ -32,7 +37,10 @@ export default function OpenGraphImage() {
             color: "#f2b33d",
           }}
         >
-          <span>{`${PORTFOLIO_DATA.monogram} · Portfolio`}</span>
+          <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+            <img src={MARK_SRC} width={84} height={84} alt="" />
+            <span>Portfolio</span>
+          </div>
           <span>{PORTFOLIO_DATA.siteUrl.replace("https://", "")}</span>
         </div>
 

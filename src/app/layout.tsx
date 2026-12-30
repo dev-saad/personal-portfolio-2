@@ -53,20 +53,6 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: PORTFOLIO_DATA.name, url: PORTFOLIO_DATA.siteUrl }],
   creator: PORTFOLIO_DATA.name,
-  icons: {
-    icon: [
-      {
-        media: "(prefers-color-scheme: light)",
-        url: "/images/favicon-light.png",
-        href: "/images/favicon-light.png",
-      },
-      {
-        media: "(prefers-color-scheme: dark)",
-        url: "/images/favicon-dark.png",
-        href: "/images/favicon-dark.png",
-      },
-    ],
-  },
   openGraph: {
     title: `${PORTFOLIO_DATA.name} — ${PORTFOLIO_DATA.role}`,
     description: PORTFOLIO_DATA.positioning,

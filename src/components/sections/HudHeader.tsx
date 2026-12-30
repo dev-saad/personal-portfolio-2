@@ -1,6 +1,7 @@
 "use client";
 
 import ThemeToggle from "./ThemeToggle";
+import LogoMark from "@/components/ui/LogoMark";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 import { useSceneStore } from "@/store/use-scene-store";
@@ -11,16 +12,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const CHAMFER = "[clip-path:polygon(10px_0,100%_0,100%_calc(100%-10px),calc(100%-10px)_100%,0_100%,0_10px)]";
-const HEX = "[clip-path:polygon(25%_4%,75%_4%,100%_50%,75%_96%,25%_96%,0_50%)]";
 const PLATE = "bg-[oklch(0.14_0.025_25/0.95)] backdrop-blur-md";
-
-function Mark() {
-  return (
-    <span className={cn("flex size-11 items-center justify-center bg-accent-bright font-display text-sm font-bold text-accent-ink", HEX)}>
-      {PORTFOLIO_DATA.monogram}
-    </span>
-  );
-}
 
 function Cta({ label, className }: { label: string; className?: string }) {
   return (
@@ -82,7 +74,7 @@ export default function HudHeader() {
       >
           <div className="relative flex items-start justify-between gap-2 px-3 sm:px-5">
             <Link href="/" aria-label={`${PORTFOLIO_DATA.name}, home`} className={cn("pointer-events-auto mt-3 flex items-center gap-3 p-1.5", PLATE, CHAMFER)}>
-              <Mark />
+              <LogoMark className="size-11 text-accent-bright" />
               <span className={cn("pr-3 font-display text-sm font-bold uppercase tracking-[0.12em]", sticky ? "hidden" : "hidden xl:block")}>{PORTFOLIO_DATA.name}</span>
             </Link>
             <nav aria-label="Main navigation" className="pointer-events-auto absolute left-1/2 top-0 hidden -translate-x-1/2 md:block">
