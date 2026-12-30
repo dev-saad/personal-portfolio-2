@@ -34,6 +34,13 @@ export const ProjectSchema = z.object({
   gallery: z
     .array(z.object({ src: z.string().startsWith("/"), title: z.string().min(1), caption: z.string().min(1) }))
     .optional(),
+  /** Screens from inside the app (1280x720), with a note on what data they show. */
+  inside: z
+    .object({
+      note: z.string().min(1),
+      shots: z.array(z.object({ src: z.string().startsWith("/"), title: z.string().min(1), caption: z.string().min(1) })).min(1),
+    })
+    .optional(),
   /** What was built, in client terms. */
   features: z.array(z.object({ title: z.string().min(1), text: z.string().min(1) })).optional(),
   /** Phone screenshot of the live site. */

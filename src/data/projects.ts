@@ -4,6 +4,7 @@ import { ProjectSchema, type Project, type ProjectCategory } from "./schema";
 const rawProjects: Project[] = [
   {
     slug: "haulta",
+    inside: {"note": "Real screens from Haulta, showing a store filled with test data. No customer information.", "shots": [{"src": "/projects/live/haulta-inside-1.webp", "title": "Dashboard", "caption": "Revenue, profit, delivery rate and cash on delivery at a glance."}, {"src": "/projects/live/haulta-inside-2.webp", "title": "Sales and order funnel", "caption": "Daily sales trend beside where orders drop off."}, {"src": "/projects/live/haulta-inside-3.webp", "title": "Orders", "caption": "Every order with its status, from approved to delivered."}, {"src": "/projects/live/haulta-inside-4.webp", "title": "Profit and loss", "caption": "From gross sales down to profit, line by line."}, {"src": "/projects/live/haulta-inside-5.webp", "title": "Reports", "caption": "A catalog of 39 reports on sales, couriers, stock and team."}, {"src": "/projects/live/haulta-inside-6.webp", "title": "Products", "caption": "Catalog, variants, prices and low-stock flags."}]},
     title: "Haulta",
     subtitle: "Multi-organisation SaaS for online store operations",
     summary:
@@ -39,6 +40,7 @@ const rawProjects: Project[] = [
   },
   {
     slug: "soldword",
+    inside: {"note": "Real screens from the SoldWord app with made-up listings. The drafts shown are template samples.", "shots": [{"src": "/projects/live/soldword-inside-1.webp", "title": "Dashboard", "caption": "Recent listings, with a check on each draft's wording."}, {"src": "/projects/live/soldword-inside-2.webp", "title": "New listing", "caption": "Fill in the property and paste your walkthrough notes."}, {"src": "/projects/live/soldword-inside-3.webp", "title": "Drafts", "caption": "Listing description, social post and buyer email, each fair-housing checked."}, {"src": "/projects/live/soldword-inside-4.webp", "title": "Listings", "caption": "Every listing saved, newest first, with flagged wording marked."}]},
     title: "SoldWord",
     subtitle: "Listing drafts for real estate agents",
     summary:
