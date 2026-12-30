@@ -2,15 +2,10 @@
 
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
+import { SKILL_URL } from "@/data/shop";
 import { Play } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState } from "react";
-
-/*
- * GUMROAD BUY LINK GOES HERE.
- * Left empty while the skill is being rebuilt. Paste the product URL to show the button.
- */
-const SKILL_BUY_URL: string = "";
 
 const VIDEOS = [
   { file: "haulta-vertical-ad", vertical: true, tag: "30s vertical ad", title: "Stock blind", text: "A hook-first ad for Reels, Shorts and TikTok." },
@@ -83,10 +78,11 @@ export default function AiVideoSection() {
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Link href="/contact" className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent-bright px-7 font-semibold text-accent-ink">Start a Project</Link>
           <a href={PORTFOLIO_DATA.whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-full border border-border bg-surface px-7 font-semibold text-ink">Ask for a video on WhatsApp</a>
-          {SKILL_BUY_URL && (
-            <a href={SKILL_BUY_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-full border border-border px-7 font-semibold text-accent-bright-text">Get the video skill</a>
-          )}
+          <a href={SKILL_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-full border border-accent-bright-text px-7 font-semibold text-accent-bright-text">Get the skill · $19</a>
         </div>
+        <p className="mt-4 text-sm text-ink-muted">
+          Want to make your own? <Link href="/products#video" className="font-semibold text-accent-bright-text underline underline-offset-4">See all video kits, including a free starter</Link>.
+        </p>
       </div>
     </section>
   );
