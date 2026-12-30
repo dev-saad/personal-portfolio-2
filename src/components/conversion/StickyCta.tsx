@@ -32,7 +32,7 @@ export default function StickyCta() {
       inert={!shown}
       className={cn(
         "fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-border bg-bg/95 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md transition-[translate,opacity] duration-300 motion-reduce:transition-none",
-        "md:inset-x-auto md:bottom-5 md:left-5 notch-bar md:border md:p-1.5",
+        "md:inset-x-auto md:bottom-5 md:left-5 notch-bar md:border-0 md:bg-transparent md:p-0 md:backdrop-blur-none",
         shown ? "translate-y-0 opacity-100" : "translate-y-full opacity-0",
         inFooter && "md:invisible md:opacity-0"
       )}
