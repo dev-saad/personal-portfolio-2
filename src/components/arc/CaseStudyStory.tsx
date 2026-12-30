@@ -98,6 +98,15 @@ export default function CaseStudyStory({ project }: { project: Project }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 30%", "end 70%"] });
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 26 });
   const shots = project.gallery ?? [];
+  const [stage, setStage] = useState("problem");
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => { for (const e of entries) if (e.isIntersecting) setStage(e.target.id); },
+      { rootMargin: "-30% 0px -65% 0px" }
+    );
+    ref.current?.querySelectorAll("section[id]").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
   const chapters = [
     ["problem", "Problem"],
     ["approach", "Approach"],
@@ -111,8 +120,8 @@ export default function CaseStudyStory({ project }: { project: Project }) {
         <ul className="flex justify-between gap-1 sm:justify-start sm:gap-3">
           {chapters.map(([id, label], i) => (
             <li key={id}>
-              <a href={`#${id}`} className="inline-flex min-h-11 items-center gap-2 rounded-full px-2 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted hover:text-ink sm:px-3">
-                <span className="hidden text-accent-bright-text sm:inline">0{i + 1}</span>{label}
+              <a href={`#${id}`} aria-current={stage === id ? "step" : undefined} className="inline-flex min-h-11 items-center gap-2 rounded-full px-2 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted hover:text-ink aria-[current=step]:bg-accent-bright aria-[current=step]:text-accent-ink sm:px-3">
+                <span className="hidden opacity-70 sm:inline">0{i + 1}</span>{label}
               </a>
             </li>
           ))}

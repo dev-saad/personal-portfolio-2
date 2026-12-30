@@ -3,13 +3,11 @@ import DirectionalButton from "@/components/motion/DirectionalButton";
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import HairlineRule from "@/components/motion/HairlineRule";
 import MagneticButton from "@/components/motion/MagneticButton";
-import ParallaxMedia from "@/components/motion/ParallaxMedia";
-import ParallaxTiltCard from "@/components/motion/ParallaxTiltCard";
 import SplitTextReveal from "@/components/motion/SplitTextReveal";
 import ContactCtaSection from "@/components/sections/ContactCtaSection";
+import ProjectScreen from "@/components/sections/ProjectScreen";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { getAllProjects, getNextProject, getProjectBySlug } from "@/data/projects";
-import { PARALLAX } from "@/lib/motion";
 import { buildProjectJsonLd } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -165,22 +163,9 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
             </div>
           </dl>
 
-          {/* Hero Banner */}
-          <div className="mt-10 overflow-hidden rounded-3xl border border-border bg-surface">
-            <ParallaxMedia
-              offset={PARALLAX.subtle}
-              scale={1.08}
-              className="aspect-video w-full"
-            >
-              <Image
-                src={project.image}
-                alt={`${project.title} preview`}
-                fill
-                priority
-                sizes="(max-width: 768px) 100vw, 1300px"
-                className="object-cover object-top"
-              />
-            </ParallaxMedia>
+          {/* Hero screen */}
+          <div className="core-glow mt-10">
+            <ProjectScreen project={project} priority sizes="(max-width: 768px) 100vw, 1300px" />
           </div>
 
           <CaseStudyStory project={project} />
@@ -191,32 +176,29 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
             <p className="pt-14 font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
               Next Case Study
             </p>
-            <ParallaxTiltCard maxTilt={3.5} className="mt-4 rounded-3xl">
-              <Link
-                href={`/work/${nextProject.slug}`}
-                className="group flex flex-col justify-between gap-6 rounded-3xl border border-border bg-surface p-6 transition-colors duration-300 hover:border-accent sm:flex-row sm:items-center sm:p-10"
-              >
-                <div
-                  style={{
-                    transform:
-                      "translate3d(calc(var(--px, 0) * 4px), calc(var(--py, 0) * 3px), 0)",
-                  }}
-                >
-                  <span className="font-mono text-xs uppercase tracking-[0.12em] text-accent">
-                    {nextProject.category} · {nextProject.year}
-                  </span>
-                  <h3 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5 group-hover:text-accent sm:text-4xl">
-                    {nextProject.title}
-                  </h3>
-                  <p className="mt-2 max-w-xl text-sm text-ink-muted">
-                    {nextProject.subtitle}
-                  </p>
+            <div className="core-glow mt-4">
+              <Link href={`/work/${nextProject.slug}`} className="group block">
+                <div className="core-panel">
+                  <div className="core-panel-body flex flex-col gap-6 p-5 sm:flex-row sm:items-center sm:p-8">
+                    <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden sm:w-64">
+                      <Image src={nextProject.image} alt="" fill sizes="(max-width: 640px) 90vw, 256px" className="object-cover object-top" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <span className="font-mono text-xs uppercase tracking-[0.12em] text-accent">
+                        {nextProject.category} · {nextProject.year}
+                      </span>
+                      <h3 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink group-hover:text-accent-bright-text sm:text-4xl">
+                        {nextProject.title}
+                      </h3>
+                      <p className="mt-2 max-w-xl text-sm text-ink-muted">{nextProject.subtitle}</p>
+                    </div>
+                    <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-surface-contrast text-ink-on-contrast transition-colors duration-300 group-hover:bg-accent-bright group-hover:text-accent-ink">
+                      <ArrowRight className="size-5" />
+                    </span>
+                  </div>
                 </div>
-                <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-surface-contrast text-ink-on-contrast transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:bg-accent-bright group-hover:text-accent-ink">
-                  <ArrowRight className="size-5" />
-                </span>
               </Link>
-            </ParallaxTiltCard>
+            </div>
           </div>
         </div>
       </article>

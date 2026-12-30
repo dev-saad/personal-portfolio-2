@@ -34,7 +34,7 @@ export default function WorkArchiveClient({
         <div
           role="group"
           aria-label="Filter projects by category"
-          className="flex flex-wrap items-center gap-1.5"
+          className="-mx-1 flex max-w-full items-center gap-1.5 overflow-x-auto px-1 [scrollbar-width:none] sm:flex-wrap"
         >
           {PROJECT_CATEGORIES.map((category) => {
             const active = selectedCategory === category;
@@ -45,7 +45,7 @@ export default function WorkArchiveClient({
                 aria-pressed={active}
                 onClick={() => setSelectedCategory(category)}
                 className={cn(
-                  "relative z-10 min-h-10 cursor-pointer rounded-full px-4 py-2 text-xs font-medium transition-colors duration-200 sm:text-sm",
+                  "relative z-10 min-h-11 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium transition-colors duration-200 sm:text-sm",
                   active ? "text-accent-ink" : "text-ink-muted hover:text-ink"
                 )}
               >
@@ -133,6 +133,7 @@ export default function WorkArchiveClient({
               project={project}
               index={idx}
               priority={idx < 2}
+              wide={idx === 0 && filtered.length % 2 === 1}
             />
           ))}
         </motion.div>
@@ -159,7 +160,7 @@ export default function WorkArchiveClient({
               {idx > 0 ? <HairlineRule delay={idx * 0.03} /> : null}
               <Link
                 href={`/work/${project.slug}`}
-                className="group grid grid-cols-1 gap-3 py-6 transition-colors hover:bg-surface/60 sm:grid-cols-12 sm:items-center sm:px-3"
+                className="group grid grid-cols-1 gap-3 border-l-2 border-transparent py-6 pl-3 transition-colors hover:border-accent-bright hover:bg-surface/60 sm:grid-cols-12 sm:items-center sm:pr-3"
               >
                 <span className="font-mono text-xs tabular-nums text-accent sm:col-span-1">
                   {String(idx + 1).padStart(2, "0")}

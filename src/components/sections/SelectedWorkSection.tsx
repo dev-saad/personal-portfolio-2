@@ -45,6 +45,7 @@ export default function SelectedWorkSection() {
               project={project}
               index={index}
               priority={index < 2}
+              wide={index === 0 && featured.length % 2 === 1}
             />
           ))}
         </div>
