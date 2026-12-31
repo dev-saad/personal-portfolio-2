@@ -28,11 +28,9 @@ export default function ProjectCard({
     <RevealFrame delay={(index % 2) * 0.08} className={wide ? "md:col-span-2" : undefined}>
       <article
         onPointerEnter={() => {
-          useSceneStore.getState().setCursor("View", "pill");
           useSceneStore.getState().setActiveProjectAccent(project.accentOklch);
         }}
         onPointerLeave={() => {
-          useSceneStore.getState().setCursor(null, "default");
           useSceneStore.getState().setActiveProjectAccent(null);
         }}
         className={cn("group flex h-full flex-col", wide && "lg:grid lg:grid-cols-12 lg:items-center lg:gap-10")}
@@ -69,13 +67,15 @@ export default function ProjectCard({
           </ul>
           <p className="mt-3 font-mono text-[11px] text-ink-muted">{project.builtWith.join(" · ")}</p>
           <div className={cn("mt-auto flex flex-wrap items-center gap-x-6 pt-4", wide && "lg:mt-6 lg:pt-0")}>
-            <Link href={href} aria-label={`Read ${project.title} case study`} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent-bright-text">
+            <Link href={href} data-cursor="study" aria-label={`Read ${project.title} case study`} className="cta-study inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent-bright-text">
               Open case study
-              <ArrowUpRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:rotate-45" />
+              <span aria-hidden="true" className="cta-bars"><i /><i /><i /></span>
             </Link>
             {project.liveUrl ? (
-              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-sm text-ink-muted hover:text-ink">
+              <a href={project.liveUrl} data-cursor="live" target="_blank" rel="noopener noreferrer" className="cta-live inline-flex min-h-11 items-center gap-2 text-sm text-ink-muted hover:text-ink">
+                <span aria-hidden="true" className="cta-dot" />
                 Live site
+                <ArrowUpRight aria-hidden="true" className="cta-launch size-4" />
                 <span className="sr-only"> for {project.title}</span>
               </a>
             ) : null}

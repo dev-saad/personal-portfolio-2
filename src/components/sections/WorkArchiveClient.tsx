@@ -45,17 +45,12 @@ export default function WorkArchiveClient({
                 aria-pressed={active}
                 onClick={() => setSelectedCategory(category)}
                 className={cn(
-                  "relative z-10 min-h-11 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium transition-colors duration-200 sm:text-sm",
-                  active ? "text-accent-ink" : "text-ink-muted hover:text-ink"
+                  "min-h-11 shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-5 py-2 text-xs font-semibold transition-colors duration-200 sm:text-sm",
+                  active
+                    ? "border-accent-bright bg-accent-bright text-accent-ink [--notch-edge:var(--accent-bright)]"
+                    : "border-border bg-surface text-ink"
                 )}
               >
-                {active ? (
-                  <motion.span
-                    layoutId="work-filter-pill"
-                    transition={SPRING_PILL}
-                    className="absolute inset-0 -z-10 rounded-full bg-accent-bright"
-                  />
-                ) : null}
                 {category}
               </button>
             );
@@ -70,7 +65,7 @@ export default function WorkArchiveClient({
           <div
             role="group"
             aria-label="Toggle layout view"
-            className="inline-flex rounded-full border border-border bg-surface p-1"
+            className="inline-flex gap-1 rounded-xl border border-border bg-surface p-1"
           >
             <button
               type="button"
@@ -78,7 +73,7 @@ export default function WorkArchiveClient({
               aria-label="Grid view"
               onClick={() => setViewMode("grid")}
               className={cn(
-                "relative z-10 inline-flex size-8 cursor-pointer items-center justify-center rounded-full transition-colors",
+                "relative z-10 inline-flex size-9 cursor-pointer items-center justify-center rounded-md notch-xs transition-colors",
                 viewMode === "grid"
                   ? "text-ink-on-contrast"
                   : "text-ink-muted hover:text-ink"
@@ -88,7 +83,7 @@ export default function WorkArchiveClient({
                 <motion.span
                   layoutId="work-view-pill"
                   transition={SPRING_PILL}
-                  className="absolute inset-0 -z-10 rounded-full bg-surface-contrast"
+                  className="absolute inset-0 -z-10 rounded-md notch-xs bg-surface-contrast"
                 />
               ) : null}
               <LayoutGrid className="size-4" />
@@ -99,7 +94,7 @@ export default function WorkArchiveClient({
               aria-label="Index list view"
               onClick={() => setViewMode("index")}
               className={cn(
-                "relative z-10 inline-flex size-8 cursor-pointer items-center justify-center rounded-full transition-colors",
+                "relative z-10 inline-flex size-9 cursor-pointer items-center justify-center rounded-md notch-xs transition-colors",
                 viewMode === "index"
                   ? "text-ink-on-contrast"
                   : "text-ink-muted hover:text-ink"
@@ -109,7 +104,7 @@ export default function WorkArchiveClient({
                 <motion.span
                   layoutId="work-view-pill"
                   transition={SPRING_PILL}
-                  className="absolute inset-0 -z-10 rounded-full bg-surface-contrast"
+                  className="absolute inset-0 -z-10 rounded-md notch-xs bg-surface-contrast"
                 />
               ) : null}
               <List className="size-4" />
@@ -181,7 +176,7 @@ export default function WorkArchiveClient({
                   <span className="font-mono text-xs tabular-nums text-ink-muted">
                     {project.year}
                   </span>
-                  <span className="inline-flex size-9 items-center justify-center rounded-full border border-border text-ink transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:border-surface-contrast group-hover:bg-surface-contrast group-hover:text-ink-on-contrast">
+                  <span className="inline-flex size-9 items-center justify-center rounded-md notch-xs border border-border text-ink transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:border-surface-contrast group-hover:bg-surface-contrast group-hover:text-ink-on-contrast">
                     <ArrowUpRight className="size-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-45" />
                   </span>
                 </div>

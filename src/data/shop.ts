@@ -4,6 +4,34 @@ export const SKILL_URL = "https://alsaadkarim.gumroad.com/l/cinematic-video-stud
 
 export const SHOP_GROUPS = [
   {
+    "id": "ai-skills",
+    "title": "AI skill kits",
+    "blurb": "Skill files that put your AI assistant to work: product ads, launch videos and freelance admin.",
+    "items": [
+      {
+        "name": "AI Product Ad Kit",
+        "text": "Make a 24-second vertical product ad with one consistent character. Skill file for Claude, ChatGPT and Antigravity, plus prompts, layouts and code.",
+        "price": "$19",
+        "image": "/shop/ai-product-ad-kit.webp",
+        "url": "https://alsaadkarim.gumroad.com/l/ai-product-ad-kit"
+      },
+      {
+        "name": "Cinematic Video Studio Pro",
+        "text": "Make SaaS launch videos and reels with your AI coding agent.",
+        "price": "$19",
+        "image": "/shop/cuqdi.webp",
+        "url": "https://alsaadkarim.gumroad.com/l/cinematic-video-studio-pro"
+      },
+      {
+        "name": "Freelance Ops Skill Pack",
+        "text": "Eight AI skills for proposals, quotes, chasing invoices and more.",
+        "price": "$19",
+        "image": "/shop/gnzhjb.webp",
+        "url": "https://alsaadkarim.gumroad.com/l/gnzhjb"
+      }
+    ]
+  },
+  {
     "id": "video",
     "title": "Video kits",
     "blurb": "Make promo videos, reels and launch ads from code. Start free, upgrade when you want more.",
@@ -21,13 +49,6 @@ export const SHOP_GROUPS = [
         "price": "$19",
         "image": "/shop/ydtkyt.webp",
         "url": "https://alsaadkarim.gumroad.com/l/ydtkyt"
-      },
-      {
-        "name": "Cinematic Video Studio Pro",
-        "text": "Make SaaS launch videos and reels with your AI coding agent.",
-        "price": "$19",
-        "image": "/shop/cuqdi.webp",
-        "url": "https://alsaadkarim.gumroad.com/l/cinematic-video-studio-pro"
       },
       {
         "name": "App Promo Video",
@@ -56,13 +77,6 @@ export const SHOP_GROUPS = [
         "price": "$39",
         "image": "/shop/fvkqs.webp",
         "url": "https://alsaadkarim.gumroad.com/l/fvkqs"
-      },
-      {
-        "name": "Freelance Ops Skill Pack",
-        "text": "Eight AI skills for proposals, quotes, chasing invoices and more.",
-        "price": "$19",
-        "image": "/shop/gnzhjb.webp",
-        "url": "https://alsaadkarim.gumroad.com/l/gnzhjb"
       },
       {
         "name": "Job Seeker Toolkit",

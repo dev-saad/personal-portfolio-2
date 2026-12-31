@@ -49,7 +49,7 @@ export default function AboutPage() {
               className="mt-3 display-hero font-bold text-ink"
             >
               <span id="about-page-heading">
-                Front-end precision with interactive craft.
+                You need it shipped. I ship it.
               </span>
             </SplitTextReveal>
 
