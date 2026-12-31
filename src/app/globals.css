@@ -308,7 +308,12 @@ input.border, textarea.border {
 }
 
 .ff { position: fixed; left: 0; top: 0; z-index: 95; pointer-events: none; color: var(--accent-bright); }
-.ff svg { position: absolute; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; filter: drop-shadow(0 0 4px color-mix(in oklch, var(--accent-bright) 55%, transparent)); transition: translate 0.15s; animation: ff-lock 0.42s cubic-bezier(0.2, 0.9, 0.25, 1) both; }
+.ff svg { position: absolute; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; filter: drop-shadow(0 0 5px rgb(127 220 255 / 0.85)); transition: translate 0.15s; animation: ff-lock 0.42s cubic-bezier(0.2, 0.9, 0.25, 1) both; }
+/* the blue plating: a lit edge along the top and bottom of the button, running in from opposite ends */
+.ff-edge { position: absolute; height: 2px; background: #9fe8ff; box-shadow: 0 0 8px 1px rgb(127 220 255 / 0.9), 0 0 20px 4px rgb(127 220 255 / 0.45); animation: ff-edge 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both; }
+.ff-edge-top { top: 5px; right: 5px; transform-origin: right; }
+.ff-edge-bottom { bottom: 5px; left: 5px; transform-origin: left; }
+@keyframes ff-edge { from { opacity: 0; scale: 0 1; } to { opacity: 1; scale: 1 1; } }
 .ff-tl { left: 0; top: 0; --x: -12px; --y: -12px; }
 .ff-tr { right: 0; top: 0; --x: 12px; --y: -12px; }
 .ff-bl { left: 0; bottom: 0; --x: -12px; --y: 12px; }
@@ -319,7 +324,7 @@ input.border, textarea.border {
 .ff[data-down] .ff-br { translate: -3px -3px; }
 /* corners close in, overshoot a hair, then blink once like a camera confirming focus */
 @keyframes ff-lock { 0% { opacity: 0; transform: translate(var(--x), var(--y)); } 60% { opacity: 1; transform: translate(calc(var(--x) * -0.12), calc(var(--y) * -0.12)); } 78% { opacity: 0.35; transform: none; } 100% { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .ff svg { animation: none; transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ff svg, .ff-edge { animation: none; transition: none; } }
 
 /* Project panels: a notched plate whose edge carries an energy trace when powered */
 @property --trace { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
@@ -343,7 +348,8 @@ input.border, textarea.border {
   opacity: 1; rotate: 120deg; filter: drop-shadow(0 0 6px var(--accent-bright));
 }
 /* the glow sits on a wrapper because clip-path would cut a shadow off the panel itself */
-.core-glow { transition: filter var(--dur-ui); }
+/* same colour at rest and on hover, only the spread changes: fading in from `none` passes through grey */
+.core-glow { filter: drop-shadow(0 0 0 color-mix(in oklch, var(--accent) 45%, transparent)); transition: filter var(--dur-ui); }
 .group:hover .core-glow, .group:focus-within .core-glow, .core-glow:hover { filter: drop-shadow(0 0 18px color-mix(in oklch, var(--accent) 45%, transparent)); }
 @keyframes core-trace { to { --trace: 360deg; } }
 @media (prefers-reduced-motion: reduce) {

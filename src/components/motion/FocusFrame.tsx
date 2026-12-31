@@ -80,6 +80,9 @@ export default function FocusFrame() {
 
   return (
     <div key={lock.id} ref={frame} aria-hidden="true" data-down={down || undefined} className="ff">
+      {/* 5px matches GAP, so these sit on the button's own edges, clear of its cut corners */}
+      <span className="ff-edge ff-edge-top" style={{ left: GAP + lock.cut }} />
+      <span className="ff-edge ff-edge-bottom" style={{ right: GAP + lock.cut }} />
       {(["tl", "tr", "bl", "br"] as const).map((corner) => {
         const angled = corner === "tl" || corner === "br";
         const box = angled ? size : ARM;
