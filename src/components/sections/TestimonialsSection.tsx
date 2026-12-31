@@ -2,7 +2,7 @@
 
 import SplitTextReveal from "@/components/motion/SplitTextReveal";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
-import { DURATION, EASE, SPRING_PILL } from "@/lib/motion";
+import { DURATION, EASE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
@@ -54,19 +54,12 @@ export default function TestimonialsSection() {
                     aria-controls={`testimonial-panel-${item.id}`}
                     onClick={() => setActiveIndex(idx)}
                     className={cn(
-                      "relative z-10 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors duration-200 active:scale-[0.98]",
+                      "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors duration-200 active:scale-[0.98]",
                       selected
-                        ? "border-transparent text-accent-ink"
-                        : "border-white/15 bg-white/5 text-band-ink/80 hover:border-white/35 hover:text-band-ink"
+                        ? "border-accent-bright bg-accent-bright text-accent-ink [--notch-edge:var(--accent-bright)]"
+                        : "border-white/15 bg-white/5 text-band-ink/80 [--notch-edge:rgb(255_255_255/0.15)] hover:text-band-ink"
                     )}
                   >
-                    {selected ? (
-                      <motion.span
-                        layoutId="testimonial-active-tab"
-                        transition={SPRING_PILL}
-                        className="absolute inset-0 -z-10 rounded-full bg-accent-bright"
-                      />
-                    ) : null}
                     <span className="font-mono text-xs tabular-nums">
                       0{idx + 1}
                     </span>
