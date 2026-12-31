@@ -37,7 +37,7 @@ export default function AboutManifestoSection() {
                 className="font-medium text-ink"
               />
             ) : null}
-            {restParagraphs.map((paragraph, idx) => (
+            {restParagraphs.slice(0, 2).map((paragraph, idx) => (
               <p key={idx}>{paragraph}</p>
             ))}
           </div>

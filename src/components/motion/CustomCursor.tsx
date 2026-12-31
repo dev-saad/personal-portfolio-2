@@ -21,7 +21,8 @@ function kindOf(target: EventTarget | null): Kind {
     // a link wrapping a project screen or product tile reads as a card
     return control.querySelector("img, .core-panel") ? "card" : "link";
   }
-  return target.closest("article, .core-panel") ? "card" : "default";
+  // only the screen itself: the text and the gap between card links must not flash the big brackets
+  return target.closest(".core-panel") ? "card" : "default";
 }
 
 export default function CustomCursor() {

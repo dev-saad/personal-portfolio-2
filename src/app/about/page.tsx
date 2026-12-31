@@ -6,8 +6,12 @@ import ScrollHighlightText from "@/components/motion/ScrollHighlightText";
 import SplitTextReveal from "@/components/motion/SplitTextReveal";
 import ContactCtaSection from "@/components/sections/ContactCtaSection";
 import TestimonialsSection from "@/components/sections/TestimonialsSection";
+import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
+import JourneyRoad from "@/components/signature/JourneyRoad";
+import { ABOUT_SERVICES, SKILL_GROUPS } from "@/data/about";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
-import { Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
+import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -81,41 +85,6 @@ export default function AboutPage() {
               <HairlineRule delay={0.1} />
             </div>
 
-            {/* Skills & Tools Matrix */}
-            <div className="mt-10 space-y-8">
-              <div>
-                <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
-                  Core Technologies &amp; Frameworks
-                </h2>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {PORTFOLIO_DATA.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-full border border-border bg-surface px-3.5 py-1.5 font-mono text-xs text-ink transition-colors duration-200 hover:border-accent"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
-                  Design &amp; Daily Tooling
-                </h2>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {PORTFOLIO_DATA.tools.map((tool) => (
-                    <span
-                      key={tool}
-                      className="rounded-full border border-border bg-bg px-3.5 py-1.5 font-mono text-xs text-ink-muted transition-colors duration-200 hover:border-accent hover:text-ink"
-                    >
-                      {tool}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <MagneticButton strength={0.18}>
               <DirectionalButton
@@ -145,6 +114,46 @@ export default function AboutPage() {
               </MagneticButton>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="services-heading" className="border-b border-border py-16 sm:py-24">
+        <div className="container-editorial">
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-accent">What I do now</p>
+          <h2 id="services-heading" className="mt-2 display-h2 font-bold text-ink">What you can hire me for.</h2>
+          <RevealGroup as="ul" className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {ABOUT_SERVICES.map((service) => (
+              <RevealItem as="li" key={service.title} className="flex flex-col rounded-2xl border border-border bg-surface p-5 sm:p-7">
+                <h3 className="font-display text-xl font-bold text-ink">{service.title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-muted sm:text-base">{service.text}</p>
+                <Link href={service.href} className="mt-3 inline-flex min-h-11 items-center gap-2 self-start font-mono text-xs uppercase tracking-[0.12em] text-accent-bright-text">
+                  See {service.proof} <ArrowRight className="size-3.5" />
+                </Link>
+              </RevealItem>
+            ))}
+          </RevealGroup>
+        </div>
+      </section>
+
+      <JourneyRoad />
+
+      <section aria-labelledby="skills-heading" className="border-b border-border py-16 sm:py-24">
+        <div className="container-editorial">
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-accent">Skills and tools</p>
+          <h2 id="skills-heading" className="mt-2 display-h2 font-bold text-ink">What I build it with.</h2>
+          <dl className="mt-10 border-t border-border">
+            {SKILL_GROUPS.map((group) => (
+              <div key={group.title} className="grid gap-3 border-b border-border py-6 md:grid-cols-12 md:gap-8">
+                <dt className="font-display text-lg font-bold text-ink md:col-span-4">{group.title}</dt>
+                <dd className="flex flex-wrap gap-2 md:col-span-8">
+                  {group.items.map((item) => (
+                    <span key={item} className="rounded-full border border-border bg-surface px-3.5 py-1.5 font-mono text-xs text-ink">{item}</span>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-6 font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">Languages: Bengali (native) · English (professional)</p>
         </div>
       </section>
 
