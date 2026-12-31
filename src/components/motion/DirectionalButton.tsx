@@ -36,18 +36,18 @@ export default function DirectionalButton({
 }: DirectionalButtonProps) {
   const variantClasses = {
     contrast:
-      "bg-surface-contrast text-ink-on-contrast hover:bg-accent-bright hover:text-accent-ink",
+      "bg-surface-contrast text-ink-on-contrast",
     outline:
-      "border border-border bg-bg text-ink hover:border-surface-contrast hover:bg-surface-contrast hover:text-ink-on-contrast",
+      "border border-border bg-bg text-ink",
     accent:
-      "bg-accent-bright text-accent-ink hover:bg-white hover:text-accent-ink",
+      "bg-accent-bright text-accent-ink",
   }[variant];
 
   const badgeClasses = {
     contrast:
-      "bg-accent-bright text-accent-ink group-hover:bg-accent-ink group-hover:text-accent-bright",
+      "bg-accent-bright text-accent-ink",
     outline:
-      "border border-border bg-surface text-ink group-hover:border-transparent group-hover:bg-accent-bright group-hover:text-accent-ink",
+      "border border-border bg-surface text-ink",
     accent: "bg-accent-ink text-accent-bright",
   }[variant];
 

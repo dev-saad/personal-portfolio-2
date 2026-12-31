@@ -1,5 +1,6 @@
 "use client";
 
+import { buttonFor } from "@/lib/is-button";
 import { SPRING } from "@/lib/motion";
 import { useSceneStore } from "@/store/use-scene-store";
 import { motion, useMotionValue, useSpring } from "motion/react";
@@ -14,11 +15,11 @@ function kindOf(target: EventTarget | null): Kind {
   const tagged = target.closest<HTMLElement>("[data-cursor]");
   if (tagged) return tagged.dataset.cursor as Kind;
   if (target.closest("textarea, select, input:not([type=submit], [type=button], [type=checkbox], [type=radio])")) return "text";
+  if (buttonFor(target)) return "button";
   const control = target.closest("a, button, label, summary, [role=button], [role=option], input");
   if (control) {
     // a link wrapping a project screen or product tile reads as a card
-    if (control.querySelector("img, .core-panel")) return "card";
-    return control.matches('button, input, [class*="rounded-"], [class*="notch"], [class*="bg-accent"], [class*="bg-surface-contrast"]') ? "button" : "link";
+    return control.querySelector("img, .core-panel") ? "card" : "link";
   }
   return target.closest("article, .core-panel") ? "card" : "default";
 }

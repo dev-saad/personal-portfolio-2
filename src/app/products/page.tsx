@@ -55,7 +55,7 @@ export default function ProductsPage() {
                       <span className="mt-1 flex-1 text-sm leading-relaxed text-ink-muted">{item.text}</span>
                       <span className="mt-4 flex items-center justify-between gap-3">
                         <span className="font-mono text-base font-bold text-ink">{item.price}</span>
-                        <span className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-accent-bright px-5 text-sm font-semibold text-accent-ink">
+                        <span data-frame className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-accent-bright px-5 text-sm font-semibold text-accent-ink">
                           {item.price === "Free" ? "Get it free" : "Get it"}
                           <ArrowUpRight aria-hidden="true" className="size-4" />
                         </span>

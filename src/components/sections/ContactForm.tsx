@@ -261,7 +261,7 @@ export default function ContactForm() {
                 <button
                   type="submit"
                   disabled={isSending}
-                  className="group relative inline-flex min-h-12 cursor-pointer items-center gap-2.5 overflow-hidden rounded-full bg-surface-contrast px-7 py-3 font-sans text-sm font-semibold text-ink-on-contrast transition-colors duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-accent-bright hover:text-accent-ink active:scale-[0.98] disabled:opacity-60"
+                  className="group relative inline-flex min-h-12 cursor-pointer items-center gap-2.5 overflow-hidden rounded-full bg-surface-contrast px-7 py-3 font-sans text-sm font-semibold text-ink-on-contrast transition-colors duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.98] disabled:opacity-60"
                 >
                   {isSending ? (
                     <>
@@ -271,7 +271,7 @@ export default function ContactForm() {
                   ) : (
                     <>
                       <SlotText>Send Inquiry</SlotText>
-                      <span className="relative flex size-5 items-center justify-center overflow-hidden rounded-full bg-accent-bright text-accent-ink transition-colors duration-300 group-hover:bg-accent-ink group-hover:text-accent-bright">
+                      <span className="relative flex size-5 items-center justify-center overflow-hidden rounded-full bg-accent-bright text-accent-ink">
                         <ArrowUpRight className="size-3.5 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-4 group-hover:translate-x-4" />
                         <ArrowUpRight className="absolute size-3.5 -translate-x-4 translate-y-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0 group-hover:translate-y-0" />
                       </span>

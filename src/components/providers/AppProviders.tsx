@@ -3,6 +3,7 @@
 import StickyCta from "@/components/conversion/StickyCta";
 import ReactorCharge from "@/components/signature/ReactorCharge";
 import CustomCursor from "@/components/motion/CustomCursor";
+import FocusFrame from "@/components/motion/FocusFrame";
 import ScrollProgressBar from "@/components/motion/ScrollProgressBar";
 import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
 import { ThemeProvider } from "next-themes";
@@ -24,6 +25,7 @@ export default function AppProviders({ children }: { children: ReactNode }) {
           <SmoothScrollProvider>
             <ScrollProgressBar />
             <CustomCursor />
+            <FocusFrame />
             {children}
             <StickyCta />
             <ReactorCharge />
